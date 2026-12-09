@@ -1,0 +1,138 @@
+mod inv_sqrt_coulomb_fixed_b8
+
+fn check_xz2_le_s2_b8(x: u16, z: u16) -> bool with [pure] {
+  let z0: u16 = z & 255;
+  let z1: u16 = z >> 8;
+  let p00: u16 = z0 * z0;
+  let p01_2: u16 = (z0 * z1) << 1;
+  let m: u16 = (p00 >> 8) + (p01_2 & 255);
+  let l0: u16 = p00 & 255;
+  let l1: u16 = m & 255;
+  let h: u16 = (z1 * z1) + (p01_2 >> 8) + (m >> 8);
+  let h0: u16 = h & 255;
+  let h1: u16 = h >> 8;
+  let x0: u16 = x & 255;
+  let x1: u16 = x >> 8;
+  let t0: u16 = x0 * l0;
+  let d0: u16 = t0 & 255;
+  let c1: u16 = t0 >> 8;
+  let p_x0l1: u16 = x0 * l1;
+  let p_x1l0: u16 = x1 * l0;
+  let s1: u16 = c1 + (p_x0l1 & 255) + (p_x1l0 & 255);
+  let d1: u16 = s1 & 255;
+  let c2: u16 = (s1 >> 8) + (p_x0l1 >> 8) + (p_x1l0 >> 8);
+  let p_x0h0: u16 = x0 * h0;
+  let p_x1l1: u16 = x1 * l1;
+  let s2: u16 = c2 + (p_x0h0 & 255) + (p_x1l1 & 255);
+  let d2: u16 = s2 & 255;
+  let c3: u16 = (s2 >> 8) + (p_x0h0 >> 8) + (p_x1l1 >> 8);
+  let p_x1h0: u16 = x1 * h0;
+  let s3: u16 = c3 + (x0 * h1) + (p_x1h0 & 255);
+  let d3: u16 = s3 & 255;
+  let c4: u16 = (s3 >> 8) + (p_x1h0 >> 8) + (x1 * h1);
+  (c4 == 0) && ((d3 < 0) || ((d3 == 0) && ((d2 < 16) || ((d2 == 16) && (d1 == 0) && (d0 == 0)))))
+}
+
+fn check_xz2_ge_s2_b8(x: u16, z: u16) -> bool with [pure] {
+  let z0: u16 = z & 255;
+  let z1: u16 = z >> 8;
+  let p00: u16 = z0 * z0;
+  let p01_2: u16 = (z0 * z1) << 1;
+  let m: u16 = (p00 >> 8) + (p01_2 & 255);
+  let l0: u16 = p00 & 255;
+  let l1: u16 = m & 255;
+  let h: u16 = (z1 * z1) + (p01_2 >> 8) + (m >> 8);
+  let h0: u16 = h & 255;
+  let h1: u16 = h >> 8;
+  let x0: u16 = x & 255;
+  let x1: u16 = x >> 8;
+  let t0: u16 = x0 * l0;
+  let c1: u16 = t0 >> 8;
+  let p_x0l1: u16 = x0 * l1;
+  let p_x1l0: u16 = x1 * l0;
+  let s1: u16 = c1 + (p_x0l1 & 255) + (p_x1l0 & 255);
+  let c2: u16 = (s1 >> 8) + (p_x0l1 >> 8) + (p_x1l0 >> 8);
+  let p_x0h0: u16 = x0 * h0;
+  let p_x1l1: u16 = x1 * l1;
+  let s2: u16 = c2 + (p_x0h0 & 255) + (p_x1l1 & 255);
+  let d2: u16 = s2 & 255;
+  let c3: u16 = (s2 >> 8) + (p_x0h0 >> 8) + (p_x1l1 >> 8);
+  let p_x1h0: u16 = x1 * h0;
+  let s3: u16 = c3 + (x0 * h1) + (p_x1h0 & 255);
+  let d3: u16 = s3 & 255;
+  let c4: u16 = (s3 >> 8) + (p_x1h0 >> 8) + (x1 * h1);
+  (c4 > 0) || (d3 > 0) || ((d3 == 0) && (d2 >= 16))
+}
+
+fn lut_base_isqrt_b8(seg: u16) -> u16 with [pure] {
+  let z0: u16 = seg & 0;
+  let c_0: u16 = z0 + 1024;
+  let c_1: u16 = z0 + 968;
+  let c_2: u16 = z0 + 916;
+  let c_3: u16 = z0 + 872;
+  let c_4: u16 = z0 + 836;
+  let c_5: u16 = z0 + 804;
+  let c_6: u16 = z0 + 774;
+  let c_7: u16 = z0 + 749;
+  let c_8: u16 = z0 + 724;
+  let c_9: u16 = z0 + 684;
+  let c_10: u16 = z0 + 649;
+  let c_11: u16 = z0 + 618;
+  let c_12: u16 = z0 + 592;
+  let c_13: u16 = z0 + 569;
+  let c_14: u16 = z0 + 549;
+  let c_15: u16 = z0 + 530;
+  (if ((seg >> 3) & 1) == 0 then { (if ((seg >> 2) & 1) == 0 then { (if ((seg >> 1) & 1) == 0 then { (if ((seg >> 0) & 1) == 0 then { c_0 } else { c_1 }) } else { (if ((seg >> 0) & 1) == 0 then { c_2 } else { c_3 }) }) } else { (if ((seg >> 1) & 1) == 0 then { (if ((seg >> 0) & 1) == 0 then { c_4 } else { c_5 }) } else { (if ((seg >> 0) & 1) == 0 then { c_6 } else { c_7 }) }) }) } else { (if ((seg >> 2) & 1) == 0 then { (if ((seg >> 1) & 1) == 0 then { (if ((seg >> 0) & 1) == 0 then { c_8 } else { c_9 }) } else { (if ((seg >> 0) & 1) == 0 then { c_10 } else { c_11 }) }) } else { (if ((seg >> 1) & 1) == 0 then { (if ((seg >> 0) & 1) == 0 then { c_12 } else { c_13 }) } else { (if ((seg >> 0) & 1) == 0 then { c_14 } else { c_15 }) }) }) })
+}
+
+fn lut_slope_isqrt_b8(seg: u16) -> u16 with [pure] {
+  let z0: u16 = seg & 0;
+  let c_0: u16 = z0 + 58;
+  let c_1: u16 = z0 + 50;
+  let c_2: u16 = z0 + 39;
+  let c_3: u16 = z0 + 33;
+  let c_4: u16 = z0 + 29;
+  let c_5: u16 = z0 + 26;
+  let c_6: u16 = z0 + 22;
+  let c_7: u16 = z0 + 20;
+  let c_8: u16 = z0 + 39;
+  let c_9: u16 = z0 + 34;
+  let c_10: u16 = z0 + 30;
+  let c_11: u16 = z0 + 22;
+  let c_12: u16 = z0 + 19;
+  let c_13: u16 = z0 + 19;
+  let c_14: u16 = z0 + 19;
+  let c_15: u16 = z0 + 15;
+  (if ((seg >> 3) & 1) == 0 then { (if ((seg >> 2) & 1) == 0 then { (if ((seg >> 1) & 1) == 0 then { (if ((seg >> 0) & 1) == 0 then { c_0 } else { c_1 }) } else { (if ((seg >> 0) & 1) == 0 then { c_2 } else { c_3 }) }) } else { (if ((seg >> 1) & 1) == 0 then { (if ((seg >> 0) & 1) == 0 then { c_4 } else { c_5 }) } else { (if ((seg >> 0) & 1) == 0 then { c_6 } else { c_7 }) }) }) } else { (if ((seg >> 2) & 1) == 0 then { (if ((seg >> 1) & 1) == 0 then { (if ((seg >> 0) & 1) == 0 then { c_8 } else { c_9 }) } else { (if ((seg >> 0) & 1) == 0 then { c_10 } else { c_11 }) }) } else { (if ((seg >> 1) & 1) == 0 then { (if ((seg >> 0) & 1) == 0 then { c_12 } else { c_13 }) } else { (if ((seg >> 0) & 1) == 0 then { c_14 } else { c_15 }) }) }) })
+}
+
+fn inv_sqrt_coulomb_fixed_b8(x: u16) -> u16 with [pure]
+  req x < 256
+  ens (x != 0) || (ret == 4095)
+  ens (x == 0) || ((ret >> 11) == 0)
+  ens (x == 0) || ((ret & 2047) >= 1)
+  ens (x == 0) || ((ret & 2047) <= 1024)
+  ens (x == 0) || check_xz2_le_s2_b8(x, (ret & 2047) - 1)
+  ens (x == 0) || check_xz2_ge_s2_b8(x, (ret & 2047) + 1)
+{
+  let xm: u16 = x & 255;
+  let is_zero: bool = xm == 0;
+  let xs: u16 = if is_zero then { (xm & 0) + 1 } else { xm };
+  let k2: bool = xs >= 16;
+  let x1: u16 = if k2 then { xs } else { xs << 4 };
+  let k1: bool = x1 >= 64;
+  let x2: u16 = if k1 then { x1 } else { x1 << 2 };
+  let k0: bool = x2 >= 128;
+  let norm: u16 = if k0 then { x2 } else { x2 << 1 };
+  let idx: u16 = (norm >> 4) & 7;
+  let par: u16 = if k0 then { (x & 0) + 8 } else { x & 0 };
+  let seg: u16 = idx + par;
+  let rem: u16 = (norm >> 0) & 15;
+  let base_v: u16 = lut_base_isqrt_b8(seg);
+  let slope_v: u16 = lut_slope_isqrt_b8(seg);
+  let yn: u16 = base_v - ((slope_v * rem) >> 4);
+  let r2: u16 = if k2 then { yn >> 2 } else { yn };
+  let y: u16 = if k1 then { r2 >> 1 } else { r2 };
+  let sent: u16 = (x & 0) + 4095;
+  if is_zero then { sent } else { y }
+}

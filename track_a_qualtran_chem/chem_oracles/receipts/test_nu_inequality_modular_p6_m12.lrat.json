@@ -1,0 +1,36 @@
+{
+  "artifact_blake3": "blake3:5720bd8dfbcbcfbe5a7666f528e0af8a0d732c3a9d36cc563278e911737f4b91",
+  "binwire_fn_hash_hex": "d3e569df025030dad7546a86c7848abf560c31b82f8c2d74ba756ad27d36da59",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "track_a_qualtran_chem/chem_oracles/specs/test_nu_inequality_modular_p6_m12.axiom",
+  "function": "test_nu_inequality_modular_p6_m12",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 1,
+  "ok": true,
+  "receipt_blake3_hex": "048a15719f6f59db846882f1a9a0573fe448cb611d61f18e1ea61136bc15e6f0",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "d3e569df025030dad7546a86c7848abf560c31b82f8c2d74ba756ad27d36da59",
+      "clauses_added": 318982,
+      "cnf_hash_hex": "f72910cbe72e4abe4f6ae266d5d1372c510f3947679879a77c900acdabd9ff0d",
+      "fn_name": "test_nu_inequality_modular_p6_m12::test_nu_inequality_modular_p6_m12_ensures_0",
+      "lrat_hash_hex": "86717c1bd89102f6ae4ac608a07f1f7765f2562cb4a5c7557088f0c26c6e210b",
+      "num_orig_clauses": 90072,
+      "num_vars": 27080,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "342467c9293aa71bd0f8e0a8c7094b5dd46c0c79f96de24075c26ad2b7d115ed",
+      "rup_steps": 318982,
+      "vc_hash_hex": "1e382aa2faf9e56e2fd71425a4dec37c30758b5205680788f6521c13fdb5223c"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 1459713,
+  "total_orig_clauses": 90072,
+  "total_rat_steps": 0,
+  "total_rup_steps": 318982,
+  "total_vars": 27080
+}

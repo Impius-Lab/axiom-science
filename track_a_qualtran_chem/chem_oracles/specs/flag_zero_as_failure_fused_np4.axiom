@@ -1,0 +1,14 @@
+mod flag_zero_as_failure_fused_np4
+
+fn flag_zero_as_failure_fused_np4(nu_x: u8, nu_y: u8, nu_z: u8) -> bool with [pure]
+  req nu_x < 32 && nu_y < 32 && nu_z < 32
+  ens ret == ((nu_x == 16) || (nu_y == 16) || (nu_z == 16) || (((nu_x & 15) == 0) && ((nu_y & 15) == 0) && ((nu_z & 15) == 0)))
+{
+  let zx: bool = (nu_x & 15) == 0;
+  let zy: bool = (nu_y & 15) == 0;
+  let zz: bool = (nu_z & 15) == 0;
+  let sx: bool = ((nu_x >> 4) & 1) == 1;
+  let sy: bool = ((nu_y >> 4) & 1) == 1;
+  let sz: bool = ((nu_z >> 4) & 1) == 1;
+  (zx && (sx || (zy && zz))) || (zy && sy) || (zz && sz)
+}

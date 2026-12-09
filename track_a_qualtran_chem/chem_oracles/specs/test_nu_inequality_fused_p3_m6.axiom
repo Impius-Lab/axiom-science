@@ -1,0 +1,48 @@
+mod test_nu_inequality_fused_p3_m6
+
+fn sos_dadda_p3(nu_x: u32, nu_y: u32, nu_z: u32) -> u32 with [pure]
+  req nu_x < 8 && nu_y < 8 && nu_z < 8
+  ens ret == nu_x * nu_x + nu_y * nu_y + nu_z * nu_z
+{
+  let d_x: u32 = (((nu_x >> 0) & 1) << 0) + (((nu_x >> 1) & 1) << 2) + (((nu_x >> 2) & 1) << 4);
+  let d_y: u32 = (((nu_y >> 0) & 1) << 0) + (((nu_y >> 1) & 1) << 2) + (((nu_y >> 2) & 1) << 4);
+  let d_z: u32 = (((nu_z >> 0) & 1) << 0) + (((nu_z >> 1) & 1) << 2) + (((nu_z >> 2) & 1) << 4);
+  let dac: u32 = d_x ^ d_z;
+  let dbc: u32 = d_y ^ d_z;
+  let d_sum: u32 = (dac ^ d_y) + ((d_z ^ (dac & dbc)) << 1);
+  let p0: u32 = ((nu_x >> 0) & (nu_x >> 1) & 1) << 2;
+  let p1: u32 = ((nu_x >> 0) & (nu_x >> 2) & 1) << 3;
+  let p2: u32 = ((nu_x >> 1) & (nu_x >> 2) & 1) << 4;
+  let p3: u32 = ((nu_y >> 0) & (nu_y >> 1) & 1) << 2;
+  let p4: u32 = ((nu_y >> 0) & (nu_y >> 2) & 1) << 3;
+  let p5: u32 = ((nu_y >> 1) & (nu_y >> 2) & 1) << 4;
+  let p6: u32 = ((nu_z >> 0) & (nu_z >> 1) & 1) << 2;
+  let p7: u32 = ((nu_z >> 0) & (nu_z >> 2) & 1) << 3;
+  let p8: u32 = ((nu_z >> 1) & (nu_z >> 2) & 1) << 4;
+  let w0: u32 = p0 + p1 + p2;
+  let w1: u32 = p3 + p4 + p5;
+  let w2: u32 = p6 + p7 + p8;
+  let ac0: u32 = d_sum ^ w1;
+  let bc0: u32 = w0 ^ w1;
+  let cs0: u32 = ac0 ^ w0;
+  let cc0: u32 = (w1 ^ (ac0 & bc0)) << 1;
+  let ac1: u32 = cs0 ^ w2;
+  let bc1: u32 = cc0 ^ w2;
+  let cs1: u32 = ac1 ^ cc0;
+  let cc1: u32 = (w2 ^ (ac1 & bc1)) << 1;
+  cs1 + cc1
+}
+
+fn test_nu_inequality_fused_p3_m6(mu_oh: u32, nu_x: u32, nu_y: u32, nu_z: u32, m: u32, flag_mu: bool, flag_zero: bool, flag_lt: bool) -> bool with [pure]
+  req mu_oh > 0 && mu_oh < 8 && (mu_oh & (mu_oh - 1)) == 0
+  req nu_x < 8 && nu_y < 8 && nu_z < 8
+  req m < 64
+  ens ret == (flag_mu && flag_zero && flag_lt && (m * (nu_x * nu_x + nu_y * nu_y + nu_z * nu_z) < ((mu_oh * mu_oh) << 6)))
+{
+  let mu_m: u32 = mu_oh & 7;
+  let sos: u32 = sos_dadda_p3(nu_x & 7, nu_y & 7, nu_z & 7);
+  let mv: u32 = m & 63;
+  let prod_hi: u32 = (sos * mv) >> 6;
+  let mu_sq: u32 = (((mu_m >> 0) & 1) << 0) + (((mu_m >> 1) & 1) << 2) + (((mu_m >> 2) & 1) << 4);
+  flag_mu && flag_zero && flag_lt && (prod_hi < mu_sq)
+}

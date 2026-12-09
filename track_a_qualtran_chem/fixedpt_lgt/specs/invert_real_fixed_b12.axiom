@@ -1,0 +1,106 @@
+mod invert_real_fixed_b12
+
+fn check_xy_le_4096(x: u16, z: u16) -> bool with [pure] {
+  let x0: u16 = x & 255;
+  let x1: u16 = x >> 8;
+  let z0: u16 = z & 255;
+  let z1: u16 = z >> 8;
+  let p00: u16 = x0 * z0;
+  let p01: u16 = x0 * z1;
+  let p10: u16 = x1 * z0;
+  let d0: u16 = p00 & 255;
+  let s1: u16 = (p00 >> 8) + (p01 & 255) + (p10 & 255);
+  let d1: u16 = s1 & 255;
+  let c2: u16 = (s1 >> 8) + (p01 >> 8) + (p10 >> 8) + (x1 * z1);
+  (c2 == 0) && ((d1 < 16) || ((d1 == 16) && (d0 == 0)))
+}
+
+fn check_xy_ge_4096(x: u16, z: u16) -> bool with [pure] {
+  let x0: u16 = x & 255;
+  let x1: u16 = x >> 8;
+  let z0: u16 = z & 255;
+  let z1: u16 = z >> 8;
+  let p00: u16 = x0 * z0;
+  let p01: u16 = x0 * z1;
+  let p10: u16 = x1 * z0;
+  let s1: u16 = (p00 >> 8) + (p01 & 255) + (p10 & 255);
+  let d1: u16 = s1 & 255;
+  let c2: u16 = (s1 >> 8) + (p01 >> 8) + (p10 >> 8) + (x1 * z1);
+  (c2 > 0) || (d1 >= 16)
+}
+
+fn lut_base_inv_b12(idx: u16) -> u16 with [pure] {
+  let z0: u16 = idx & 0;
+  let c_0: u16 = z0 + 4096;
+  let c_1: u16 = z0 + 3853;
+  let c_2: u16 = z0 + 3642;
+  let c_3: u16 = z0 + 3444;
+  let c_4: u16 = z0 + 3276;
+  let c_5: u16 = z0 + 3123;
+  let c_6: u16 = z0 + 2976;
+  let c_7: u16 = z0 + 2851;
+  let c_8: u16 = z0 + 2730;
+  let c_9: u16 = z0 + 2623;
+  let c_10: u16 = z0 + 2520;
+  let c_11: u16 = z0 + 2423;
+  let c_12: u16 = z0 + 2342;
+  let c_13: u16 = z0 + 2257;
+  let c_14: u16 = z0 + 2184;
+  let c_15: u16 = z0 + 2112;
+  (if ((idx >> 3) & 1) == 0 then { (if ((idx >> 2) & 1) == 0 then { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_0 } else { c_1 }) } else { (if ((idx >> 0) & 1) == 0 then { c_2 } else { c_3 }) }) } else { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_4 } else { c_5 }) } else { (if ((idx >> 0) & 1) == 0 then { c_6 } else { c_7 }) }) }) } else { (if ((idx >> 2) & 1) == 0 then { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_8 } else { c_9 }) } else { (if ((idx >> 0) & 1) == 0 then { c_10 } else { c_11 }) }) } else { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_12 } else { c_13 }) } else { (if ((idx >> 0) & 1) == 0 then { c_14 } else { c_15 }) }) }) })
+}
+
+fn lut_slope_inv_b12(idx: u16) -> u16 with [pure] {
+  let z0: u16 = idx & 0;
+  let c_0: u16 = z0 + 237;
+  let c_1: u16 = z0 + 210;
+  let c_2: u16 = z0 + 188;
+  let c_3: u16 = z0 + 168;
+  let c_4: u16 = z0 + 152;
+  let c_5: u16 = z0 + 138;
+  let c_6: u16 = z0 + 126;
+  let c_7: u16 = z0 + 115;
+  let c_8: u16 = z0 + 105;
+  let c_9: u16 = z0 + 97;
+  let c_10: u16 = z0 + 89;
+  let c_11: u16 = z0 + 83;
+  let c_12: u16 = z0 + 77;
+  let c_13: u16 = z0 + 71;
+  let c_14: u16 = z0 + 66;
+  let c_15: u16 = z0 + 62;
+  (if ((idx >> 3) & 1) == 0 then { (if ((idx >> 2) & 1) == 0 then { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_0 } else { c_1 }) } else { (if ((idx >> 0) & 1) == 0 then { c_2 } else { c_3 }) }) } else { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_4 } else { c_5 }) } else { (if ((idx >> 0) & 1) == 0 then { c_6 } else { c_7 }) }) }) } else { (if ((idx >> 2) & 1) == 0 then { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_8 } else { c_9 }) } else { (if ((idx >> 0) & 1) == 0 then { c_10 } else { c_11 }) }) } else { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_12 } else { c_13 }) } else { (if ((idx >> 0) & 1) == 0 then { c_14 } else { c_15 }) }) }) })
+}
+
+fn invert_real_fixed_b12(x: u16) -> u16 with [pure]
+  req x < 4096
+  ens (x != 0) || (ret == 16383)
+  ens (x == 0) || ((ret >> 13) == 0)
+  ens (x == 0) || ((ret & 8191) >= 1)
+  ens (x == 0) || ((ret & 8191) <= 4096)
+  ens (x == 0) || check_xy_le_4096(x, (ret & 8191) - 1)
+  ens (x == 0) || check_xy_ge_4096(x, (ret & 8191) + 1)
+{
+  let xm: u16 = x & 4095;
+  let is_zero: bool = xm == 0;
+  let xs: u16 = if is_zero then { (xm & 0) + 1 } else { xm };
+  let k3: bool = xs >= 256;
+  let x0: u16 = if k3 then { xs } else { xs << 4 };
+  let x0_ge256: bool = x0 >= 256;
+  let k2: bool = (!k3) && x0_ge256;
+  let x1: u16 = if x0_ge256 then { x0 } else { x0 << 4 };
+  let k1: bool = x1 >= 1024;
+  let x2: u16 = if k1 then { x1 } else { x1 << 2 };
+  let k0: bool = x2 >= 2048;
+  let norm: u16 = if k0 then { x2 } else { x2 << 1 };
+  let idx: u16 = (norm >> 7) & 15;
+  let rem: u16 = (norm >> 0) & 127;
+  let base_v: u16 = lut_base_inv_b12(idx);
+  let slope_v: u16 = lut_slope_inv_b12(idx);
+  let yn: u16 = base_v - ((slope_v * rem) >> 7);
+  let r8: u16 = if k3 then { yn >> 8 } else { yn };
+  let r4: u16 = if k2 then { r8 >> 4 } else { r8 };
+  let r2: u16 = if k1 then { r4 >> 2 } else { r4 };
+  let y: u16 = if k0 then { r2 >> 1 } else { r2 };
+  let sent: u16 = (x & 0) + 16383;
+  if is_zero then { sent } else { y }
+}

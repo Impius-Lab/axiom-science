@@ -1,0 +1,691 @@
+{
+  "benchmark": "kickmix_fuzz_escape_soundness",
+  "reference_paper": "arXiv:2610.23832v2 (Google Quantum AI kickmix, Oct 2026); arXiv:2611.31158 (Nov 2026); arXiv:2612.02264 (Dec 2026)",
+  "kickmix_fiat_shamir_reference": {
+    "N_10240_eps_plus_bound": "< 1% at 1 - 2^-128 (~88.7/N)",
+    "N_102400_eps_plus_bound": "< 0.1% at 1 - 2^-128 (~88.7/N)",
+    "note": "In arXiv:2610.23832v2, Benchmark I exhaustively tests x in [1, 3133452] while excluding x=0 by antisymmetry; larger domains (e.g. DQI) rely on Fiat-Shamir random fuzzing (10,240 - 102,400 shots)."
+  },
+  "axiom_server_info": {
+    "name": "axiom-mcp-compiler",
+    "version": "10.0.0"
+  },
+  "shot_budgets": [
+    10000,
+    100000,
+    1000000
+  ],
+  "trials_per_budget": 20,
+  "base_seed": 20261207,
+  "summary": {
+    "total_bugs": 10,
+    "axiom_caught_count": 10,
+    "axiom_catch_rate": 1.0,
+    "axiom_positive_controls_passed": 10,
+    "fuzz_summary_by_budget": {
+      "10000": {
+        "trial0_missed_bugs": 9,
+        "trial0_caught_bugs": 1,
+        "mean_empirical_miss_rate_across_10_bugs": 0.95,
+        "mean_analytical_miss_prob_across_10_bugs": 0.975896
+      },
+      "100000": {
+        "trial0_missed_bugs": 8,
+        "trial0_caught_bugs": 2,
+        "mean_empirical_miss_rate_across_10_bugs": 0.82,
+        "mean_analytical_miss_prob_across_10_bugs": 0.843995
+      },
+      "1000000": {
+        "trial0_missed_bugs": 8,
+        "trial0_caught_bugs": 2,
+        "mean_empirical_miss_rate_across_10_bugs": 0.61,
+        "mean_analytical_miss_prob_across_10_bugs": 0.630527
+      }
+    }
+  },
+  "bugs": [
+    {
+      "bug_id": "a",
+      "title": "Coulomb 1/sqrt(x) x=0 singularity priority-encoder fallthrough",
+      "category": "Fixed-Point Coulomb Singularity (kickmix Benchmark I)",
+      "artifact": "buggy_oracles/bug_a_inv_sqrt_singularity.axiom",
+      "domain_size": 65536,
+      "failing_count": 1,
+      "classical_fuzz_trigger_prob": 1.52587890625e-05,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": true,
+          "missed_trials": 15,
+          "empirical_miss_rate": 0.75,
+          "empirical_catch_rate": 0.25,
+          "analytical_miss_prob": 0.858482438578748,
+          "total_hits_across_trials": 6,
+          "mean_trial_runtime_ms": 0.031
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": true,
+          "missed_trials": 2,
+          "empirical_miss_rate": 0.1,
+          "empirical_catch_rate": 0.9,
+          "analytical_miss_prob": 0.21742734115927373,
+          "total_hits_across_trials": 37,
+          "mean_trial_runtime_ms": 0.235
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": true,
+          "missed_trials": 0,
+          "empirical_miss_rate": 0.0,
+          "empirical_catch_rate": 1.0,
+          "analytical_miss_prob": 2.3612477145912912e-07,
+          "total_hits_across_trials": 288,
+          "mean_trial_runtime_ms": 3.086
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom_inspect_obligations (QF_BV) + axiom_multi_attempt (contract-sealed)",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "positive_control_wall_ms": 23.07,
+        "logic": "QF_BV",
+        "z3_solver_ms": 9,
+        "inspect_wall_ms": 10.4,
+        "multi_attempt_wall_ms": 33.891,
+        "multi_attempt_buggy_rejected": true,
+        "multi_attempt_fixed_verified": true,
+        "counterexample_inputs": {
+          "x": 0
+        },
+        "counterexample_bitstring": "x=0 (0b0000000000000000)",
+        "counterexample_spec_output": 65535,
+        "counterexample_buggy_output": 4096,
+        "detection_ms": 10.4
+      }
+    },
+    {
+      "bug_id": "b",
+      "title": "3D SumOfSquares 18-bit carry-wrap overflow at (255,255,255)",
+      "category": "First-Quantized Momentum Arithmetic (SumOfSquares)",
+      "artifact": "buggy_oracles/bug_b_sum_of_squares_overflow.axiom",
+      "domain_size": 16777216,
+      "failing_count": 1,
+      "classical_fuzz_trigger_prob": 5.960464477539063e-08,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9994041311348892,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.12
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9940572636737636,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 1.311
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 18,
+          "empirical_miss_rate": 0.9,
+          "empirical_catch_rate": 0.09999999999999998,
+          "analytical_miss_prob": 0.9421369370506897,
+          "total_hits_across_trials": 2,
+          "mean_trial_runtime_ms": 20.576
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom_inspect_obligations (QF_BV) + axiom_multi_attempt (contract-sealed)",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "positive_control_wall_ms": 0.788,
+        "logic": "QF_BV",
+        "z3_solver_ms": 32,
+        "inspect_wall_ms": 33.034,
+        "multi_attempt_wall_ms": 43.651,
+        "multi_attempt_buggy_rejected": true,
+        "multi_attempt_fixed_verified": true,
+        "counterexample_inputs": {
+          "nu_x": 255,
+          "nu_y": 255,
+          "nu_z": 255
+        },
+        "counterexample_bitstring": "nu_x=255 (0b11111111), nu_y=255 (0b11111111), nu_z=255 (0b11111111)",
+        "counterexample_spec_output": 262144,
+        "counterexample_buggy_output": 0,
+        "detection_ms": 33.034
+      }
+    },
+    {
+      "bug_id": "c",
+      "title": "TestNuInequality strict `<` vs `<=` boundary slip on m = ||nu||^2",
+      "category": "First-Quantized Rejection Sampling (TestNuInequality)",
+      "artifact": "buggy_oracles/bug_c_test_nu_inequality_boundary.axiom",
+      "domain_size": 17592186044416,
+      "failing_count": 16777216,
+      "classical_fuzz_trigger_prob": 9.5367431640625e-07,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 19,
+          "empirical_miss_rate": 0.95,
+          "empirical_catch_rate": 0.050000000000000044,
+          "analytical_miss_prob": 0.9905085828504243,
+          "total_hits_across_trials": 1,
+          "mean_trial_runtime_ms": 0.13
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 18,
+          "empirical_miss_rate": 0.9,
+          "empirical_catch_rate": 0.09999999999999998,
+          "analytical_miss_prob": 0.9090388221185413,
+          "total_hits_across_trials": 2,
+          "mean_trial_runtime_ms": 1.678
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 7,
+          "empirical_miss_rate": 0.35,
+          "empirical_catch_rate": 0.65,
+          "analytical_miss_prob": 0.38532244676619615,
+          "total_hits_across_trials": 19,
+          "mean_trial_runtime_ms": 21.267
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom_inspect_obligations (QF_BV) + axiom_multi_attempt (contract-sealed)",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "positive_control_wall_ms": 0.815,
+        "logic": "QF_BV",
+        "z3_solver_ms": 11,
+        "inspect_wall_ms": 12.29,
+        "multi_attempt_wall_ms": 32.058,
+        "multi_attempt_buggy_rejected": true,
+        "multi_attempt_fixed_verified": true,
+        "counterexample_inputs": {
+          "m": 107190,
+          "nu_x": 165,
+          "nu_y": 186,
+          "nu_z": 213
+        },
+        "counterexample_bitstring": "nu_x=165 (0b10100101), nu_y=186 (0b10111010), nu_z=213 (0b11010101), m=107190 (0b00011010001010110110)",
+        "counterexample_spec_output": false,
+        "counterexample_buggy_output": true,
+        "detection_ms": 12.29
+      }
+    },
+    {
+      "bug_id": "d",
+      "title": "FlagZeroAsFailure signed-magnitude -0 alias omission",
+      "category": "Signed-Magnitude Encoding (FlagZeroAsFailure)",
+      "artifact": "buggy_oracles/bug_d_flag_zero_signed_magnitude.axiom",
+      "domain_size": 16777216,
+      "failing_count": 7,
+      "classical_fuzz_trigger_prob": 4.172325134277344e-07,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9958363660545487,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.117
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9591351748714749,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.801
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 13,
+          "empirical_miss_rate": 0.65,
+          "empirical_catch_rate": 0.35,
+          "analytical_miss_prob": 0.6588676491950154,
+          "total_hits_across_trials": 8,
+          "mean_trial_runtime_ms": 16.931
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom_inspect_obligations (QF_BV) + axiom_multi_attempt (contract-sealed)",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "positive_control_wall_ms": 0.566,
+        "logic": "QF_BV",
+        "z3_solver_ms": 0,
+        "inspect_wall_ms": 1.065,
+        "multi_attempt_wall_ms": 13.663,
+        "multi_attempt_buggy_rejected": true,
+        "multi_attempt_fixed_verified": true,
+        "counterexample_inputs": {
+          "nu_x": 128,
+          "nu_y": 128,
+          "nu_z": 128
+        },
+        "counterexample_bitstring": "nu_x=128 (0b10000000), nu_y=128 (0b10000000), nu_z=128 (0b10000000)",
+        "counterexample_spec_output": true,
+        "counterexample_buggy_output": false,
+        "detection_ms": 1.065
+      }
+    },
+    {
+      "bug_id": "e",
+      "title": "InvertRealNumber Q0.20 single-ULP saturation-edge wrap at x=1",
+      "category": "Fixed-Point Reciprocal Saturation (InvertRealNumber)",
+      "artifact": "buggy_oracles/bug_e_invert_real_saturation_wrap.axiom",
+      "domain_size": 1048576,
+      "failing_count": 1,
+      "classical_fuzz_trigger_prob": 9.5367431640625e-07,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9905085828504243,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.088
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 16,
+          "empirical_miss_rate": 0.8,
+          "empirical_catch_rate": 0.19999999999999996,
+          "analytical_miss_prob": 0.9090388221185413,
+          "total_hits_across_trials": 4,
+          "mean_trial_runtime_ms": 1.194
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 4,
+          "empirical_miss_rate": 0.2,
+          "empirical_catch_rate": 0.8,
+          "analytical_miss_prob": 0.38532244676619615,
+          "total_hits_across_trials": 24,
+          "mean_trial_runtime_ms": 14.424
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom_inspect_obligations (QF_BV) + axiom_multi_attempt (contract-sealed)",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "positive_control_wall_ms": 0.6,
+        "logic": "QF_BV",
+        "z3_solver_ms": 5,
+        "inspect_wall_ms": 5.972,
+        "multi_attempt_wall_ms": 20.607,
+        "multi_attempt_buggy_rejected": true,
+        "multi_attempt_fixed_verified": true,
+        "counterexample_inputs": {
+          "x": 1
+        },
+        "counterexample_bitstring": "x=1 (0b00000000000000000001)",
+        "counterexample_spec_output": 1048575,
+        "counterexample_buggy_output": 0,
+        "detection_ms": 5.972
+      }
+    },
+    {
+      "bug_id": "f",
+      "title": "TestNuLessThanMu off-by-one shift boundary at mu=2",
+      "category": "Nested-Box Momentum Preparation (TestNuLessThanMu)",
+      "artifact": "buggy_oracles/bug_f_test_nu_less_than_mu_shift.axiom",
+      "domain_size": 14680064,
+      "failing_count": 1,
+      "classical_fuzz_trigger_prob": 6.811959402901785e-08,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9993190359978054,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.142
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9932111891693868,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 1.521
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9341487461166429,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 20.469
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom_inspect_obligations (QF_BV) + axiom_multi_attempt (contract-sealed)",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "positive_control_wall_ms": 2.541,
+        "logic": "QF_BV",
+        "z3_solver_ms": 0,
+        "inspect_wall_ms": 2.279,
+        "multi_attempt_wall_ms": 15.833,
+        "multi_attempt_buggy_rejected": true,
+        "multi_attempt_fixed_verified": true,
+        "counterexample_inputs": {
+          "mu": 2,
+          "nu_x": 0,
+          "nu_y": 0,
+          "nu_z": 0
+        },
+        "counterexample_bitstring": "nu_x=0 (0b0000000), nu_y=0 (0b0000000), nu_z=0 (0b0000000), mu=2 (0b0010)",
+        "counterexample_spec_output": true,
+        "counterexample_buggy_output": false,
+        "detection_ms": 2.279
+      }
+    },
+    {
+      "bug_id": "g",
+      "title": "Z_7 LGT 8-link Wilson loop modular subtraction underflow wrap",
+      "category": "(2+1)D Z_d Lattice Gauge Theory (arXiv:2612.02264)",
+      "artifact": "buggy_oracles/bug_g_zd_lgt_mod_underflow.axiom",
+      "domain_size": 5764801,
+      "failing_count": 45,
+      "classical_fuzz_trigger_prob": 7.805993650084365e-06,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 16,
+          "empirical_miss_rate": 0.8,
+          "empirical_catch_rate": 0.19999999999999996,
+          "analytical_miss_prob": 0.9249087072824845,
+          "total_hits_across_trials": 5,
+          "mean_trial_runtime_ms": 0.295
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": true,
+          "missed_trials": 8,
+          "empirical_miss_rate": 0.4,
+          "empirical_catch_rate": 0.6,
+          "analytical_miss_prob": 0.458129945321181,
+          "total_hits_across_trials": 19,
+          "mean_trial_runtime_ms": 4.081
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": true,
+          "missed_trials": 0,
+          "empirical_miss_rate": 0.0,
+          "empirical_catch_rate": 1.0,
+          "analytical_miss_prob": 0.00040727410725446107,
+          "total_hits_across_trials": 158,
+          "mean_trial_runtime_ms": 47.49
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom_inspect_obligations (QF_BV) + axiom_multi_attempt (contract-sealed)",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "positive_control_wall_ms": 3.68,
+        "logic": "QF_BV",
+        "z3_solver_ms": 138,
+        "inspect_wall_ms": 138.735,
+        "multi_attempt_wall_ms": 695.841,
+        "multi_attempt_buggy_rejected": true,
+        "multi_attempt_fixed_verified": true,
+        "counterexample_inputs": {
+          "u1": 0,
+          "u2": 0,
+          "u3": 0,
+          "u4": 0,
+          "v1": 6,
+          "v2": 4,
+          "v3": 6,
+          "v4": 6
+        },
+        "counterexample_bitstring": "u1=0 (0b000), u2=0 (0b000), u3=0 (0b000), u4=0 (0b000), v1=6 (0b110), v2=4 (0b100), v3=6 (0b110), v4=6 (0b110)",
+        "counterexample_spec_output": 6,
+        "counterexample_buggy_output": 3,
+        "detection_ms": 138.735
+      }
+    },
+    {
+      "bug_id": "h",
+      "title": "Compressed 30-bit state-index carry-drop overflow (2^-30)",
+      "category": "Compressed-Register Overflow (arXiv:2611.31158)",
+      "artifact": "buggy_oracles/bug_h_compressed_register_overflow.axiom",
+      "domain_size": 1073741824,
+      "failing_count": 1,
+      "classical_fuzz_trigger_prob": 9.313225746154785e-10,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9999906868176175,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.097
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9999068720791692,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 1.343
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 0.9990691109712193,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 18.832
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom_inspect_obligations (QF_BV) + axiom_multi_attempt (contract-sealed)",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "positive_control_wall_ms": 0.725,
+        "logic": "QF_BV",
+        "z3_solver_ms": 3,
+        "inspect_wall_ms": 3.64,
+        "multi_attempt_wall_ms": 13.81,
+        "multi_attempt_buggy_rejected": true,
+        "multi_attempt_fixed_verified": true,
+        "counterexample_inputs": {
+          "a": 1023,
+          "b": 1023,
+          "c": 1023
+        },
+        "counterexample_bitstring": "a=1023 (0b1111111111), b=1023 (0b1111111111), c=1023 (0b1111111111)",
+        "counterexample_spec_output": 1073741824,
+        "counterexample_buggy_output": 0,
+        "detection_ms": 3.64
+      }
+    },
+    {
+      "bug_id": "i",
+      "title": "Corrupted Phase-3 Bennett ancilla uncompute (omitted Toffoli, U_f^2 != I)",
+      "category": "Reversible Quantum Uncomputation / Involution Integrity",
+      "artifact": "buggy_oracles/bug_i_corrupted_uncompute.py",
+      "domain_size": 16,
+      "classical_output_failing_count": 0,
+      "classical_fuzz_trigger_prob": 0.0,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 1.0,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.043
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 1.0,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.375
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 1.0,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 6.891
+        }
+      },
+      "axiom_verification": {
+        "method": "AXIOM Bennett U_f=C^dag O C guarantee + live Cirq/Qualtran complex128 statevector involution check",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "clean_max_ancilla_leakage": 0.0,
+        "clean_max_u2_error": 0.0,
+        "corrupted_max_ancilla_leakage": 1.0,
+        "corrupted_max_u2_error": 1.414213562373,
+        "counterexample_inputs": {
+          "inp": 0
+        },
+        "counterexample_bitstring": "inp=0 (0b0000), dirty ancilla q[10]=|1>",
+        "detection_ms": 61.558
+      }
+    },
+    {
+      "bug_id": "j",
+      "title": "1-byte tampered BV-LRAT proof receipt (BLAKE3 digest flip)",
+      "category": "Zero-Trust Proof-Carrying Artifact Integrity",
+      "artifact": "buggy_oracles/bug_j_tampered.lrat.json",
+      "domain_size": 256,
+      "classical_output_failing_count": 0,
+      "classical_fuzz_trigger_prob": 0.0,
+      "fuzz_results": {
+        "10000": {
+          "shots_per_trial": 10000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 1.0,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.073
+        },
+        "100000": {
+          "shots_per_trial": 100000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 1.0,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 0.558
+        },
+        "1000000": {
+          "shots_per_trial": 1000000,
+          "num_trials": 20,
+          "trial0_caught": false,
+          "missed_trials": 20,
+          "empirical_miss_rate": 1.0,
+          "empirical_catch_rate": 0.0,
+          "analytical_miss_prob": 1.0,
+          "total_hits_across_trials": 0,
+          "mean_trial_runtime_ms": 11.309
+        }
+      },
+      "axiom_verification": {
+        "method": "axiom.exe verify-lrat --receipt --timeout-ms 60000 --json",
+        "caught": true,
+        "positive_control_clean_pass": true,
+        "clean_status": "VERIFIED_LRAT",
+        "clean_tcb_verify_latency_us": 92,
+        "clean_wall_ms": 21.447,
+        "tampered_exit_code": 1,
+        "tampered_status": "REJECTED",
+        "error_code": "E0331_LRAT_HASH_MISMATCH",
+        "tampered_bytes_diff": 1,
+        "counterexample_inputs": {
+          "expected_digest": "07da0048bc33a7bb7ea4b2cd54b5ae8604c8737cf1072c0d7a615b2cb607d99c",
+          "actual_digest": "d7da0048bc33a7bb7ea4b2cd54b5ae8604c8737cf1072c0d7a615b2cb607d99c"
+        },
+        "counterexample_bitstring": "E0331_LRAT_HASH_MISMATCH (1-byte flip in receipt_blake3_hex)",
+        "detection_ms": 19.791
+      }
+    }
+  ]
+}

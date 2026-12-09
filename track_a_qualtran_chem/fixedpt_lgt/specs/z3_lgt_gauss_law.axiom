@@ -1,0 +1,36 @@
+mod z3_lgt_gauss_law
+
+fn raw_plaquette_shifted_z3(links: u8) -> u8 with [pure] {
+  let e1: u8 = links & 3;
+  let e2: u8 = (links >> 2) & 3;
+  let o1: u8 = (links >> 4) & 3;
+  let o2: u8 = (links >> 6) & 3;
+  e1 + e2 + 6 - o1 - o2
+}
+
+fn mod3_add_trit(a: u8, b: u8) -> u8 with [pure] {
+  let a0: u8 = a & 1;
+  let a1: u8 = (a >> 1) & 1;
+  let b0: u8 = b & 1;
+  let b1: u8 = (b >> 1) & 1;
+  let p0: u8 = a0 & b0;
+  let p1: u8 = a1 & b1;
+  let p2: u8 = (a0 ^ a1) & (b0 ^ b1);
+  let s0: u8 = a0 ^ b0 ^ p2 ^ p0;
+  let s1: u8 = a1 ^ b1 ^ p2 ^ p1;
+  s0 + (s1 << 1)
+}
+
+fn z3_lgt_gauss_law(links: u8) -> bool with [pure]
+  req (links & 3) < 3
+  req ((links >> 2) & 3) < 3
+  req ((links >> 4) & 3) < 3
+  req ((links >> 6) & 3) < 3
+  ens ret == ((raw_plaquette_shifted_z3(links) == 3) || (raw_plaquette_shifted_z3(links) == 6) || (raw_plaquette_shifted_z3(links) == 9))
+{
+  let e1: u8 = links & 3;
+  let e2: u8 = (links >> 2) & 3;
+  let o1: u8 = (links >> 4) & 3;
+  let o2: u8 = (links >> 6) & 3;
+  mod3_add_trit(e1, e2) == mod3_add_trit(o1, o2)
+}

@@ -1,0 +1,62 @@
+mod gf2_wiedemann_t2_mul
+
+fn mul_t1_x0(z: u8) -> u8 with [pure] {
+  let z0: u8 = z & 1;
+  let z1: u8 = (z >> 1) & 1;
+  z1 + ((z0 ^ z1) << 1)
+}
+
+fn mul_t1_sb(a: u8, b: u8) -> u8 with [pure] {
+  let a0: u8 = a & 1;
+  let a1: u8 = (a >> 1) & 1;
+  let b0: u8 = b & 1;
+  let b1: u8 = (b >> 1) & 1;
+  let lo: u8 = (a0 & b0) ^ (a1 & b1);
+  let hi: u8 = (a0 & b1) ^ (a1 & b0) ^ (a1 & b1);
+  lo + (hi << 1)
+}
+
+fn mul_t1_kara(a: u8, b: u8) -> u8 with [pure] {
+  let a0: u8 = a & 1;
+  let a1: u8 = (a >> 1) & 1;
+  let b0: u8 = b & 1;
+  let b1: u8 = (b >> 1) & 1;
+  let p0: u8 = a0 & b0;
+  let p1: u8 = a1 & b1;
+  let p2: u8 = (a0 ^ a1) & (b0 ^ b1);
+  (p0 ^ p1) + ((p2 ^ p0) << 1)
+}
+
+fn spec_t2_mul(a: u8, b: u8) -> u8 with [pure]
+  req a < 16
+  req b < 16
+{
+  let a0: u8 = a & 3;
+  let a1: u8 = (a >> 2) & 3;
+  let b0: u8 = b & 3;
+  let b1: u8 = (b >> 2) & 3;
+  let p00: u8 = mul_t1_sb(a0, b0);
+  let p01: u8 = mul_t1_sb(a0, b1);
+  let p10: u8 = mul_t1_sb(a1, b0);
+  let p11: u8 = mul_t1_sb(a1, b1);
+  let lo: u8 = p00 ^ mul_t1_x0(p11);
+  let hi: u8 = p01 ^ p10 ^ p11;
+  lo + (hi << 2)
+}
+
+fn gf2_wiedemann_t2_mul(a: u8, b: u8) -> u8 with [pure]
+  req a < 16
+  req b < 16
+  ens ret == spec_t2_mul(a, b)
+{
+  let a0: u8 = a & 3;
+  let a1: u8 = (a >> 2) & 3;
+  let b0: u8 = b & 3;
+  let b1: u8 = (b >> 2) & 3;
+  let p0: u8 = mul_t1_kara(a0, b0);
+  let p1: u8 = mul_t1_kara(a1, b1);
+  let p2: u8 = mul_t1_kara(a0 ^ a1, b0 ^ b1);
+  let lo: u8 = p0 ^ mul_t1_x0(p1);
+  let hi: u8 = p2 ^ p0;
+  lo + (hi << 2)
+}

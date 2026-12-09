@@ -1,0 +1,127 @@
+\begin{thebibliography}{10}
+
+\bibitem{su2021firstquant}
+Yuan Su, Dominic~W. Berry, Nathan Wiebe, Nicholas Rubin, and Ryan Babbush.
+\newblock Fault-tolerant quantum simulations of chemistry in first
+  quantization.
+\newblock {\em PRX Quantum}, 2(4):040332, 2021.
+
+\bibitem{rubin2024fusion}
+Nicholas~C. Rubin, Dominic~W. Berry, Alina Kononov, Fionn~D. Malone, Tanuj
+  Khattar, Alec White, Joonho Lee, Hartmut Neven, Ryan Babbush, and Andrew~D.
+  Baczewski.
+\newblock Quantum computation of stopping power for inertial fusion target
+  design.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  121(23):e2317772121, 2024.
+
+\bibitem{ivanov2026sossa}
+Aleksei~V. Ivanov, Christoph S{\"u}nderhauf, Jon Kunjummen, Nick~S. Blunt, and
+  R{\'o}bert Izs{\'a}k.
+\newblock Quantum simulation of first-quantised chemistry with a sum-of-squares
+  representation.
+\newblock \url{https://arxiv.org/abs/2611.24885} (arXiv:2611.24885v1
+  [quant-ph]), November 2026.
+
+\bibitem{godwood2026lgt}
+Samuel Godwood, Do{\u{g}}a~Murat K{\"u}rk{\c{c}}{\"u}o{\u{g}}lu, Gabriel~N.
+  Perdue, and Alessandro Roggero.
+\newblock Resource-efficient quantum simulation of $(2+1)$-dimensional
+  $\mathbb{Z}_d$ lattice gauge theory using qudits.
+\newblock \url{https://arxiv.org/abs/2612.02264} (arXiv:2612.02264v1
+  [quant-ph]), December 2026.
+
+\bibitem{harrigan2024qualtran}
+Matthew~P. Harrigan, Tanuj Khattar, Charles Yuan, Anurudh Peduri, Noureldin
+  Yosri, Fionn~D. Malone, Ryan Babbush, and Nicholas~C. Rubin.
+\newblock Expressing and analyzing quantum algorithms with {Qualtran}.
+\newblock \url{https://arxiv.org/abs/2409.04643} (arXiv:2409.04643 [quant-ph]),
+  2024.
+
+\bibitem{babbush2026ecc}
+Ryan Babbush, Adam Zalcman, Craig Gidney, Michael Broughton, Tanuj Khattar,
+  Hartmut Neven, Thiago Bergamaschi, Justin Drake, and Dan Boneh.
+\newblock Securing elliptic curve cryptocurrencies against quantum
+  vulnerabilities: Resource estimates and mitigations.
+\newblock \url{https://arxiv.org/abs/2603.28846} (arXiv:2603.28846 [quant-ph]),
+  March 2026.
+
+\bibitem{khattar2026kickmix}
+Tanuj Khattar, Nicholas~C. Rubin, Craig Gidney, Michael Broughton, Guang~Hao
+  Low, and Ryan Babbush.
+\newblock Leveraging verifiable structure in quantum circuits to find more
+  efficient compilations with agentic {AI}.
+\newblock \url{https://arxiv.org/abs/2610.23832} (arXiv:2610.23832v2
+  [quant-ph]), October 2026.
+
+\bibitem{gu2026discovering}
+Andi Gu, Alek~H. Kemeny, Susanne~F. Yelin, and Mikhail~D. Lukin.
+\newblock Discovering state-of-the-art quantum circuits with large language
+  models.
+\newblock \url{https://arxiv.org/abs/2610.22367} (arXiv:2610.22367 [quant-ph]),
+  October 2026.
+
+\bibitem{li2026rsa}
+Xiaodi Li, Yuqing Wang, Xue Chen, Yang-Yang Tang, Linghui Chen, and Tao Zhang.
+\newblock Reducing {RSA-2048} factoring resources below one billion {Toffolis}
+  via {LLM}-driven verifiable quantum compilation.
+\newblock \url{https://arxiv.org/abs/2611.31158} (arXiv:2611.31158v1
+  [quant-ph]), November 2026.
+
+\bibitem{philipp2026zerotrust}
+Tobias Philipp.
+\newblock Zero-trust formal methods: {AI} agents build verified checkers for
+  untrusted solvers.
+\newblock \url{https://arxiv.org/abs/2611.28704} (arXiv:2611.28704v1 [cs.LO]),
+  November 2026.
+
+\bibitem{bennett1973logical}
+Charles~H. Bennett.
+\newblock Logical reversibility of computation.
+\newblock {\em IBM Journal of Research and Development}, 17(6):525--532, 1973.
+
+\bibitem{cruzfilipe2017lrat}
+Lu{\'i}s Cruz-Filipe, Marijn J.~H. Heule, Warren A.~Hunt Jr., Matt Kaufmann,
+  and Peter Schneider-Kamp.
+\newblock Efficient certified {RAT} verification.
+\newblock In {\em Automated Deduction -- CADE 26}, pages 220--236. Springer,
+  2017.
+
+\bibitem{gidney2018halving}
+Craig Gidney.
+\newblock Halving the cost of quantum addition.
+\newblock {\em Quantum}, 2:74, 2018.
+
+\bibitem{babbush2018spectra}
+Ryan Babbush, Craig Gidney, Dominic~W. Berry, Nathan Wiebe, Jarrod McClean,
+  Alexandru Paler, Austin Fowler, and Hartmut Neven.
+\newblock Encoding electronic spectra in quantum circuits with linear {T}
+  complexity.
+\newblock {\em Physical Review X}, 8(4):041015, 2018.
+
+\bibitem{haner2018arithmetic}
+Thomas H{\"a}ner, Martin Roetteler, and Krysta~M. Svore.
+\newblock Optimizing quantum circuits for arithmetic.
+\newblock \url{https://arxiv.org/abs/1805.12445} (arXiv:1805.12445 [quant-ph]),
+  2018.
+
+\bibitem{fiat1987prove}
+Amos Fiat and Adi Shamir.
+\newblock How to prove yourself: Practical solutions to identification and
+  signature problems.
+\newblock In {\em Advances in Cryptology --- CRYPTO '86}, pages 186--194.
+  Springer, 1987.
+
+\bibitem{bennett1989time}
+Charles~H. Bennett.
+\newblock Time/space trade-offs for reversible computation.
+\newblock {\em SIAM Journal on Computing}, 18(4):766--776, 1989.
+
+\bibitem{ueda2026psc}
+Kento Ueda.
+\newblock A framework for composing pebbling strategies in clean-ancilla
+  reversible synthesis.
+\newblock \url{https://arxiv.org/abs/2612.00850} (arXiv:2612.00850v1
+  [quant-ph]), December 2026.
+
+\end{thebibliography}

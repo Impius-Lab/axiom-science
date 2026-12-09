@@ -1,0 +1,23 @@
+mod z16_lgt_gauss_law
+
+fn raw_plaquette_shifted_z16(links: u16) -> u16 with [pure] {
+  let e1: u16 = links & 15;
+  let e2: u16 = (links >> 4) & 15;
+  let o1: u16 = (links >> 8) & 15;
+  let o2: u16 = (links >> 12) & 15;
+  e1 + e2 + 32 - o1 - o2
+}
+
+fn z16_lgt_gauss_law(links: u16) -> bool with [pure]
+  req (links & 15) < 16
+  req ((links >> 4) & 15) < 16
+  req ((links >> 8) & 15) < 16
+  req ((links >> 12) & 15) < 16
+  ens ret == ((raw_plaquette_shifted_z16(links) == 16) || (raw_plaquette_shifted_z16(links) == 32) || (raw_plaquette_shifted_z16(links) == 48))
+{
+  let e1: u16 = links & 15;
+  let e2: u16 = (links >> 4) & 15;
+  let o1: u16 = (links >> 8) & 15;
+  let o2: u16 = (links >> 12) & 15;
+  ((e1 + e2) & 15) == ((o1 + o2) & 15)
+}

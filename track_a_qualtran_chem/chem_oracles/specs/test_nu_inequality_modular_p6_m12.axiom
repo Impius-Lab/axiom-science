@@ -1,0 +1,18 @@
+mod test_nu_inequality_modular_p6_m12
+
+fn test_nu_inequality_modular_p6_m12(mu_oh: u32, nu_x: u32, nu_y: u32, nu_z: u32, m: u32, flag_mu: bool, flag_zero: bool, flag_lt: bool) -> bool with [pure]
+  req mu_oh > 0 && mu_oh < 64 && (mu_oh & (mu_oh - 1)) == 0
+  req nu_x < 64 && nu_y < 64 && nu_z < 64
+  req m < 4096
+  ens ret == (flag_mu && flag_zero && flag_lt && (m * (nu_x * nu_x + nu_y * nu_y + nu_z * nu_z) < ((mu_oh * mu_oh) << 12)))
+{
+  let mu_m: u32 = mu_oh & 63;
+  let x: u32 = nu_x & 63;
+  let y: u32 = nu_y & 63;
+  let z: u32 = nu_z & 63;
+  let mv: u32 = m & 4095;
+  let sos: u32 = x * x + y * y + z * z;
+  let prod: u32 = sos * mv;
+  let thresh: u32 = (mu_m * mu_m) << 12;
+  flag_mu && flag_zero && flag_lt && (prod < thresh)
+}

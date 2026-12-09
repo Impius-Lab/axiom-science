@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\def\UrlBreaks{\do\.\do\_\do\/\do\-\do\=\do\,\do\(}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\setlength{\emergencystretch}{2.5em}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\CCX}{\mathrm{CCX}}
+\newcommand{\CX}{\mathrm{CX}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Zd}{\mathbb{Z}_d}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+
+\title{\textbf{Closing the Compilation and Verification Gap in Fault-Tolerant Quantum Oracles: Live Qualtran Stub Census, Zero-Trust BV-LRAT Certification, and Fuzz-Escape Analysis}}
+
+\author{Houssem Aguentil\\
+\small Independent Researcher, Algiers, Algeria\\
+\small \texttt{2aghous94@gmail.com} \quad\textbar\quad \url{https://github.com/Impius-Lab}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fault-tolerant quantum algorithms for electronic structure, real-space Coulomb dynamics, and lattice gauge theory spend the majority of their non-Clifford budget inside coherent classical arithmetic and data-lookup oracles. Today, however, two gaps separate analytical resource estimates from trustworthy gate-level circuits: a \emph{compilation gap}, wherein resource-estimation frameworks replace complex subroutines with uncompiled cost formulas, and a \emph{verification gap}, wherein trajectory fuzzing misses low-probability corner defects while untrusted SMT/SAT solvers harbor documented soundness bugs. We quantify both gaps empirically and close them across a $68$-oracle benchmark suite compiled by unmodified AXIOM~\texttt{v10.0.0} to Google Qualtran and OpenQASM~3.0. First, a programmatic census of all $82$ non-test modules ($125$ concrete \texttt{Bloq} subclasses) in \texttt{qualtran==0.7.0} reveals that $56/125$ ($44.8\%$) are uncompiled cost-formula stubs raising \code{DecomposeNotImplementedError} ($37/70 = 52.9\%$ in chemistry; $19/55 = 34.5\%$ in arithmetic, including $8/8$ multiplication and $2/2$ trigonometric Bloqs), and $20$ additional chemistry Bloqs are transitively blocked, leaving $57/70$ ($81.4\%$) of chemistry Bloqs unflattenable to elementary gates and exposing live upstream defects including a negative Toffoli count (\code{ScaleIntByReal(12,24)} $\to -12$). Second, we compile $68$ strict unitary Bennett $\{\mathrm{X},\mathrm{CX},\mathrm{CCX}\}$ Bloqs ($44$ first-quantized chemistry; $24$ fixed-point $1/\sqrt{x}$, $1/x$, $\arcsin x$, $(2+1)$D $\Zd$ lattice gauge theory, and $\Ftwo$-bilinear up to $2^{64}$ inputs) backed by $72/72$ standalone zero-trust \texttt{BV-LRAT} proof receipts ($4{,}848{,}893$ RUP steps, $0$ RAT steps, zero Z3 in a $1{,}714$-LoC trusted Rust checker; $1{,}860$ total lines), achieving up to $57.1\%$ cross-bloq fusion Toffoli reductions, $4.88\times$--$7.06\times$ savings over Qualtran's \texttt{ArcSin} stub, $31.2\%$ below Qualtran's MBU \texttt{InvertRealNumber} stub at $12$ bits, and $3.76\times$ on $2^{64}$-input $\mathbb{F}_{2^{32}}$ Wiedemann multiplication. Third, we identify and formalize a \emph{fanout-vs-rank trade-off} showing why small-ratio bilinear rank reductions cut multiplicative AND gates (MPC/MBU regime) yet increase strict unitary Bennett CCX counts. Fourth, on a $10$-bug fuzz-escape soundness benchmark inspired by \texttt{kickmix}, uniform random fuzzing misses $95.0\%$, $82.0\%$, and $61.0\%$ of defects at $10^4$, $10^5$, and $10^6$ shots, whereas AXIOM catches $10/10$ deterministically in $1.1$--$138.7$\,ms; we further report an adversarial modular-\texttt{u16} specification-loophole case study demonstrating why zero-trust proof checking must be paired with overflow-free specification review and mutation testing.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Resource estimates for fault-tolerant quantum simulation in chemistry~\cite{su2021firstquant,rubin2024fusion,ivanov2026sossa} and lattice gauge theory~\cite{godwood2026lgt} rely on coherent reversible circuits that evaluate arithmetic predicates, sums of squares, fixed-point inverse square roots, reciprocals, trigonometric polynomials, modular plaquette sums, and finite-field multipliers. Over the past year, three lines of research have reshaped how such circuits are modeled, optimized, and audited. First, Google Quantum AI's \texttt{Qualtran} library~\cite{harrigan2024qualtran} standardized Bloq-level resource accounting, while its \texttt{kickmix} circuit model and October~2026 framework~\cite{babbush2026ecc,khattar2026kickmix} alongside concurrent LLM-driven compilers~\cite{gu2026discovering,li2026rsa} demonstrated that AI coding agents can dramatically cut logical Toffoli counts when paired with fast classical trajectory simulation. Second, Li et~al.~\cite{li2026rsa} highlighted that narrowing intermediate registers in LLM-compiled circuits introduces rare arithmetic overflows near probability $10^{-10}$ that random trajectory sampling cannot reliably detect. Third, Philipp~\cite{philipp2026zerotrust} demonstrated that delegating assurance to unverified SMT/SAT solvers and proof checkers is itself hazardous, uncovering concrete soundness defects in three production proof checkers (\texttt{drat-trim}, \texttt{lrat-check}, \texttt{lrat-trim}) and five widely used solvers (\texttt{z3}, \texttt{clasp}, \texttt{Boolector}, \texttt{Bitwuzla}, \texttt{Sundance}).
+
+This paper bridges these three threads through an end-to-end empirical study built on \emph{unmodified} AXIOM~\texttt{v10.0.0} and live \texttt{qualtran==0.7.0}. Our goal is neither to inflate gate reductions by mixing incompatible uncomputation models nor to overclaim end-to-end chemistry execution, but to establish exact, reproducible, machine-checked baselines across five contributions:
+\begin{enumerate}
+  \item \textbf{Live \texttt{qualtran==0.7.0} Uncompiled-Stub Census (\cref{sec:census}).} Walking all $82$ non-test modules ($125$ concrete \texttt{Bloq} subclasses, carefully excluding $1$ effectively abstract base class and $9$ Cirq-decomposable \code{GateWithRegisters} classes) shows that $56/125$ ($44.8\%$) are uncompiled cost-formula stubs ($37/70 = 52.9\%$ chemistry; $19/55 = 34.5\%$ arithmetic), $20$ additional chemistry Bloqs are transitively blocked ($57/70 = 81.4\%$ chemistry unflattenable), and only $3/56$ stubs execute under \code{call_classically()}. Live parameter sweeps further expose three upstream stub defects, including negative Toffoli counts in \code{ScaleIntByReal(12,24)} ($-12$ Toffolis) and a \texttt{TypeError} crash in \code{ToContiguousIndex.call_classically()}.
+  \item \textbf{68 Compiled Strict Unitary Bennett Bloqs with 72/72 Zero-Trust \texttt{BV-LRAT} Receipts (\cref{sec:chem,sec:fixedpt}).} Compiling $44$ first-quantized chemistry Bloqs and $24$ fixed-point, $(2+1)$D $\Zd$ LGT, and $\Ftwo$-bilinear Bloqs into strict unitary Bennett $\{\mathrm{X},\mathrm{CX},\mathrm{CCX}\}$ circuits ($U_f^2 = I$, zero ancilla garbage, $T = 4\cdot\CCX$) yields $72/72$ standalone \code{VERIFIED_LRAT} proof receipts ($4{,}848{,}893$ total RUP steps, $0$ RAT steps, zero Z3 in a $1{,}714$-LoC trusted Rust kernel; $1{,}860$ total lines) with $6/6$ single-byte tamper rejections. Cross-bloq algebraic fusion reduces chemistry Toffoli counts by $3.5\%$--$57.1\%$ across all $22$ baseline-vs-fused pairs ($7.7\%$--$57.1\%$ across the representative rows in \cref{tab:chem_fusion}, landing coherent \code{alias_compare_swap} within $1$ Toffoli of Qualtran's MBU composite), beats Qualtran's uncompiled \code{InvertRealNumber} ($12$-bit, $-31.2\%$) and \texttt{ArcSin} ($4.88\times$--$7.06\times$) stubs even without MBU, cuts $(2+1)$D $\Zd$ LGT costs by $2.29\times$--$7.15\times$, and achieves a $3.76\times$ Toffoli win on $2^{64}$-input $\mathbb{F}_{2^{32}}$ Wiedemann tower multiplication via Compositional Bilinear-Lift.
+  \item \textbf{The Bennett Fanout-vs-Rank Trade-Off (\cref{sec:fanout}).} Evaluating nine $\Ftwo$-bilinear circuits exposes a sharp architectural divergence: bilinear rank reductions on small matrix multipliers (\texttt{bmm2x2}--\texttt{bmm4x4}) strictly lower multiplicative AND counts by $8.3\%$--$23.4\%$ (directly winning under MBU or Bristol-Fashion MPC) yet \emph{increase} strict unitary Bennett CCX counts by $37.0\%$--$50.0\%$ because fanout-$\ge 2$ shared products incur compute-plus-uncompute ($2$\,CCX) whereas fanout-$1$ schoolbook products inline directly into output qubits ($1$\,CCX).
+  \item \textbf{10-Bug \texttt{kickmix} Fuzz-Escape Benchmark and Specification-Loophole Case Study (\cref{sec:fuzz}).} Carefully distinguishing \texttt{kickmix} Benchmark~I's exhaustive sweep over $x\in[1,3{,}133{,}452]$ (which omits $x=0$ by antisymmetry) from its large-domain Fiat--Shamir fuzzing ($N\in\{10{,}240, 102{,}400\}$), we construct $10$ realistic arithmetic, uncomputation, and receipt-integrity bugs. Uniform random fuzzing misses $95.0\%$ ($97.6\%$ analytical) at $10^4$ shots, $82.0\%$ ($84.4\%$) at $10^5$ shots, and $61.0\%$ ($63.1\%$) at $10^6$ shots, while AXIOM catches $10/10$ deterministically in $1.1$--$138.7$\,ms. We also document a live adversarial specification loophole caught during our own audit of $12$-bit \code{invert_real_fixed}, proving why overflow-free specification review and contract mutation testing remain indispensable.
+  \item \textbf{Transparent Methodological Boundaries (\cref{sec:arch}).} We keep every AXIOM-emitted \texttt{.py} file byte-identical on disk and document explicitly: (i) the $4$-line zero-gate-change loader shim bridging unmodified AXIOM \texttt{v10.0.0} register types and LSB wire order to \texttt{qualtran==0.7.0}, (ii) the strict separation between measured unitary Bennett counts and unexecuted theoretical $\sim 0.5\times$ MBU projections, and (iii) the use of $11$-qubit dense \texttt{complex128} Cirq statevector positive/negative controls alongside exact algebraic Bennett $U_f = C^\dagger O C$ proofs for $35$--$3{,}356$-qubit suite Bloqs.
+\end{enumerate}
+
+\section{Live Census of Uncompiled Cost-Formula Stubs in \texttt{Qualtran 0.7.0}}
+\label{sec:census}
+
+\subsection{Methodology and Classification Hygiene}
+\label{sec:census_method}
+
+To measure the compilation gap in Google's \texttt{Qualtran} library~\cite{harrigan2024qualtran} without relying on documentation claims or static syntax heuristics, we wrote a programmatic census over the live installed \texttt{qualtran==0.7.0} package (\texttt{cirq==1.7.0}, CPython~\texttt{3.12.10}). Walking every non-test submodule under \code{qualtran.bloqs.chemistry} ($59$ modules) and \code{qualtran.bloqs.arithmetic} ($23$ modules) discovers all subclasses of \texttt{Bloq}. Two subtle Python/Qualtran mechanisms must be handled explicitly to avoid misclassification:
+\begin{itemize}
+  \item \textbf{Hidden abstract base classes:} \code{qualtran.bloqs.arithmetic.comparison._HalfComparisonBase} stacks \code{@cached_property} over \code{@abc.abstractmethod} on an \texttt{attrs} \texttt{@frozen} slotted class, causing \code{inspect.isabstract} to return \texttt{False}. Inspecting the \texttt{attrs}-generated \code{__getattr__} cached-property function table generically excludes \code{_HalfComparisonBase} ($1$ excluded abstract base), yielding $55$ concrete arithmetic Bloqs and $125$ concrete Bloqs total.
+  \item \textbf{Cirq-decomposable \texttt{GateWithRegisters} non-stubs:} Nine concrete Bloqs ($2$ in chemistry: \texttt{PrepareHubbard}, \texttt{SelectHubbard}; $7$ in arithmetic: \texttt{Add}, \texttt{OutOfPlaceAdder}, \texttt{BiQubitsMixer}, \texttt{LessThanConstant}, \texttt{LessThanEqual}, \texttt{SingleQubitCompare}, \texttt{HammingWeightCompute}) do not override \code{build_composite_bloq}, yet decompose cleanly at top level via \code{decompose_from_registers} or a custom \code{decompose_bloq}. Testing \code{decompose_bloq()} live on concrete non-symbolic integer instances (sorting \texttt{BloqExample}s by smallest total qubit count and providing explicit concrete integer factories for symbolic or example-less classes) separates these $9$ non-stubs from genuine uncompiled stubs.
+\end{itemize}
+
+For every Bloq that decomposes at top level, we also walk its recursive decomposition DAG (unwrapping \texttt{Adjoint} and \texttt{Controlled} wrappers) across all \code{qualtran.bloqs.*} modules---excluding only atomic primitives under \code{basic_gates}, \code{bookkeeping}, and \code{mcmt.and_bloq}---to detect whether full flattening to elementary gates terminates in an uncompiled stub. Finally, we evaluate \code{QECGatesCost()} across concrete parameter sweeps ($n_p\in\{4,6,8,10\}$, $n_m\in\{8,12\}$, $\mathrm{bitsize}\in\{8,12,16\}$) and invoke \code{call_classically()} live on valid register inputs.
+
+\input{tables/tab_census}
+
+\subsection{Census Results and Transitive Flattening Barrier}
+
+\cref{tab:census} summarizes the exact disjoint partition across all $125$ concrete Bloqs ($56$ direct uncompiled stubs $+$ $20$ transitively blocked $+$ $49$ fully flattenable $= 125$). Three findings stand out:
+\begin{enumerate}
+  \item \textbf{Over half of chemistry Bloqs and 100\% of multiplication/trigonometric arithmetic Bloqs are uncompiled stubs.} Exactly $37/70$ ($52.9\%$) concrete chemistry Bloqs and $19/55$ ($34.5\%$) concrete arithmetic Bloqs ($15$ public plus $4$ internal \code{_shims}) raise \code{DecomposeNotImplementedError} at concrete integer parameters ($56/125 = 44.8\%$ combined). In particular, \emph{all eight} classes in \code{qualtran.bloqs.arithmetic.multiplication} (\code{InvertRealNumber}, \code{MultiplyTwoReals}, \code{PlusEqualProduct}, \texttt{Product}, \code{ScaleIntByReal}, \texttt{Square}, \code{SquareRealNumber}, \code{SumOfSquares}) and \emph{both} classes in \code{qualtran.bloqs.arithmetic.trigonometric} (\texttt{ArcSin}, \texttt{ArcTan}) lack gate-level decompositions.
+  \item \textbf{81.4\% of chemistry Bloqs cannot be flattened to elementary gates.} Beyond the $37$ direct leaf stubs, another $20$ top-level decomposable chemistry Bloqs transitively hit uncompiled stubs: $19$ via chemistry/arithmetic stubs (e.g., \texttt{PrepareNuState} wires together the five stubs \texttt{FlagZeroAsFailure}, \texttt{PrepareMu\allowbreak UnaryEncodedOneHot}, \texttt{PrepareNu\allowbreak SuperPositionState}, \texttt{TestNuLessThanMu}, and \texttt{TestNuInequality}; \texttt{PairPotential} and \texttt{PotentialEnergy} depend on \texttt{SumOfSquares}, \texttt{NewtonRaphson\allowbreak Approx\allowbreak Inverse\allowbreak SquareRoot}, \texttt{Polynmomial\allowbreak Evaluation\allowbreak Inverse\allowbreak SquareRoot} [\emph{sic}], and \texttt{QuantumVariableRotation}) plus \texttt{PrepareHubbard}, which decomposes at top level via Cirq yet transitively calls the cross-package uncompiled stub \code{mod_arithmetic.mod_addition.ModAddK}. Thus $57/70$ ($81.4\%$) of all concrete chemistry Bloqs in \texttt{qualtran==0.7.0} cannot be lowered to executable circuits.
+  \item \textbf{94.6\% of stubs also lack working classical simulation.} Across all $56$ direct stubs, only $3$ (\texttt{ArcSin}, \code{PlusEqualProduct}, \texttt{Square}) succeed under live \code{call_classically()}; $0/37$ chemistry stubs do.
+\end{enumerate}
+
+\subsection{Live Upstream Stub Pathologies Exposed by Concrete Sweeps}
+\label{sec:pathologies}
+
+Unchecked analytical cost formulas can silently violate physical monotonicity or type contracts without triggering any compiler error. Our concrete sweeps exposed three live defects in \texttt{qualtran==0.7.0}:
+\begin{enumerate}
+  \item \textbf{Non-monotonic and negative Toffoli counts in \texttt{ScaleIntByReal}:} \code{ScaleIntByReal.build_call_graph} hardcodes the formula $r(2i-1)-i^2$ for \code{r_bitsize}~$r$ and \code{i_bitsize}~$i$ without enforcing $r\ge i$. Whenever $i > r$, the reported Toffoli count decreases as input width grows, causing \texttt{NewtonRaphson\allowbreak ApproxInverseSquareRoot} with \texttt{poly=12, target=24} to report \emph{fewer} Toffolis at $n_p=10$ ($x_{\mathrm{sq}}=22$: $1{,}202$ Toffolis) than at $n_p=4$ ($x_{\mathrm{sq}}=10$: $1{,}298$ Toffolis). At $(r,i)=(12,24)$, \texttt{ScaleIntByReal(12,24)} returns \textbf{$-12$ Toffolis} (\code{total_t_count}~$=-48$).
+  \item \textbf{Broken classical simulator signature in \texttt{ToContiguousIndex}:} \texttt{ToContiguousIndex(8,16)} declares output register \texttt{s} as \code{Side.THRU} in its \texttt{Signature}, yet defines \texttt{on\_classical\_vals(self, mu, nu)} without parameter \texttt{s}, causing \texttt{call\_classically(mu=1, nu=1, s=0)} to crash unconditionally with \texttt{TypeError}.
+  \item \textbf{Unresolved symbolic Big-$O$ placeholder in \texttt{ArcTan}:} Even at concrete integer width \code{ArcTan(8,8)}, \code{QECGatesCost()} returns symbolic $T = 512\,\texttt{\_c0}$ via an unbound SymPy symbol allocator placeholder.
+\end{enumerate}
+Compiling circuits down to explicit gates and verifying them mechanically makes defects such as negative gate counts impossible by construction.
+
+\section{Zero-Trust Compilation Architecture and Honest Methodological Boundaries}
+\label{sec:arch}
+
+\subsection{Unmodified AXIOM \texttt{v10.0.0} Pipeline and Zero-Trust \texttt{BV-LRAT}}
+
+Every oracle in this study is compiled by \emph{unmodified} AXIOM~\texttt{v10.0.0} (\texttt{axiom 10.0.0}) from a typed bit-vector specification (\texttt{req} preconditions, \texttt{ens} postconditions, pure executable body) simultaneously into: (i) a Google Qualtran \texttt{Bloq} Python module, (ii) an OpenQASM~3.0 circuit over $\{\mathrm{x},\mathrm{cx},\mathrm{ccx}\}$, and (iii) a standalone \texttt{BV-LRAT} proof receipt (\texttt{.lrat.json}).
+
+AXIOM compiles reversible functions into strict unitary Bennett~\cite{bennett1973logical} clean-ancilla XOR oracles of the form
+\begin{equation}
+  U_f = C^\dagger\, O\, C : \quad \ket{x}\ket{y}\ket{0^a} \longmapsto \ket{x}\ket{y \oplus f(x)}\ket{0^a},
+  \label{eq:bennett}
+\end{equation}
+using only $\{\mathrm{X},\mathrm{CX},\mathrm{CCX}\}$ gates ($T = 4\cdot\CCX$, zero mid-circuit measurements). Because $C^\dagger$ mirrors the forward compute network $C$ in exact reverse around the CNOT fanout $O$ into the output register, every emitted circuit satisfies exact involution $U_f^2 = I$ and zero ancilla garbage on all computational basis states and superpositions.
+
+To eliminate untrusted SMT/SAT solvers from the trusted computing base (motivating Philipp's zero-trust principle~\cite{philipp2026zerotrust}), AXIOM binds the compiled circuit's canonical binary wire representation via a cryptographic \texttt{BLAKE3} digest to a CaDiCaL-generated LRAT~\cite{cruzfilipe2017lrat} refutation proving that no input satisfying \texttt{req} can violate \texttt{ens}. An independent standalone verifier (\texttt{axiom verify-lrat}, $1{,}714$ non-blank, non-comment Rust LoC / $1{,}860$ total lines across \code{axiom-bv-lrat-tcb} and \code{axiom-lrat-tcb}, with zero Z3 in the TCB) replays every reverse unit propagation (RUP) step offline and validates the \texttt{BLAKE3} circuit-to-proof binding. For high-width $\Ftwo$-bilinear tower multiplications ($2^{16}$--$2^{64}$ inputs), AXIOM applies \emph{Compositional Bilinear-Lift} \texttt{BV-LRAT}, certifying bilinear identities symbolically over field generators without exponential bit-blasting. To guard against vacuous specifications, we additionally audit contracts with \texttt{AxiomSpecMut~v2}, which mutates operators and literals in the executable body, prunes semantically equivalent mutants, and measures the fraction of non-equivalent mutants killed by \texttt{ens}.
+
+\subsection{Explicit Disclosures and Verification Boundaries}
+\label{sec:disclosures}
+
+To maintain complete scientific transparency, we highlight three structural boundaries of our artifacts and test harness:
+\begin{enumerate}
+  \item \textbf{Zero-gate-change \texttt{qualtran==0.7.0} loader shim:} Unmodified AXIOM~\texttt{v10.0.0} emits \texttt{Register("inp", N)} with bare integer widths and LSB-first wire ordering, whereas the live \texttt{qualtran==0.7.0} release enforces typed \texttt{QBit()}/\allowbreak\texttt{QUInt(N)} registers and big-endian \code{bb.split}/\code{bb.join}. To keep every emitted \texttt{.py} file $100\%$ verbatim on disk (preserving its certified \code{artifact_blake3} digest), our evaluation harness loads unmodified Bloqs via a $4$-line in-memory compatibility shim mapping integer register widths to \texttt{QBit()}/\allowbreak\texttt{QUInt(N)} and reversing \texttt{split}/\texttt{join} slices for width $>1$. Zero quantum gates (\texttt{XGate}, \texttt{CNOT}, \texttt{Toffoli}, \texttt{Allocate}, \texttt{Free}) are added, removed, or reordered.
+  \item \textbf{Strict unitary Bennett vs.\ measurement-based uncomputation (MBU):} All $68$ compiled circuits are strict unitary Bennett $\{\mathrm{X},\mathrm{CX},\mathrm{CCX}\}$ circuits ($0$ measurements). Many \texttt{Qualtran} analytical stubs and \texttt{kickmix}~\cite{khattar2026kickmix} instead assume Gidney's measurement-based temporary logical-\texttt{AND} uncomputation~\cite{gidney2018halving}, which saves roughly half the Toffoli gates on compute--uncompute pairs at the price of mid-circuit $X$-basis measurements and classically controlled Clifford fixups. Throughout this paper, we report \emph{exact measured unitary CCX counts} alongside live Qualtran MBU stub formulas; any $\sim 0.5\times$ MBU projection is clearly labeled theoretical and unexecuted.
+  \item \textbf{Statevector width cap vs.\ algebraic Bennett proof:} Dense \texttt{complex128} Cirq statevector simulation scales as $O(2^Q)$ and is tractable up to $Q\le 14$ qubits. Because all $68$ compiled suite Bloqs span $35$--$3{,}356$ qubits ($0/68$ eligible for dense $2^Q$ statevector), our harness verifies: (a) live \texttt{qualtran==0.7.0} \code{QECGatesCost()} and \code{call_graph()} ($\texttt{Allocate} = \texttt{Free} = n_{\mathrm{anc}}$) on $68/68$ Bloqs; (b) classical equivalence against the parsed \texttt{.axiom} AST on $68/68$ Bloqs ($27$ exhaustive over all inputs $+$ $41$ at $100{,}000$ corner and random vectors, with both zero and random target initialization); (c) exact OpenQASM~3.0 gate-by-gate parity on $68/68$ Bloqs; (d) exact structural Bennett mirror verification $U_f = C^\dagger O C$ proving $U_f^2 = I$ and zero ancilla leakage algebraically on $68/68$ Bloqs; and (e) full dense \texttt{complex128} Cirq statevector verification on an $11$-qubit reference control pair (\code{FlagZero4bitBloq}: max ancilla leakage $0.0$, $\|U^2 - I\| = 0.0$ across all $16$ basis states and uniform superposition; negative control \code{CorruptedFlagZero4bitBloq} with one dropped uncompute Toffoli: ancilla leakage $1.0$, $\|U^2 - I\| = \sqrt{2}$). All $211/211$ automated interoperability tests pass under \texttt{pytest}.
+\end{enumerate}
+
+\section{First-Quantized Quantum Chemistry Oracle Suite and Cross-Bloq Fusion}
+\label{sec:chem}
+
+First-quantized electronic-structure algorithms~\cite{su2021firstquant,rubin2024fusion,ivanov2026sossa} are increasingly attractive in low-filling orbital regimes (where Ivanov et~al.~\cite{ivanov2026sossa} show $3.4\times$--$15.9\times$ QPE Toffoli reductions over second quantization at minimal logical qubit counts, with multiplexed unitaries accounting for $83\%$ of $[\mathrm{MnO}_4]^-$ block-encoding Toffolis). In plane-wave first quantization~\cite{su2021firstquant}, momentum transfer state preparation (\code{PrepareNuState}) delegates its core arithmetic predicates to five uncompiled stubs in \code{qualtran.bloqs.chemistry.pbc.first_quantization.prepare_nu}.
+
+We compile $44$ strict unitary Bennett circuits across five chemistry oracle families, generating $48$ \texttt{BV-LRAT} receipts ($44$ entry circuits plus $4$ compositional helper receipts for Dadda 3D sums of squares \code{sos_dadda_p3}--\code{sos_dadda_p6}). All $48/48$ receipts pass independent \texttt{axiom verify-lrat} replay with $2{,}201{,}474$ total RUP steps and $0$ RAT steps ($3/3$ single-byte receipt tamper checks rejected via \code{E0331_LRAT_HASH_MISMATCH}). On \texttt{AxiomSpecMut~v2}, all $37/37$ circuits within Z3's $30$\,s nonlinear-BV budget achieve a $1.000$ kill ratio ($765/765$ non-equivalent mutants killed, $34$ equivalent pruned, $0$ survivors); the remaining $7$ wide nonlinear-BV circuits (\code{sum_of_squares_3d_fused_np6} and the $6$ modular/fused \code{test_nu_inequality} instances at $(n_p,n_m)\in\{(4,8),(5,10),(6,12)\}$) time out in Z3's Tier-1 mutation loop yet are certified directly by CaDiCaL \texttt{BV-LRAT} against exact overflow-free equality postconditions in $0.8$--$28.8$\,s per entry receipt ($37.7$\,s combined including the compositional \code{sos_dadda_p6} helper at $(6,12)$).
+
+\input{tables/tab_chem_fusion}
+
+\cref{tab:chem_fusion} reports representative modular vs.\ cross-bloq fused comparisons alongside live \texttt{qualtran==0.7.0} baselines:
+\begin{itemize}
+  \item \textbf{\code{FlagZeroAsFailure} ($n_p\in\{4,6,8,10\}$):} Replacing the uncompiled stub ($3n_p + 2$ MBU Toffolis), our exact Su et~al.\ Eq.~(80) signed-magnitude $-0$ predicate compiles to $6n_p + 3 = 27, 39, 51, 63$ CCX ($2\cdot\mathrm{MBU}-1$ via output-spine inlining). For the combined $-0 \lor (0,0,0)$ predicate, factoring common zero-magnitude tests reduces CCX by $3.5\%$--$15.7\%$ ($33\to 31$, $51\to 43$, $57\to 55$, $75\to 67$).
+  \item \textbf{\code{TestNuLessThanMu} ($n_p\in\{4,6,8,10\}$):} Fusing the three coordinate comparisons $|\nu_x|,|\nu_y|,|\nu_z| < 2^{\mu-2}$ via a shared bitwise-OR mask lowers CCX from $6n_p+3$ to $6n_p-1$ ($-6.4\%$ to $-14.8\%$, ancillas $-20.0\%$ to $-26.9\%$). Exploiting Su et~al.\ Eq.~(78)'s nested-box invariant via an XOR-spine yields exact $5n_p$ CCX ($20, 30, 40, 50$), cutting CCX by $20.6\%$--$25.9\%$, ancillas by $53.8\%$, and CNOTs by $75.8\%$--$77.8\%$.
+  \item \textbf{\texttt{SumOfSquares3D} ($n_p\in\{4,5,6\}$):} Replacing the uncompiled \texttt{SumOfSquares(n\_p, k=3)} stub, cross-coordinate Dadda/carry-save-adder (CSA) compression cuts Bennett CCX by $27.3\%$--$31.5\%$ ($133\to 96$, $213\to 146$, $311\to 226$), reduces ancillas by $41.0\%$--$43.3\%$, and lowers Toffoli depth ($23\to 21$, $29\to 27$, $35\to 33$).
+  \item \textbf{\code{TestNuInequality} ($(n_p,n_m)\in\{(3,6),(4,8),(5,10),(6,12)\}$):} Combining Dadda 3D sums of squares, zero-AND one-hot bit-spread for $\mu^2$, and dead low-bit pruning in $(\|\nu\|^2\cdot m)\gg n_m < \mu^2$ lowers CCX by $7.7\%$--$14.8\%$---saving $124$ CCX ($1{,}075\to 951$, $-11.5\%$), $297$ ancillas ($-18.0\%$), and $4$ depth layers at $(6,12)$ under two-receipt zero-gap \texttt{BV-LRAT} certification.
+  \item \textbf{\code{AliasCompareSwap} ($b\in\{8,12,16\}$):} Fusing coherent alias sampling~\cite{babbush2018spectra} $(\text{keep} > \text{coin})\,?\,\text{idx} : \text{alt}$ into a single $3b$-Toffoli XOR-mux cuts CCX by \textbf{$57.1\%$} ($56\to 24$, $84\to 36$, $112\to 48$) and ancillas by $33.6\%$--$33.8\%$ (e-graph reversible cost $36.25 \to 14.05$ at $b=8$, Pareto-optimal and LRAT-certified). Notably, our strict unitary circuit ($24, 36, 48$ CCX) lands within \textbf{$1$ Toffoli} of Qualtran's implemented MBU composite \code{LessThanEqual+CSwap} ($23, 35, 47$ Toffoli-equivalent) while eliminating all $15$--$31$ mid-circuit measurements.
+\end{itemize}
+
+\section{Fixed-Point Chemistry, $(2+1)$D $\Zd$ LGT, and the Bennett Fanout-vs-Rank Trade-Off}
+\label{sec:fixedpt}
+
+Our second suite comprises $24$ strict unitary Bennett Bloqs spanning fixed-point real-space chemistry, $(2+1)$D $\Zd$ lattice gauge theory, and $\Ftwo$-bilinear arithmetic. Every oracle ($24/24$) passes independent \texttt{axiom verify-lrat} replay ($2{,}647{,}419$ total RUP steps, $0$ RAT steps; $3/3$ single-byte tamper rejections) and live \texttt{qualtran==0.7.0} interoperability. Combined across both suites, all $72/72$ receipts verify with $4{,}848{,}893$ RUP steps and $0$ RAT steps.
+
+\subsection{Fixed-Point Chemistry Oracles and $(2+1)$D $\Zd$ Lattice Gauge Theory}
+
+\input{tables/tab_fixedpt_lgt}
+
+\cref{tab:fixedpt_lgt} details our $15$ fixed-point chemistry and LGT oracles:
+\begin{itemize}
+  \item \textbf{Coulomb $1/\sqrt{x}$ with formal $x=0$ guard (\code{inv_sqrt_coulomb_fixed}, $b\in\{8,12,16\}$):} Building on fixed-point Newton--Raphson schemes~\cite{haner2018arithmetic,rubin2024fusion}, Google Quantum AI's \texttt{kickmix} Benchmark~I~\cite{khattar2026kickmix} computes $e^{2\pi i/\sqrt{x}}$ for $n_p=10$ ($22$-bit $x\in[1,3{,}133{,}452]$, $24$-bit relative error, $Q=260$, $7{,}735$ Toffolis $+37$ \code{Z_POW} rotations via MBU) while explicitly excluding $x=0$ under an antisymmetry assumption. Our suite compiles complete reversible fixed-point $1/\sqrt{x}$ circuits over the \emph{entire} domain $[0, 2^b-1]$ with fractional precision $p\in\{10,12\}$ ($p=10$ for $b=8$; $p=12$ for $b\in\{12,16\}$)---proving both a formal $x=0$ singularity sentinel flag and exact $<1$\,ULP accuracy via overflow-free $48$-bit pure-\texttt{u16} limb inequalities $x(y-1)^2 \le 2^{2p} \le x(y+1)^2$ across all $2^b$ inputs, including all $65{,}536$ inputs at $b=16$ ($698$ CCX, $\max\text{ULP}=0.9844$, $113{,}472$ RUP, \texttt{AxiomSpecMut}~$1.000$).
+  \item \textbf{Reciprocal $1/x$ and $\arcsin x$ stub replacements:} Replacing Qualtran's uncompiled \texttt{InvertRealNumber} stub with formal $x=0$ guards and $<1$\,ULP \texttt{BV-LRAT} proofs yields $326$ CCX at $b=8$ (vs.\ $336$ Toffoli-equiv stub) and $670$ CCX at $b=12$---\textbf{$31.2\%$ fewer Toffolis} than Qualtran's $974$-Toffoli-equivalent MBU stub even under strict unitary Bennett. Replacing Qualtran's uncompiled \texttt{ArcSin} stub with odd degree-$5$ minimax polynomials plus aligned dyadic tails cuts Toffolis by \textbf{$7.06\times$} at $b=8$ ($1{,}091$ vs.\ $7{,}702$ CCX, $\max\text{ULP}=1.1173$) and \textbf{$4.88\times$} at $b=12$ ($3{,}182$ vs.\ $15{,}524$ CCX, $\max\text{ULP}=2.6107$), certifying monotonicity, range bounds, and inverse $\sin$ residuals (\texttt{AxiomSpecMut} $0.833$ at $b=8$ with $4$ survivors and $0.938$ at $b=12$ with $1$ of $16$ tested within budget, where every surviving mutant shifts outputs by $1$\,ULP while remaining inside the contract's $\pm 2$-ULP [$b=8$] and $\pm 3$-ULP [$b=12$] inverse-$\sin$ residual tolerance).
+  \item \textbf{$(2+1)$D $\Zd$ Lattice Gauge Theory ($d\in\{3,5,7,16\}$):} Godwood et~al.~\cite{godwood2026lgt} showed that qubit block encodings of $(2+1)$D $\Zd$ LGT scale as $(\frac{59}{2}m_q + 5)N_\square - 1$ Toffolis per step ($m_q=\lceil\log_2 d\rceil$, with $24 m_q N_\square$ in the magnetic plaquette sector) compared to $3N_\square - 1$ qudit Toffolis ($18.4\times$--$69.1\times$ savings on $8\times 8$ to $64\times 64$ lattices for $d=5$--$97$). Because their qubit baseline uses unoptimized modular arithmetic, we compiled exact, \texttt{BV-LRAT}-certified qubit plaquette orientation sums $(u_1 + u_2 - u_3 - u_4)\bmod d$ and Gauss-law vertex checks $(e_{\mathrm{in},1}+e_{\mathrm{in},2}-e_{\mathrm{out},1}-e_{\mathrm{out},2})\bmod d = 0$ (all $8/8$ with \texttt{AxiomSpecMut}~$1.000$). Exploiting Karatsuba-trit encoding for $\mathbb{Z}_3$ ($16$ and $13$ CCX, $4.56\times$ and $7.15\times$ below naive modular subtraction), compressed carry folding for $\mathbb{Z}_5$ ($66$ and $41$ CCX, $2.29\times$ and $4.76\times$), and radix-$8$ one's-complement end-around carry for $\mathbb{Z}_7$ ($42$ and $31$ CCX, $3.60\times$ and $6.29\times$) substantially tightens the qubit arithmetic baseline.
+\end{itemize}
+
+\subsection{The Bennett Fanout-vs-Rank Trade-Off on $\Ftwo$-Bilinear Oracles}
+\label{sec:fanout}
+
+A surprising architectural phenomenon emerged when we compiled nine $\Ftwo$-bilinear algebraic circuits---Wiedemann binary-field extension towers $T_2$--$T_5$ ($\mathbb{F}_{2^4}$ through $\mathbb{F}_{2^{32}}$, domain up to $2^{64}$), characteristic-$2$ $4\times 4$ matrix squaring (\texttt{sq4}), and fast binary matrix multipliers (\texttt{bmm2x2}, \texttt{bmm2x2x3}, \texttt{bmm3x3} Laderman, \texttt{bmm4x4} Strassen)---using AXIOM's Stage-1 flip-graph algebraic optimizer and Compositional Bilinear-Lift \texttt{BV-LRAT}.
+
+\begin{proposition}[Bennett Fanout-vs-Rank Trade-Off]
+\label{prop:fanout}
+Let a bilinear map $f:\Ftwo^n \times \Ftwo^m \to \Ftwo^k$ be realized by an XOR--AND straight-line program with $R = R_{\mathrm{f1}} + R_{\mathrm{sh}}$ multiplicative AND gates, where $R_{\mathrm{f1}}$ gates have fanout~$1$ directly into distinct output parity wires and $R_{\mathrm{sh}}$ gates are shared (fanout $\ge 2$) or feed downstream nonlinear layers. Under measurement-based uncomputation (MBU) or Bristol-Fashion MPC, the non-Clifford cost scales directly with multiplicative rank $R = R_{\mathrm{f1}} + R_{\mathrm{sh}}$. Under strict unitary Bennett $\{\mathrm{X},\mathrm{CX},\mathrm{CCX}\}$ compilation with fanout-$1$ output inlining, the Toffoli cost is
+\begin{equation}
+  \CCX_{\mathrm{Bennett}} = R_{\mathrm{f1}} + 2\,R_{\mathrm{sh}}.
+  \label{eq:fanout_tradeoff}
+\end{equation}
+Consequently, replacing a fanout-$1$ schoolbook baseline ($\CCX_{\mathrm{base}} = R_0$) with a rank-$R$ shared-product scheme ($R_{\mathrm{f1}} \approx 0$, $R_{\mathrm{sh}} = R$) reduces strict unitary Bennett CCX if and only if $2R < R_0$ (a $>50\%$ multiplicative rank reduction), whereas any $R < R_0$ strictly wins under MBU/MPC.
+\end{proposition}
+
+\input{tables/tab_gf2_fanout}
+
+\cref{tab:gf2_fanout} confirms \cref{prop:fanout} quantitatively across all nine $\Ftwo$-bilinear oracles. On small-ratio BMM rank reductions (\texttt{bmm2x2}: $8\to 7$ ANDs, $-12.5\%$; \texttt{bmm2x2x3}: $12\to 11$, $-8.3\%$; \texttt{bmm3x3}: $27\to 23$, $-14.8\%$; \texttt{bmm4x4}: $64\to 49$, $-23.4\%$), every algebraic scheme strictly reduces AND rank in the MBU/MPC regime yet increases strict unitary Bennett CCX by $37.0\%$--$50.0\%$ ($8\to 11$, $12\to 18$, $27\to 37$, $64\to 94$) because Strassen/Laderman products have fanout $\ge 2$ while schoolbook inner products inline directly onto output wires with fanout~$1$. Conversely, whenever algebraic reductions exceed the $2\times$ threshold---or when the schoolbook baseline itself requires intermediate modular reduction (shared fanout)---AXIOM wins decisively in \emph{both} regimes: \texttt{sq4} halves ANDs ($60\to 30$, $-50.0\%$) and reduces Bennett CCX ($60\to 54$, $1.11\times$), while Wiedemann towers scale cleanly from $T_2$ ($1.53\times$) to $T_5$ over $2^{64}$ inputs: $480$ vs.\ $1{,}805$ CCX ($3.76\times$ win) and $243$ vs.\ $1{,}024$ ANDs ($-76.3\%$), certified by Compositional Bilinear-Lift \texttt{BV-LRAT} in $1{,}776{,}389$ RUP steps ($0$ RAT, $32.3$\,s).
+
+\section{The \texttt{kickmix} Fuzz-Escape Soundness Benchmark and Specification Case Study}
+\label{sec:fuzz}
+
+\subsection{Where Trajectory Fuzzing Succeeds---and Where It Escapes}
+
+Google Quantum AI's \texttt{kickmix} framework~\cite{khattar2026kickmix} pairs SIMD bit-packed classical trajectory simulation ($6.0\times 10^{10}$ instructions/s on one CPU core) with the Fiat--Shamir heuristic~\cite{fiat1987prove} to certify agent-compiled circuits. It is crucial to state \texttt{kickmix}'s guarantees accurately:
+\begin{itemize}
+  \item On small enumerable domains such as Benchmark~I ($n_p=10$, $22$-bit $x\in[1, 3{,}133{,}452]$), \texttt{kickmix} runs \emph{exhaustively} ($64$ shots per $x$, $200{,}540{,}928$ total shots, $k=0$ failures). Yet even this exhaustive sweep explicitly excludes $x=0$ under an antisymmetry assumption---leaving any unguarded $x=0$ singularity outside verification.
+  \item On large domains such as Benchmark~II (DQI $[4095, 4025, 71]$ over $\mathbb{F}_{2^{12}}$, $840$-qubit syndrome), exhaustive simulation is infeasible and \texttt{kickmix} certifies a Clopper--Pearson upper confidence bound $\varepsilon^+ \approx 88.7/N$ at confidence $1-2^{-128}$: $N=10{,}240$ passing shots certify $\varepsilon^+ < 1\%$, and $N=102{,}400$ passing shots certify $\varepsilon^+ < 0.1\%$~\cite{khattar2026kickmix}.
+\end{itemize}
+As Li et~al.~\cite{li2026rsa} observe on LLM-compiled RSA-2048 circuits, ``narrowing intermediate sum registers saves qubits across the circuit, but introduces rare arithmetic overflows near probability $10^{-10}$ that random simulation cannot reliably detect.'' Even $10^6$ random shots have probability $(1-10^{-10})^{10^6} \approx 0.9999$ of missing such a defect.
+
+\input{tables/tab_fuzz_escape}
+
+\subsection{10-Bug Fuzz-Escape Results}
+
+To quantify this soundness gap directly on chemistry and LGT arithmetic primitives, we authored $10$ realistic defects paired with clean positive controls: (a) Coulomb $1/\sqrt{x}$ $x=0$ singularity fallthrough ($p=2^{-16}$); (b) 3D \code{SumOfSquares} $18$-bit carry-wrap at $(255,255,255)$ ($p=2^{-24}$); (c) \code{TestNuInequality} strict $<$ vs.\ $\le$ diagonal boundary slip ($p=2^{-20}$); (d) \code{FlagZeroAsFailure} signed-magnitude $-0$ alias omission ($p=7\cdot 2^{-24}$); (e) \code{InvertRealNumber} \texttt{Q0.20} saturation-edge ULP wrap at $x=1$ ($p=2^{-20}$); (f) \code{TestNuLessThanMu} off-by-one shift at $\mu=2$ ($p=1/14{,}680{,}064$); (g) $\mathbb{Z}_7$ LGT $8$-link Wilson loop modular subtraction underflow ($p=45/7^8$); (h) compressed $30$-bit index carry-drop ($p=2^{-30}$); (i) corrupted Phase-3 Bennett uncomputation (one dropped Toffoli, breaking $U_f^2 = I$ while preserving $100\%$ of classical output bits); and (j) a $1$-byte bit flip inside a \texttt{BV-LRAT} receipt.
+
+\cref{tab:fuzz_escape} compares $20$ seeded uniform random fuzz trials at $N\in\{10^4, 10^5, 10^6\}$ against AXIOM~\texttt{v10.0.0} formal checking (\code{QF_BV} obligation inspection $+$ contract-sealed verification for (a)--(h), Cirq \texttt{complex128} statevector involution for (i), and \texttt{axiom verify-lrat} for (j)). Uniform random fuzzing misses \textbf{$95.0\%$} ($97.6\%$ exact analytical) of bugs at $10^4$ shots, \textbf{$82.0\%$} ($84.4\%$) at $10^5$ shots, and \textbf{$61.0\%$} ($63.1\%$) even at $10^6$ shots. AXIOM catches \textbf{$10/10$ ($100\%$)} deterministically---producing exact bitstring counterexamples for (a)--(h), exact leakage norm $1.0$ and $\|U^2 - I\| = \sqrt{2}$ for (i), and \code{E0331_LRAT_HASH_MISMATCH} for (j)---in $1.1$--$138.7$\,ms, while all $10/10$ clean positive controls pass.
+
+\subsection{Adversarial Case Study: Catching a Modular-\texttt{u16} Specification Loophole}
+\label{sec:spec_loophole}
+
+Zero-trust proof checking eliminates solver soundness bugs~\cite{philipp2026zerotrust}, but---as Philipp emphasizes---``zero trust moves trust; it does not remove it. Once code, proofs, and solvers are checked, the specifications carry the weight, and agents also produce them.'' During our independent adversarial audit of \code{invert_real_fixed_b12}, we encountered a concrete demonstration of this principle.
+
+An initial specification wrote the $<1$\,ULP reciprocal bracket in native \texttt{u16} arithmetic:
+\[
+  \texttt{ens}\;(x = 0) \;\lor\; \bigl[\bigl(x \cdot (y - 1) \le 4096\bigr) \;\land\; \bigl(x \cdot (y + 1) \ge 4096\bigr)\bigr],
+\]
+where $y = \texttt{ret}\,\&\,8191$. At $b=8$, the maximum product is $255 \times 257 = 65{,}535 < 2^{16}$, so no wraparound occurs. At $b=12$, however, $x(y\pm 1)$ reaches $4095 \times 4097 = 16{,}777{,}215 \gg 2^{16}$, and \texttt{BV-LRAT} faithfully interprets \texttt{u16} multiplication modulo $65{,}536$. An adversarial buggy oracle returning $\texttt{ret} = 33$ (a $16.5\times$ error relative to the true value $2$) at $x = 2048$ satisfies $(2048 \times 32) \bmod 65536 = 0 \le 4096$ and $(2048 \times 34) \bmod 65536 = 4096 \ge 4096$, and was \emph{accepted as} \texttt{VERIFIED\_LRAT} by unmodified AXIOM. Replacing the modular products with exact overflow-free $2$-limb base-$256$ helpers (\code{check_xy_le_4096} and \code{check_xy_ge_4096}, max intermediate $65{,}025 < 65{,}536$) immediately closed the loophole: the same $x=2048 \to \texttt{ret}=33$ attack is now deterministically rejected (\texttt{SAT}, exit code~$1$), while the honest $670$-CCX circuit re-certifies cleanly ($29{,}052$ RUP steps, $0$ RAT, \texttt{AxiomSpecMut}~$1.000$ killing $21/21$ non-equivalent mutants).
+
+\section{Related Work, Limitations, and Future Directions}
+\label{sec:related}
+
+Our work sits at the intersection of four rapid developments from late~2026:
+\begin{itemize}
+  \item \textbf{Clean-ancilla pebbling vs.\ MBU:} Building on Bennett's reversible space--time trade-offs~\cite{bennett1973logical,bennett1989time}, Ueda's Pebbling Strategy Composition (PSC)~\cite{ueda2026psc} composes local Bennett, divide-and-conquer, and eager cleanup schedules over XOR--AND graphs under strict clean-ancilla XOR semantics (\cref{eq:bennett}), strictly reducing Toffoli counts over the best whole-network baseline on $174/225$ jointly feasible caps (tying $51$ and uniquely feasible on $28$ additional caps across $24$ ISCAS85/EPFL benchmarks). Coupling AXIOM's algebraic fusion and \texttt{BV-LRAT} certification with PSC-style interval pebbling or certified measurement-based uncomputation~\cite{gidney2018halving,khattar2026kickmix} is the primary route to lowering peak qubit counts on wide chemistry oracles.
+  \item \textbf{Agentic circuit synthesis and analytical tail bounds:} Khattar et~al.~\cite{khattar2026kickmix}, Gu et~al.~\cite{gu2026discovering}, and Li et~al.~\cite{li2026rsa} show how fast simulation and analytical tail bounds drive large-scale circuit discovery (bringing RSA-2048 below $10^9$ Toffolis at $2{,}433$--$2{,}485$ qubits~\cite{li2026rsa}). Our \texttt{BV-LRAT} pipeline complements trajectory simulation by providing exact all-input certification on arithmetic kernels and eliminating rare corner escapes entirely.
+  \item \textbf{Zero-trust formal verification:} Philipp~\cite{philipp2026zerotrust} certified $3{,}726/3{,}726$ Verus SMT queries and $15{,}662$ ASP proofs via independent Isabelle/HOL and Verus checkers while uncovering soundness bugs across $3$ proof checkers and $5$ solvers. AXIOM's standalone \texttt{BV-LRAT} kernel applies the same zero-trust philosophy directly to reversible quantum circuit synthesis.
+  \item \textbf{First-quantized chemistry and qudit LGT baselines:} Ivanov et~al.~\cite{ivanov2026sossa} and Godwood et~al.~\cite{godwood2026lgt} underscore how strongly logical resource tradeoffs depend on subroutine compilation quality; closing Qualtran's uncompiled stubs turns paper cost formulas into runnable, auditable artifacts.
+\end{itemize}
+
+\paragraph{Limitations.} Three limitations warrant explicit note. First, strict unitary Bennett compilation pays roughly a $2\times$ Toffoli and clean-ancilla overhead relative to measurement-based uncomputation on temporary logical ANDs, and cannot yet exploit PSC space-bounded pebbling. Second, seven wide nonlinear-BV chemistry circuits timed out inside Z3's $30$\,s mutation-testing loop (though CaDiCaL \texttt{BV-LRAT} still certified all seven against exact equality specifications). Third, unmodified AXIOM~\texttt{v10.0.0} emits legacy Qualtran integer registers and LSB wire ordering, requiring our $4$-line zero-gate-change loader shim for \texttt{qualtran==0.7.0}; updating AXIOM's emitter to emit native \texttt{QBit()}/\texttt{QUInt(n)} registers and big-endian \texttt{split}/\texttt{join} directly is straightforward future engineering.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Reliable fault-tolerant quantum resource estimation requires moving beyond unchecked analytical stub formulas and probabilistic fuzz testing alone. Our live census of \texttt{qualtran==0.7.0} demonstrates that $56/125$ ($44.8\%$) concrete chemistry and arithmetic Bloqs remain uncompiled stubs ($57/70 = 81.4\%$ chemistry unflattenable), permitting live upstream formula bugs such as negative Toffoli counts. By compiling $68$ chemistry, fixed-point, LGT, and $\Ftwo$-bilinear oracles with unmodified AXIOM~\texttt{v10.0.0} into strict unitary Bennett circuits backed by $72/72$ zero-trust \texttt{BV-LRAT} receipts ($4{,}848{,}893$ RUP steps, $0$ RAT steps), quantifying the Bennett fanout-vs-rank trade-off, and demonstrating deterministic $10/10$ capture on defects that evade $61.0\%$--$95.0\%$ of random fuzzing campaigns, we establish a reproducible blueprint for zero-trust, gate-level quantum oracle compilation.
+
+{\small
+\bibliographystyle{unsrt}
+\bibliography{refs}
+}
+
+\end{document}

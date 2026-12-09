@@ -1,0 +1,12 @@
+mod alias_compare_swap_fused_b12
+
+fn alias_compare_swap_fused_b12(keep_prob: u16, coin: u16, idx: u16, alt_idx: u16) -> u16 with [pure]
+  req keep_prob < 4096 && coin < 4096 && idx < 4096 && alt_idx < 4096
+  ens ret == (if keep_prob > coin then { idx } else { alt_idx })
+{
+  let k: u16 = keep_prob & 4095;
+  let c: u16 = coin & 4095;
+  let i: u16 = idx & 4095;
+  let al: u16 = alt_idx & 4095;
+  if k > c then { i } else { al }
+}

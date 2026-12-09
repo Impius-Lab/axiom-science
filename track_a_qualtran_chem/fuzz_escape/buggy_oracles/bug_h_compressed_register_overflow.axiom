@@ -1,0 +1,25 @@
+mod bug_h_compressed_register_overflow
+
+// Compressed 30-bit state-index stride oracle (simulating compressed-register
+// overflow of arXiv:2611.31158): packs three 10-bit orbital indices (a, b, c)
+// into 30 bits and returns next_idx = packed + 1 in u32 without truncation.
+fn fixed_compressed_stride(a: u32, b: u32, c: u32) -> u32 with [pure]
+  req a < 1024
+  req b < 1024
+  req c < 1024
+  ens ret == (a + (b << 10) + (c << 20)) + 1 {
+  let packed = a + (b << 10) + (c << 20);
+  packed + 1
+}
+
+// Realistic 30-bit compressed-register carry drop: masking next_idx to 30 bits
+// (& 1073741823) wraps to 0 ONLY on the single all-ones bit pattern
+// (a=1023, b=1023, c=1023). Exact trigger probability: 1 / 2^30 = 9.313e-10.
+fn buggy_compressed_stride(a: u32, b: u32, c: u32) -> u32 with [pure]
+  req a < 1024
+  req b < 1024
+  req c < 1024
+  ens ret == (a + (b << 10) + (c << 20)) + 1 {
+  let packed = a + (b << 10) + (c << 20);
+  (packed + 1) & 1073741823
+}

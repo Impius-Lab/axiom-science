@@ -1,0 +1,13 @@
+mod test_nu_less_than_mu_modular_np6
+
+fn test_nu_less_than_mu_modular_np6(mu_oh: u8, nu_x: u8, nu_y: u8, nu_z: u8) -> bool with [pure]
+  req mu_oh > 0 && mu_oh < 64 && (mu_oh & (mu_oh - 1)) == 0
+  req nu_x < 128 && nu_y < 128 && nu_z < 128
+  ens ret == (((nu_x & 63) < mu_oh) && ((nu_y & 63) < mu_oh) && ((nu_z & 63) < mu_oh))
+{
+  let m: u8 = mu_oh & 63;
+  let x: u8 = nu_x & 63;
+  let y: u8 = nu_y & 63;
+  let z: u8 = nu_z & 63;
+  (x < m) && (y < m) && (z < m)
+}

@@ -1,0 +1,59 @@
+mod gf2_bmm2x2x3_flipgraph
+
+fn spec_bmm2x2x3(a: u8, b: u8) -> u8 with [pure]
+  req a < 16
+  req b < 64
+{
+  let a00: u8 = a & 1;
+  let a01: u8 = (a >> 1) & 1;
+  let a10: u8 = (a >> 2) & 1;
+  let a11: u8 = (a >> 3) & 1;
+  let b00: u8 = b & 1;
+  let b01: u8 = (b >> 1) & 1;
+  let b02: u8 = (b >> 2) & 1;
+  let b10: u8 = (b >> 3) & 1;
+  let b11: u8 = (b >> 4) & 1;
+  let b12: u8 = (b >> 5) & 1;
+  let c00: u8 = (a00 & b00) ^ (a01 & b10);
+  let c01: u8 = (a00 & b01) ^ (a01 & b11);
+  let c02: u8 = (a00 & b02) ^ (a01 & b12);
+  let c10: u8 = (a10 & b00) ^ (a11 & b10);
+  let c11: u8 = (a10 & b01) ^ (a11 & b11);
+  let c12: u8 = (a10 & b02) ^ (a11 & b12);
+  c00 + (c01 << 1) + (c02 << 2) + (c10 << 3) + (c11 << 4) + (c12 << 5)
+}
+
+fn gf2_bmm2x2x3_flipgraph(a: u8, b: u8) -> u8 with [pure]
+  req a < 16
+  req b < 64
+  ens ret == spec_bmm2x2x3(a, b)
+{
+  let v_3: u8 = a & 1;
+  let v_4: u8 = a >> 1 & 1;
+  let v_5: u8 = a >> 2 & 1;
+  let v_6: u8 = a >> 3 & 1;
+  let v_7: u8 = b & 1;
+  let v_8: u8 = b >> 1 & 1;
+  let v_9: u8 = b >> 2 & 1;
+  let v_10: u8 = b >> 3 & 1;
+  let v_11: u8 = b >> 4 & 1;
+  let v_12: u8 = b >> 5 & 1;
+  let v_13: u8 = v_3 & (v_8 ^ v_11);
+  let v_14: u8 = (v_3 ^ v_4) & v_11;
+  let v_15: u8 = (v_3 ^ v_5) & (v_9 ^ v_12);
+  let v_16: u8 = (v_4 ^ v_6) & v_10;
+  let v_17: u8 = (v_3 ^ v_6) & (v_7 ^ v_8 ^ v_11);
+  let v_18: u8 = (v_3 ^ v_5) & (v_7 ^ v_9 ^ v_12);
+  let v_19: u8 = v_6 & (v_7 ^ v_9 ^ v_10 ^ v_12);
+  let v_20: u8 = (v_5 ^ v_6) & (v_7 ^ v_9);
+  let v_21: u8 = (v_3 ^ v_4 ^ v_5 ^ v_6) & v_12;
+  let v_22: u8 = (v_5 ^ v_6) & (v_8 ^ v_9);
+  let v_23: u8 = v_6 & (v_7 ^ v_8 ^ v_10 ^ v_11);
+  let v_24: u8 = v_13 ^ v_16 ^ v_17 ^ v_23;
+  let v_25: u8 = v_13 ^ v_14;
+  let v_26: u8 = v_13 ^ v_17 ^ v_18 ^ v_19 ^ v_20 ^ v_21 ^ v_23;
+  let v_27: u8 = v_13 ^ v_15 ^ v_17 ^ v_18 ^ v_23;
+  let v_28: u8 = v_13 ^ v_15 ^ v_17 ^ v_18 ^ v_20 ^ v_22;
+  let v_29: u8 = v_13 ^ v_15 ^ v_17 ^ v_18 ^ v_19 ^ v_20 ^ v_23;
+  v_24 + (v_25 << 1) + (v_26 << 2) + (v_27 << 3) + (v_28 << 4) + (v_29 << 5)
+}

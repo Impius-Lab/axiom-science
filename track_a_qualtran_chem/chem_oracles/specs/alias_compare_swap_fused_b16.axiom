@@ -1,0 +1,7 @@
+mod alias_compare_swap_fused_b16
+
+fn alias_compare_swap_fused_b16(keep_prob: u16, coin: u16, idx: u16, alt_idx: u16) -> u16 with [pure]
+  ens ret == (if keep_prob > coin then { idx } else { alt_idx })
+{
+  if keep_prob > coin then { idx } else { alt_idx }
+}

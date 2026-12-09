@@ -1,0 +1,45 @@
+mod z3_lgt_plaquette_mod
+
+fn raw_plaquette_shifted_z3(links: u8) -> u8 with [pure] {
+  let u1: u8 = links & 3;
+  let u2: u8 = (links >> 2) & 3;
+  let u3: u8 = (links >> 4) & 3;
+  let u4: u8 = (links >> 6) & 3;
+  u1 + u2 + 6 - u3 - u4
+}
+
+fn mod3_add_trit(a: u8, b: u8) -> u8 with [pure] {
+  let a0: u8 = a & 1;
+  let a1: u8 = (a >> 1) & 1;
+  let b0: u8 = b & 1;
+  let b1: u8 = (b >> 1) & 1;
+  let p0: u8 = a0 & b0;
+  let p1: u8 = a1 & b1;
+  let p2: u8 = (a0 ^ a1) & (b0 ^ b1);
+  let s0: u8 = a0 ^ b0 ^ p2 ^ p0;
+  let s1: u8 = a1 ^ b1 ^ p2 ^ p1;
+  s0 + (s1 << 1)
+}
+
+fn mod3_neg_trit(u: u8) -> u8 with [pure] {
+  let u0: u8 = u & 1;
+  let u1: u8 = (u >> 1) & 1;
+  u1 + (u0 << 1)
+}
+
+fn z3_lgt_plaquette_mod(links: u8) -> u8 with [pure]
+  req (links & 3) < 3
+  req ((links >> 2) & 3) < 3
+  req ((links >> 4) & 3) < 3
+  req ((links >> 6) & 3) < 3
+  ens ret < 3
+  ens (raw_plaquette_shifted_z3(links) == ret) || (raw_plaquette_shifted_z3(links) == ret + 3) || (raw_plaquette_shifted_z3(links) == ret + 6) || (raw_plaquette_shifted_z3(links) == ret + 9)
+{
+  let u1: u8 = links & 3;
+  let u2: u8 = (links >> 2) & 3;
+  let u3: u8 = (links >> 4) & 3;
+  let u4: u8 = (links >> 6) & 3;
+  let ab: u8 = mod3_add_trit(u1, u2);
+  let cd: u8 = mod3_add_trit(u3, u4);
+  mod3_add_trit(ab, mod3_neg_trit(cd))
+}

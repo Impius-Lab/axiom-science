@@ -1,0 +1,49 @@
+{
+  "artifact_blake3": "blake3:ff5b2757223cd7dc55190ce373b66d93873667bc3c543b16963bd2e93bcf01d1",
+  "binwire_fn_hash_hex": "351e30f16c5dbfba5d73ed96ebad06c19836cc9bb6c6278175d868dd33bdd3d4",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "track_a_qualtran_chem/chem_oracles/specs/test_nu_inequality_fused_p3_m6.axiom",
+  "function": "test_nu_inequality_fused_p3_m6",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 2,
+  "ok": true,
+  "receipt_blake3_hex": "839dcd893546c5478d75e63379f4a75610018b65098bba09af75ebf4a72da916",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "351e30f16c5dbfba5d73ed96ebad06c19836cc9bb6c6278175d868dd33bdd3d4",
+      "clauses_added": 1,
+      "cnf_hash_hex": "0c1f0365718ca091d3da29ebbe846417d818e5c3fca76ae8ef5e6bbf791841d2",
+      "fn_name": "test_nu_inequality_fused_p3_m6::test_nu_inequality_fused_p3_m6_call_sos_dadda_p3_req_0_0",
+      "lrat_hash_hex": "212b2b1366b89235ca20563a7931c9e347832703b8cf3ac3a53d087e0d3cbc37",
+      "num_orig_clauses": 2,
+      "num_vars": 1,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "77c3cb2b8c6bb1fa96107eede20ce0ea66e84523ccf139d828cce53fa506edbe",
+      "rup_steps": 1,
+      "vc_hash_hex": "0c5d5c8b86d447c79da5fe1d2cf1bd59a9750ee1081e351646e184525035a071"
+    },
+    {
+      "binwire_fn_hash_hex": "351e30f16c5dbfba5d73ed96ebad06c19836cc9bb6c6278175d868dd33bdd3d4",
+      "clauses_added": 20457,
+      "cnf_hash_hex": "c379ca92aa31b138360b8760ed5c8794e5101089e3ec996991beec2cab3fc8bb",
+      "fn_name": "test_nu_inequality_fused_p3_m6::test_nu_inequality_fused_p3_m6_ensures_0",
+      "lrat_hash_hex": "3bc57169833f78d536273f3040a3287c491660fff71c8054e69b3ea66c7b0e9c",
+      "num_orig_clauses": 54637,
+      "num_vars": 16602,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "0df3f118db48ed84fc0a844c30b0ba8eebdbd52076443608c6fce42b845c28ed",
+      "rup_steps": 20457,
+      "vc_hash_hex": "9d34afcc165f780001c87a24d7b9ba62b85218dee4208cefeaaa268c52a7e28f"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 42936,
+  "total_orig_clauses": 54639,
+  "total_rat_steps": 0,
+  "total_rup_steps": 20458,
+  "total_vars": 16603
+}

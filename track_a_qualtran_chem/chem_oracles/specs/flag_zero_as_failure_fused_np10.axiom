@@ -1,0 +1,14 @@
+mod flag_zero_as_failure_fused_np10
+
+fn flag_zero_as_failure_fused_np10(nu_x: u16, nu_y: u16, nu_z: u16) -> bool with [pure]
+  req nu_x < 2048 && nu_y < 2048 && nu_z < 2048
+  ens ret == ((nu_x == 1024) || (nu_y == 1024) || (nu_z == 1024) || (((nu_x & 1023) == 0) && ((nu_y & 1023) == 0) && ((nu_z & 1023) == 0)))
+{
+  let zx: bool = (nu_x & 1023) == 0;
+  let zy: bool = (nu_y & 1023) == 0;
+  let zz: bool = (nu_z & 1023) == 0;
+  let sx: bool = ((nu_x >> 10) & 1) == 1;
+  let sy: bool = ((nu_y >> 10) & 1) == 1;
+  let sz: bool = ((nu_z >> 10) & 1) == 1;
+  (zx && (sx || (zy && zz))) || (zy && sy) || (zz && sz)
+}

@@ -1,0 +1,35 @@
+{
+  "aggregate_receipt_blake3_hex": "b7bf5cce94db1b4acad688b5b07e408008e4663bcf0fbf1a6f2554a4149221e1",
+  "artifact_blake3": "blake3:f0d93f2428e9ab034bbde1d754cba1cfa7770f93d568cfde9e5da79c6e5c6b99",
+  "binwire_fn_hash_hex": "e37fcf9bbdbfd4d04ae5bdb45cd38ef0a4ad4e74470f685399209d2e1027fc42",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "fn_name": "flag_zero_4bit",
+  "function": "flag_zero_4bit",
+  "obligations_certified": 1,
+  "receipt_blake3_hex": "b7bf5cce94db1b4acad688b5b07e408008e4663bcf0fbf1a6f2554a4149221e1",
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "e37fcf9bbdbfd4d04ae5bdb45cd38ef0a4ad4e74470f685399209d2e1027fc42",
+      "clauses_added": 11,
+      "cnf_hash_hex": "f6096fb3ea6478f9f31c38e44256715d612f7840d8bcfe1a2084b36ee7206f68",
+      "fn_name": "flag_zero_4bit::flag_zero_4bit_ensures_0",
+      "lrat_hash_hex": "32257f93301066b0788679c639dad380adf266c6877e339c5d2f6fa6bebfb98f",
+      "num_orig_clauses": 29,
+      "num_vars": 13,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "274065d1bd3aeceaddbe7a8b4005109a05e646b0ce29bee564e86f5c062dfac9",
+      "rup_steps": 11,
+      "vc_hash_hex": "66f7240423db7240956b73ce78ae76305a619528d3d92512fbd4dbe5ae8d7899"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "target": "qualtran",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_status": "VERIFIED_LRAT",
+  "tcb_verify_latency_us": 58,
+  "total_orig_clauses": 29,
+  "total_rat_steps": 0,
+  "total_rup_steps": 11,
+  "total_vars": 13
+}

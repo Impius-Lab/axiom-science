@@ -1,0 +1,28 @@
+mod bug_c_test_nu_inequality_boundary
+
+// First-quantized TestNuInequality strict acceptance boundary:
+// Checks whether momentum norm-squared ||nu||^2 = nu_x^2 + nu_y^2 + nu_z^2
+// satisfies strict inequality ||nu||^2 < m for 8-bit components and 20-bit m.
+fn fixed_test_nu_inequality(nu_x: u32, nu_y: u32, nu_z: u32, m: u32) -> bool with [pure]
+  req nu_x < 256
+  req nu_y < 256
+  req nu_z < 256
+  req m < 1048576
+  ens ret == ((nu_x * nu_x + nu_y * nu_y + nu_z * nu_z) < m) {
+  let s = nu_x * nu_x + nu_y * nu_y + nu_z * nu_z;
+  s < m
+}
+
+// Realistic boundary slip: uses non-strict `<=` instead of `<`.
+// Disagrees strictly on the single diagonal hypersurface m == ||nu||^2.
+// Since 0 <= ||nu||^2 <= 195075 < 1048576, every (nu_x, nu_y, nu_z) has
+// exactly one failing m in [0, 2^20 - 1]. Trigger probability: 1 / 2^20 = 9.537e-7.
+fn buggy_test_nu_inequality(nu_x: u32, nu_y: u32, nu_z: u32, m: u32) -> bool with [pure]
+  req nu_x < 256
+  req nu_y < 256
+  req nu_z < 256
+  req m < 1048576
+  ens ret == ((nu_x * nu_x + nu_y * nu_y + nu_z * nu_z) < m) {
+  let s = nu_x * nu_x + nu_y * nu_y + nu_z * nu_z;
+  s <= m
+}

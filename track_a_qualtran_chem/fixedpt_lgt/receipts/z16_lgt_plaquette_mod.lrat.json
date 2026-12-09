@@ -1,0 +1,49 @@
+{
+  "artifact_blake3": "blake3:75623f538503d1580952c3ba36b9d6f77e5fc676de12a094ddb07c43f5ab57ca",
+  "binwire_fn_hash_hex": "b9f51ed9b98d4fc61377827b4839696c4f79cbdc5b1d9db15a315f996c7b9b6a",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "track_a_qualtran_chem/fixedpt_lgt/specs/z16_lgt_plaquette_mod.axiom",
+  "function": "z16_lgt_plaquette_mod",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 2,
+  "ok": true,
+  "receipt_blake3_hex": "c60f4ef93c16c587f7d7c4cf7a5c9c39d743224d0e5be713217cb2f6e390d290",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "b9f51ed9b98d4fc61377827b4839696c4f79cbdc5b1d9db15a315f996c7b9b6a",
+      "clauses_added": 1,
+      "cnf_hash_hex": "0c1f0365718ca091d3da29ebbe846417d818e5c3fca76ae8ef5e6bbf791841d2",
+      "fn_name": "z16_lgt_plaquette_mod::z16_lgt_plaquette_mod_ensures_0",
+      "lrat_hash_hex": "212b2b1366b89235ca20563a7931c9e347832703b8cf3ac3a53d087e0d3cbc37",
+      "num_orig_clauses": 2,
+      "num_vars": 1,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "4ddfb176798016549601d76cbac0ef5401af0ad140c043aff3e6b6391f9b49fa",
+      "rup_steps": 1,
+      "vc_hash_hex": "f91ff1d42900458d0af8f919c8cf0e5ff9be0a9b85164fa2beef8fa458001adc"
+    },
+    {
+      "binwire_fn_hash_hex": "b9f51ed9b98d4fc61377827b4839696c4f79cbdc5b1d9db15a315f996c7b9b6a",
+      "clauses_added": 35,
+      "cnf_hash_hex": "8339fae84983d18a677605f9fb8476e64a556769b256aa276ca84c502e4c486f",
+      "fn_name": "z16_lgt_plaquette_mod::z16_lgt_plaquette_mod_ensures_1",
+      "lrat_hash_hex": "f384f35255badce166ebd3a8e06505904b53935d0697b776639258caacc5301d",
+      "num_orig_clauses": 364,
+      "num_vars": 115,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "e42e0036ee5ec8d3bcaa79c21ddf5ded0246cfea48ffee26bd8b131305068256",
+      "rup_steps": 35,
+      "vc_hash_hex": "46b3582c9f44ce36c1c1b2ff8304d7b77c736d9925f7403b0921424c0bc9bd6d"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 254,
+  "total_orig_clauses": 366,
+  "total_rat_steps": 0,
+  "total_rup_steps": 36,
+  "total_vars": 116
+}

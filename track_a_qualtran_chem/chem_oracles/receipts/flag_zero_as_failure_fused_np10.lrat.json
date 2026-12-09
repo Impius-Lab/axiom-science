@@ -1,0 +1,36 @@
+{
+  "artifact_blake3": "blake3:5b31b916a070df5e01a1b81127b2d0b55aa9e360516290dea487d6ce88abae37",
+  "binwire_fn_hash_hex": "8c93ebd8d41561809e3f7ef428f95ee622825a1a3a800a9c856ed5e48986bfee",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "track_a_qualtran_chem/chem_oracles/specs/flag_zero_as_failure_fused_np10.axiom",
+  "function": "flag_zero_as_failure_fused_np10",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 1,
+  "ok": true,
+  "receipt_blake3_hex": "1c7df0a25d875cc397d41f19faecd0bedcecc9bf4ef977bb6175313f8f10343a",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "8c93ebd8d41561809e3f7ef428f95ee622825a1a3a800a9c856ed5e48986bfee",
+      "clauses_added": 52,
+      "cnf_hash_hex": "11aac008dcb36665c685e2171a0a597402173d3968462003363704cc3d9e174a",
+      "fn_name": "flag_zero_as_failure_fused_np10::flag_zero_as_failure_fused_np10_ensures_0",
+      "lrat_hash_hex": "378e58de8491b0399d64bc878de165d54d166baa7a74bb2801dab3baaab97a5b",
+      "num_orig_clauses": 166,
+      "num_vars": 79,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "ee08ac6e17e96930448c08481733af2bd4aa4c896ed46fd332041d3ffefe4b83",
+      "rup_steps": 52,
+      "vc_hash_hex": "7a2cd4274291f2e3e8f8c32c1c5aa8dd3293cf4af9080489200a165bc888df36"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 134,
+  "total_orig_clauses": 166,
+  "total_rat_steps": 0,
+  "total_rup_steps": 52,
+  "total_vars": 79
+}

@@ -1,0 +1,11 @@
+mod alias_compare_swap_naive_b16
+
+fn alias_compare_swap_naive_b16(keep_prob: u16, coin: u16, idx: u16, alt_idx: u16) -> u16 with [pure]
+  ens ret == (if keep_prob > coin then { idx } else { alt_idx })
+{
+  let z0: u16 = idx & 0;
+  let z1: u16 = alt_idx & 0;
+  let a: u16 = if keep_prob > coin then { idx } else { z0 };
+  let b_alt: u16 = if coin >= keep_prob then { alt_idx } else { z1 };
+  a | b_alt
+}

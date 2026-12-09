@@ -1,0 +1,13 @@
+mod flag_zero_as_failure_modular_np6
+
+fn flag_zero_as_failure_modular_np6(nu_x: u8, nu_y: u8, nu_z: u8) -> bool with [pure]
+  req nu_x < 128 && nu_y < 128 && nu_z < 128
+  ens ret == ((nu_x == 64) || (nu_y == 64) || (nu_z == 64) || (((nu_x & 63) == 0) && ((nu_y & 63) == 0) && ((nu_z & 63) == 0)))
+{
+  let x: u8 = nu_x & 127;
+  let y: u8 = nu_y & 127;
+  let z: u8 = nu_z & 127;
+  let neg_z: bool = (x == 64) || (y == 64) || (z == 64);
+  let all_z: bool = ((x & 63) == 0) && ((y & 63) == 0) && ((z & 63) == 0);
+  neg_z || all_z
+}

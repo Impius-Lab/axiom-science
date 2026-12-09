@@ -1,0 +1,36 @@
+{
+  "artifact_blake3": "blake3:dd963fb4c76a4ab9cfe4fea72d1b202275d1726887e18b756485e2955ee19a3e",
+  "binwire_fn_hash_hex": "d73409eadadc43314a7da280df3b388acd6766ee4413b41cc955c003dcd1ec0a",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "track_a_qualtran_chem/fixedpt_lgt/specs/z16_lgt_gauss_law.axiom",
+  "function": "z16_lgt_gauss_law",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 1,
+  "ok": true,
+  "receipt_blake3_hex": "c4f102eea4aa0c9d2f3fb3662d2b8ee688d4b977bf28ddda298f7af821a9e034",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "d73409eadadc43314a7da280df3b388acd6766ee4413b41cc955c003dcd1ec0a",
+      "clauses_added": 202,
+      "cnf_hash_hex": "93ed5e9a08fdbbe00f4a663171b1132c576ff30b7e08eba010bad5ad3c010743",
+      "fn_name": "z16_lgt_gauss_law::z16_lgt_gauss_law_ensures_0",
+      "lrat_hash_hex": "fba53802f387811e15e327b65221c0d3547a34ce6504f9569ff42e3ddce5ad69",
+      "num_orig_clauses": 431,
+      "num_vars": 138,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "c11ca009b9fe7fbcb9775811b7118ed758520ff66c29990144f90ababde3616f",
+      "rup_steps": 202,
+      "vc_hash_hex": "abe00a738ca1d26fd3c3eda6dfdcc8b299ae64fa8c659255a0f16d447020ca7b"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 430,
+  "total_orig_clauses": 431,
+  "total_rat_steps": 0,
+  "total_rup_steps": 202,
+  "total_vars": 138
+}

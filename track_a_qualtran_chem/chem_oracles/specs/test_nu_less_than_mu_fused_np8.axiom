@@ -1,0 +1,11 @@
+mod test_nu_less_than_mu_fused_np8
+
+fn test_nu_less_than_mu_fused_np8(mu_oh: u16, nu_x: u16, nu_y: u16, nu_z: u16) -> bool with [pure]
+  req mu_oh > 0 && mu_oh < 256 && (mu_oh & (mu_oh - 1)) == 0
+  req nu_x < 512 && nu_y < 512 && nu_z < 512
+  ens ret == (((nu_x & 255) < mu_oh) && ((nu_y & 255) < mu_oh) && ((nu_z & 255) < mu_oh))
+{
+  let m: u16 = mu_oh & 255;
+  let o: u16 = (nu_x | nu_y | nu_z) & 255;
+  o < m
+}

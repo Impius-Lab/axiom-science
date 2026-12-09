@@ -1,0 +1,180 @@
+"""AXIOM v10.0 Verified Reversible Quantum Bloq (Google Qualtran)."""
+
+from attrs import frozen
+from qualtran import Bloq, BloqBuilder, Register, Signature, Soquet, SoquetT
+from qualtran.bloqs.basic_gates import CNOT, Toffoli, XGate
+from qualtran.resource_counting import GateCounts, QECGatesCost, get_cost_value
+
+
+@frozen
+class Z16LgtGaussLawBloq(Bloq):
+    """Bennett-uncomputed zero-ancilla-garbage oracle for AXIOM `z16_lgt_gauss_law`."""
+
+    @property
+    def signature(self) -> Signature:
+        return Signature([Register("inp", 16), Register("out", 1)])
+
+    def build_composite_bloq(
+        self, bb: BloqBuilder, inp: Soquet, out: Soquet
+    ) -> dict[str, SoquetT]:
+        in_qubits = list(bb.split(inp))
+        out_qubits = [out]
+        anc_qubits = [bb.allocate(n=1) for _ in range(38)]
+        q = in_qubits + out_qubits + anc_qubits
+
+        # Phase 1: Forward Bennett compute (inputs -> clean |0> ancillas)
+        q[0], q[17] = bb.add(CNOT(), ctrl=q[0], target=q[17])
+        q[4], q[17] = bb.add(CNOT(), ctrl=q[4], target=q[17])
+        [q[0], q[4]], q[18] = bb.add(Toffoli(), ctrl=[q[0], q[4]], target=q[18])
+        q[1], q[19] = bb.add(CNOT(), ctrl=q[1], target=q[19])
+        q[18], q[19] = bb.add(CNOT(), ctrl=q[18], target=q[19])
+        q[5], q[20] = bb.add(CNOT(), ctrl=q[5], target=q[20])
+        q[18], q[20] = bb.add(CNOT(), ctrl=q[18], target=q[20])
+        q[5], q[21] = bb.add(CNOT(), ctrl=q[5], target=q[21])
+        q[19], q[21] = bb.add(CNOT(), ctrl=q[19], target=q[21])
+        [q[19], q[20]], q[22] = bb.add(Toffoli(), ctrl=[q[19], q[20]], target=q[22])
+        q[18], q[23] = bb.add(CNOT(), ctrl=q[18], target=q[23])
+        q[22], q[23] = bb.add(CNOT(), ctrl=q[22], target=q[23])
+        q[2], q[24] = bb.add(CNOT(), ctrl=q[2], target=q[24])
+        q[23], q[24] = bb.add(CNOT(), ctrl=q[23], target=q[24])
+        q[6], q[25] = bb.add(CNOT(), ctrl=q[6], target=q[25])
+        q[23], q[25] = bb.add(CNOT(), ctrl=q[23], target=q[25])
+        q[6], q[26] = bb.add(CNOT(), ctrl=q[6], target=q[26])
+        q[24], q[26] = bb.add(CNOT(), ctrl=q[24], target=q[26])
+        [q[24], q[25]], q[27] = bb.add(Toffoli(), ctrl=[q[24], q[25]], target=q[27])
+        q[23], q[28] = bb.add(CNOT(), ctrl=q[23], target=q[28])
+        q[27], q[28] = bb.add(CNOT(), ctrl=q[27], target=q[28])
+        q[3], q[29] = bb.add(CNOT(), ctrl=q[3], target=q[29])
+        q[28], q[29] = bb.add(CNOT(), ctrl=q[28], target=q[29])
+        q[7], q[30] = bb.add(CNOT(), ctrl=q[7], target=q[30])
+        q[29], q[30] = bb.add(CNOT(), ctrl=q[29], target=q[30])
+        q[8], q[31] = bb.add(CNOT(), ctrl=q[8], target=q[31])
+        q[12], q[31] = bb.add(CNOT(), ctrl=q[12], target=q[31])
+        [q[8], q[12]], q[32] = bb.add(Toffoli(), ctrl=[q[8], q[12]], target=q[32])
+        q[9], q[33] = bb.add(CNOT(), ctrl=q[9], target=q[33])
+        q[32], q[33] = bb.add(CNOT(), ctrl=q[32], target=q[33])
+        q[13], q[34] = bb.add(CNOT(), ctrl=q[13], target=q[34])
+        q[32], q[34] = bb.add(CNOT(), ctrl=q[32], target=q[34])
+        q[13], q[35] = bb.add(CNOT(), ctrl=q[13], target=q[35])
+        q[33], q[35] = bb.add(CNOT(), ctrl=q[33], target=q[35])
+        [q[33], q[34]], q[36] = bb.add(Toffoli(), ctrl=[q[33], q[34]], target=q[36])
+        q[32], q[37] = bb.add(CNOT(), ctrl=q[32], target=q[37])
+        q[36], q[37] = bb.add(CNOT(), ctrl=q[36], target=q[37])
+        q[10], q[38] = bb.add(CNOT(), ctrl=q[10], target=q[38])
+        q[37], q[38] = bb.add(CNOT(), ctrl=q[37], target=q[38])
+        q[14], q[39] = bb.add(CNOT(), ctrl=q[14], target=q[39])
+        q[37], q[39] = bb.add(CNOT(), ctrl=q[37], target=q[39])
+        q[14], q[40] = bb.add(CNOT(), ctrl=q[14], target=q[40])
+        q[38], q[40] = bb.add(CNOT(), ctrl=q[38], target=q[40])
+        [q[38], q[39]], q[41] = bb.add(Toffoli(), ctrl=[q[38], q[39]], target=q[41])
+        q[37], q[42] = bb.add(CNOT(), ctrl=q[37], target=q[42])
+        q[41], q[42] = bb.add(CNOT(), ctrl=q[41], target=q[42])
+        q[11], q[43] = bb.add(CNOT(), ctrl=q[11], target=q[43])
+        q[42], q[43] = bb.add(CNOT(), ctrl=q[42], target=q[43])
+        q[15], q[44] = bb.add(CNOT(), ctrl=q[15], target=q[44])
+        q[43], q[44] = bb.add(CNOT(), ctrl=q[43], target=q[44])
+        q[17], q[45] = bb.add(CNOT(), ctrl=q[17], target=q[45])
+        q[31], q[45] = bb.add(CNOT(), ctrl=q[31], target=q[45])
+        q[21], q[46] = bb.add(CNOT(), ctrl=q[21], target=q[46])
+        q[35], q[46] = bb.add(CNOT(), ctrl=q[35], target=q[46])
+        q[26], q[47] = bb.add(CNOT(), ctrl=q[26], target=q[47])
+        q[40], q[47] = bb.add(CNOT(), ctrl=q[40], target=q[47])
+        q[30], q[48] = bb.add(CNOT(), ctrl=q[30], target=q[48])
+        q[44], q[48] = bb.add(CNOT(), ctrl=q[44], target=q[48])
+        q[45], q[49] = bb.add(CNOT(), ctrl=q[45], target=q[49])
+        q[49] = bb.add(XGate(), q=q[49])
+        q[46], q[50] = bb.add(CNOT(), ctrl=q[46], target=q[50])
+        q[50] = bb.add(XGate(), q=q[50])
+        [q[49], q[50]], q[51] = bb.add(Toffoli(), ctrl=[q[49], q[50]], target=q[51])
+        q[47], q[52] = bb.add(CNOT(), ctrl=q[47], target=q[52])
+        q[52] = bb.add(XGate(), q=q[52])
+        q[48], q[53] = bb.add(CNOT(), ctrl=q[48], target=q[53])
+        q[53] = bb.add(XGate(), q=q[53])
+        [q[52], q[53]], q[54] = bb.add(Toffoli(), ctrl=[q[52], q[53]], target=q[54])
+
+        # Phase 2: Reversible XOR-accumulate into output register
+        [q[51], q[54]], q[16] = bb.add(Toffoli(), ctrl=[q[51], q[54]], target=q[16])
+
+        # Phase 3: Reverse Bennett uncompute (ancillas -> |0>, U^2 = I)
+        [q[52], q[53]], q[54] = bb.add(Toffoli(), ctrl=[q[52], q[53]], target=q[54])
+        q[53] = bb.add(XGate(), q=q[53])
+        q[48], q[53] = bb.add(CNOT(), ctrl=q[48], target=q[53])
+        q[52] = bb.add(XGate(), q=q[52])
+        q[47], q[52] = bb.add(CNOT(), ctrl=q[47], target=q[52])
+        [q[49], q[50]], q[51] = bb.add(Toffoli(), ctrl=[q[49], q[50]], target=q[51])
+        q[50] = bb.add(XGate(), q=q[50])
+        q[46], q[50] = bb.add(CNOT(), ctrl=q[46], target=q[50])
+        q[49] = bb.add(XGate(), q=q[49])
+        q[45], q[49] = bb.add(CNOT(), ctrl=q[45], target=q[49])
+        q[44], q[48] = bb.add(CNOT(), ctrl=q[44], target=q[48])
+        q[30], q[48] = bb.add(CNOT(), ctrl=q[30], target=q[48])
+        q[40], q[47] = bb.add(CNOT(), ctrl=q[40], target=q[47])
+        q[26], q[47] = bb.add(CNOT(), ctrl=q[26], target=q[47])
+        q[35], q[46] = bb.add(CNOT(), ctrl=q[35], target=q[46])
+        q[21], q[46] = bb.add(CNOT(), ctrl=q[21], target=q[46])
+        q[31], q[45] = bb.add(CNOT(), ctrl=q[31], target=q[45])
+        q[17], q[45] = bb.add(CNOT(), ctrl=q[17], target=q[45])
+        q[43], q[44] = bb.add(CNOT(), ctrl=q[43], target=q[44])
+        q[15], q[44] = bb.add(CNOT(), ctrl=q[15], target=q[44])
+        q[42], q[43] = bb.add(CNOT(), ctrl=q[42], target=q[43])
+        q[11], q[43] = bb.add(CNOT(), ctrl=q[11], target=q[43])
+        q[41], q[42] = bb.add(CNOT(), ctrl=q[41], target=q[42])
+        q[37], q[42] = bb.add(CNOT(), ctrl=q[37], target=q[42])
+        [q[38], q[39]], q[41] = bb.add(Toffoli(), ctrl=[q[38], q[39]], target=q[41])
+        q[38], q[40] = bb.add(CNOT(), ctrl=q[38], target=q[40])
+        q[14], q[40] = bb.add(CNOT(), ctrl=q[14], target=q[40])
+        q[37], q[39] = bb.add(CNOT(), ctrl=q[37], target=q[39])
+        q[14], q[39] = bb.add(CNOT(), ctrl=q[14], target=q[39])
+        q[37], q[38] = bb.add(CNOT(), ctrl=q[37], target=q[38])
+        q[10], q[38] = bb.add(CNOT(), ctrl=q[10], target=q[38])
+        q[36], q[37] = bb.add(CNOT(), ctrl=q[36], target=q[37])
+        q[32], q[37] = bb.add(CNOT(), ctrl=q[32], target=q[37])
+        [q[33], q[34]], q[36] = bb.add(Toffoli(), ctrl=[q[33], q[34]], target=q[36])
+        q[33], q[35] = bb.add(CNOT(), ctrl=q[33], target=q[35])
+        q[13], q[35] = bb.add(CNOT(), ctrl=q[13], target=q[35])
+        q[32], q[34] = bb.add(CNOT(), ctrl=q[32], target=q[34])
+        q[13], q[34] = bb.add(CNOT(), ctrl=q[13], target=q[34])
+        q[32], q[33] = bb.add(CNOT(), ctrl=q[32], target=q[33])
+        q[9], q[33] = bb.add(CNOT(), ctrl=q[9], target=q[33])
+        [q[8], q[12]], q[32] = bb.add(Toffoli(), ctrl=[q[8], q[12]], target=q[32])
+        q[12], q[31] = bb.add(CNOT(), ctrl=q[12], target=q[31])
+        q[8], q[31] = bb.add(CNOT(), ctrl=q[8], target=q[31])
+        q[29], q[30] = bb.add(CNOT(), ctrl=q[29], target=q[30])
+        q[7], q[30] = bb.add(CNOT(), ctrl=q[7], target=q[30])
+        q[28], q[29] = bb.add(CNOT(), ctrl=q[28], target=q[29])
+        q[3], q[29] = bb.add(CNOT(), ctrl=q[3], target=q[29])
+        q[27], q[28] = bb.add(CNOT(), ctrl=q[27], target=q[28])
+        q[23], q[28] = bb.add(CNOT(), ctrl=q[23], target=q[28])
+        [q[24], q[25]], q[27] = bb.add(Toffoli(), ctrl=[q[24], q[25]], target=q[27])
+        q[24], q[26] = bb.add(CNOT(), ctrl=q[24], target=q[26])
+        q[6], q[26] = bb.add(CNOT(), ctrl=q[6], target=q[26])
+        q[23], q[25] = bb.add(CNOT(), ctrl=q[23], target=q[25])
+        q[6], q[25] = bb.add(CNOT(), ctrl=q[6], target=q[25])
+        q[23], q[24] = bb.add(CNOT(), ctrl=q[23], target=q[24])
+        q[2], q[24] = bb.add(CNOT(), ctrl=q[2], target=q[24])
+        q[22], q[23] = bb.add(CNOT(), ctrl=q[22], target=q[23])
+        q[18], q[23] = bb.add(CNOT(), ctrl=q[18], target=q[23])
+        [q[19], q[20]], q[22] = bb.add(Toffoli(), ctrl=[q[19], q[20]], target=q[22])
+        q[19], q[21] = bb.add(CNOT(), ctrl=q[19], target=q[21])
+        q[5], q[21] = bb.add(CNOT(), ctrl=q[5], target=q[21])
+        q[18], q[20] = bb.add(CNOT(), ctrl=q[18], target=q[20])
+        q[5], q[20] = bb.add(CNOT(), ctrl=q[5], target=q[20])
+        q[18], q[19] = bb.add(CNOT(), ctrl=q[18], target=q[19])
+        q[1], q[19] = bb.add(CNOT(), ctrl=q[1], target=q[19])
+        [q[0], q[4]], q[18] = bb.add(Toffoli(), ctrl=[q[0], q[4]], target=q[18])
+        q[4], q[17] = bb.add(CNOT(), ctrl=q[4], target=q[17])
+        q[0], q[17] = bb.add(CNOT(), ctrl=q[0], target=q[17])
+
+        for aq in q[17:]:
+            bb.free(aq)
+        return {"inp": bb.join(q[0:16]), "out": q[16]}
+
+
+def resource_counts() -> GateCounts:
+    """Compute modern Qualtran QEC gate counts via QECGatesCost()."""
+    return get_cost_value(Z16LgtGaussLawBloq(), QECGatesCost())
+
+
+if __name__ == "__main__":
+    counts = resource_counts()
+    print(f"QECGatesCost: {counts}, total_t_count={counts.total_t_count()}")

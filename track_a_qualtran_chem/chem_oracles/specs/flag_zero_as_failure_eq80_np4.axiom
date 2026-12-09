@@ -1,0 +1,11 @@
+mod flag_zero_as_failure_eq80_np4
+
+fn flag_zero_as_failure_eq80_np4(nu_x: u8, nu_y: u8, nu_z: u8) -> bool with [pure]
+  req nu_x < 32 && nu_y < 32 && nu_z < 32
+  ens ret == ((nu_x == 16) || (nu_y == 16) || (nu_z == 16))
+{
+  let x: u8 = nu_x & 31;
+  let y: u8 = nu_y & 31;
+  let z: u8 = nu_z & 31;
+  (x == 16) || (y == 16) || (z == 16)
+}

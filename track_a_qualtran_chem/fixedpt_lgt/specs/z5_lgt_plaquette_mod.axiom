@@ -1,0 +1,44 @@
+mod z5_lgt_plaquette_mod
+
+fn raw_plaquette_shifted_z5(links: u16) -> u16 with [pure] {
+  let u1: u16 = links & 7;
+  let u2: u16 = (links >> 3) & 7;
+  let u3: u16 = (links >> 6) & 7;
+  let u4: u16 = (links >> 9) & 7;
+  u1 + u2 + 10 - u3 - u4
+}
+
+fn mod5_add(a: u16, b: u16) -> u16 with [pure] {
+  let s: u16 = a + b;
+  let red: u16 = (s + 3) & 7;
+  if s >= 5 then { red } else { s }
+}
+
+fn mod5_neg_shift(u: u16) -> u16 with [pure] {
+  let u0: u16 = u & 1;
+  let u1: u16 = (u >> 1) & 1;
+  let u2: u16 = (u >> 2) & 1;
+  let r0: u16 = u0 ^ 1;
+  let r1: u16 = u1;
+  let r2: u16 = (u1 | u2) ^ 1;
+  let v: u16 = r0 + (r1 << 1) + (r2 << 2);
+  if v == 5 then { v & 0 } else { v }
+}
+
+fn z5_lgt_plaquette_mod(links: u16) -> u16 with [pure]
+  req (links >> 12) == 0
+  req (links & 7) < 5
+  req ((links >> 3) & 7) < 5
+  req ((links >> 6) & 7) < 5
+  req ((links >> 9) & 7) < 5
+  ens ret < 5
+  ens (raw_plaquette_shifted_z5(links) == ret) || (raw_plaquette_shifted_z5(links) == ret + 5) || (raw_plaquette_shifted_z5(links) == ret + 10) || (raw_plaquette_shifted_z5(links) == ret + 15)
+{
+  let u1: u16 = links & 7;
+  let u2: u16 = (links >> 3) & 7;
+  let u3: u16 = (links >> 6) & 7;
+  let u4: u16 = (links >> 9) & 7;
+  let ab: u16 = mod5_add(u1, u2);
+  let cd: u16 = mod5_add(u3, u4);
+  mod5_add(ab, mod5_neg_shift(cd))
+}

@@ -1,0 +1,46 @@
+mod bug_g_zd_lgt_mod_underflow
+
+// (2+1)D Z_7 Lattice Gauge Theory 8-link oriented Wilson loop (arXiv:2612.02264):
+// Computes ((u1 + u2 + u3 + u4) - (v1 + v2 + v3 + v4)) mod 7 with links in {0..6}.
+// Max negative sum is 4 * 6 = 24, so exact unsigned bias must be >= 4 * 7 = 28.
+fn fixed_z7_wilson_loop(
+  u1: u16, u2: u16, u3: u16, u4: u16,
+  v1: u16, v2: u16, v3: u16, v4: u16
+) -> u16 with [div]
+  req u1 < 7
+  req u2 < 7
+  req u3 < 7
+  req u4 < 7
+  req v1 < 7
+  req v2 < 7
+  req v3 < 7
+  req v4 < 7
+  ens ret == (((u1 + u2 + u3 + u4) + 28 - (v1 + v2 + v3 + v4)) % 7) {
+  let pos = u1 + u2 + u3 + u4;
+  let neg = v1 + v2 + v3 + v4;
+  (pos + 28 - neg) % 7
+}
+
+// Realistic unsigned modular subtraction underflow bug on an 8-bit hardware
+// subtractor: adds 3 * 7 = 21 bias instead of 4 * 7 = 28. When pos + 21 < neg
+// (exact 45 corner tuples out of 7^8 = 5,764,801, e.g. pos=0, neg=24), the
+// 8-bit subtractor wraps modulo 256 (adding 256 === 4 mod 7 != 0).
+// Exact trigger probability: 45 / 5,764,801 = 7.806e-6.
+fn buggy_z7_wilson_loop(
+  u1: u16, u2: u16, u3: u16, u4: u16,
+  v1: u16, v2: u16, v3: u16, v4: u16
+) -> u16 with [div]
+  req u1 < 7
+  req u2 < 7
+  req u3 < 7
+  req u4 < 7
+  req v1 < 7
+  req v2 < 7
+  req v3 < 7
+  req v4 < 7
+  ens ret == (((u1 + u2 + u3 + u4) + 28 - (v1 + v2 + v3 + v4)) % 7) {
+  let pos = u1 + u2 + u3 + u4;
+  let neg = v1 + v2 + v3 + v4;
+  let sub8 = (pos + 21 + 256 - neg) & 255;
+  sub8 % 7
+}

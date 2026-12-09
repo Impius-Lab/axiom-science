@@ -1,0 +1,7 @@
+mod alias_compare_swap_fused_b8
+
+fn alias_compare_swap_fused_b8(keep_prob: u8, coin: u8, idx: u8, alt_idx: u8) -> u8 with [pure]
+  ens ret == (if keep_prob > coin then { idx } else { alt_idx })
+{
+  if keep_prob > coin then { idx } else { alt_idx }
+}

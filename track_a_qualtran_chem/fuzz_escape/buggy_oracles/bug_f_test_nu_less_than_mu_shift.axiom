@@ -1,0 +1,35 @@
+mod bug_f_test_nu_less_than_mu_shift
+
+// Qualtran TestNuLessThanMu nested-box predicate for 7-bit unsigned magnitudes
+// nu_x, nu_y, nu_z in [0, 127] and shell index mu in [2, 8]:
+// Returns true iff |nu_x| < 2^(mu - 2) && |nu_y| < 2^(mu - 2) && |nu_z| < 2^(mu - 2),
+// equivalently (nu_i >> (mu - 2)) == 0 for i in {x, y, z}.
+fn fixed_test_nu_less_than_mu(nu_x: u8, nu_y: u8, nu_z: u8, mu: u8) -> bool with [pure]
+  req nu_x < 128
+  req nu_y < 128
+  req nu_z < 128
+  req mu >= 2
+  req mu <= 8
+  ens ret == (((nu_x >> (mu - 2)) == 0) && ((nu_y >> (mu - 2)) == 0) && ((nu_z >> (mu - 2)) == 0)) {
+  let sh = mu - 2;
+  ((nu_x >> sh) == 0) && ((nu_y >> sh) == 0) && ((nu_z >> sh) == 0)
+}
+
+// Realistic off-by-one shift boundary bug at mu == 2:
+// Replaces valid shell check `mu >= 2` with strict `mu > 2`, falsely rejecting
+// the single origin point (nu_x=0, nu_y=0, nu_z=0, mu=2) where 0 < 2^0 = 1 holds.
+// Exact domain size: 7 * 128^3 = 14,680,064. Trigger probability: 1 / 14,680,064 = 6.812e-8.
+fn buggy_test_nu_less_than_mu(nu_x: u8, nu_y: u8, nu_z: u8, mu: u8) -> bool with [pure]
+  req nu_x < 128
+  req nu_y < 128
+  req nu_z < 128
+  req mu >= 2
+  req mu <= 8
+  ens ret == (((nu_x >> (mu - 2)) == 0) && ((nu_y >> (mu - 2)) == 0) && ((nu_z >> (mu - 2)) == 0)) {
+  if mu > 2 then {
+    let sh = mu - 2;
+    ((nu_x >> sh) == 0) && ((nu_y >> sh) == 0) && ((nu_z >> sh) == 0)
+  } else {
+    false
+  }
+}

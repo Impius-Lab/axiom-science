@@ -1,0 +1,24 @@
+mod z16_lgt_plaquette_mod
+
+fn raw_plaquette_shifted_z16(links: u16) -> u16 with [pure] {
+  let u1: u16 = links & 15;
+  let u2: u16 = (links >> 4) & 15;
+  let u3: u16 = (links >> 8) & 15;
+  let u4: u16 = (links >> 12) & 15;
+  u1 + u2 + 32 - u3 - u4
+}
+
+fn z16_lgt_plaquette_mod(links: u16) -> u16 with [pure]
+  req (links & 15) < 16
+  req ((links >> 4) & 15) < 16
+  req ((links >> 8) & 15) < 16
+  req ((links >> 12) & 15) < 16
+  ens ret < 16
+  ens (raw_plaquette_shifted_z16(links) == ret) || (raw_plaquette_shifted_z16(links) == ret + 16) || (raw_plaquette_shifted_z16(links) == ret + 32) || (raw_plaquette_shifted_z16(links) == ret + 48)
+{
+  let u1: u16 = links & 15;
+  let u2: u16 = (links >> 4) & 15;
+  let u3: u16 = (links >> 8) & 15;
+  let u4: u16 = (links >> 12) & 15;
+  (u1 + u2 + 32 - u3 - u4) & 15
+}

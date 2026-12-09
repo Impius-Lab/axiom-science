@@ -1,0 +1,84 @@
+mod arcsin_poly_fixed_b8
+
+fn sin7_close_b8(y: u16, x: u16) -> bool with [pure] {
+  let yh: u16 = y >> 1;
+  let yl: u16 = y & 1;
+  let y2: u16 = ((yh * yh) >> 6) + ((yh * yl) >> 6);
+  let y3: u16 = ((yh * (y2 >> 1)) >> 6) + (((yh * (y2 & 1)) + (yl * (y2 >> 1))) >> 7);
+  let y5: u16 = ((y3 >> 2) * (y2 >> 1)) >> 5;
+  let y7: u16 = ((y5 >> 3) * (y2 >> 1)) >> 4;
+  let t3: u16 = (y3 + (y3 >> 2) + (y3 >> 4) + (y3 >> 6) + (y3 >> 8)) >> 3;
+  let t5: u16 = (y5 + (y5 >> 4)) >> 7;
+  let t7: u16 = (y7 * 13) >> 16;
+  let sy: u16 = y + t5 - t3 - t7;
+  (sy <= x + 2) && (x <= sy + 2)
+}
+
+fn arcsin_core_b8(x: u16) -> u16 with [pure] {
+  let xm: u16 = x & 255;
+  let z0: u16 = xm & 0;
+  let xp: u16 = xm & 127;
+  let u_fp: u16 = (xp * xp) >> 8;
+  let term: u16 = ((u_fp * 89) >> 8) + 170;
+  let t1: u16 = (u_fp * term) >> 5;
+  let y_poly: u16 = xp + ((xp * t1 + 4096) >> 13);
+  let c_0: bool = xm < 160;
+  let c_1: bool = xm < 192;
+  let c_2: bool = xm < 208;
+  let c_3: bool = xm < 224;
+  let c_4: bool = xm < 232;
+  let c_5: bool = xm < 240;
+  let c_6: bool = xm < 248;
+  let c_7: bool = xm < 252;
+  let c_8: bool = xm < 254;
+  let b0: u16 = (if c_0 then { z0 + 134 } else { (if c_1 then { z0 + 172 } else { (if c_2 then { z0 + 217 } else { (if c_3 then { z0 + 242 } else { (if c_4 then { z0 + 273 } else { (if c_5 then { z0 + 290 } else { (if c_6 then { z0 + 311 } else { (if c_7 then { z0 + 338 } else { (if c_8 then { z0 + 357 } else { (z0 + 370) }) }) }) }) }) }) }) }) });
+  let sl: u16 = (if c_0 then { z0 + 39 } else { (if c_1 then { z0 + 44 } else { (if c_2 then { z0 + 26 } else { (if c_3 then { z0 + 30 } else { (if c_4 then { z0 + 17 } else { (if c_5 then { z0 + 20 } else { (if c_6 then { z0 + 26 } else { (if c_7 then { z0 + 18 } else { (if c_8 then { z0 + 12 } else { (z0 + 19) }) }) }) }) }) }) }) }) });
+  let sh: u16 = (if c_0 then { z0 + 5 } else { (if c_1 then { z0 + 5 } else { (if c_2 then { z0 + 4 } else { (if c_3 then { z0 + 4 } else { (if c_4 then { z0 + 3 } else { (if c_5 then { z0 + 3 } else { (if c_6 then { z0 + 3 } else { (if c_7 then { z0 + 2 } else { (if c_8 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) });
+  let dx_mask: u16 = (if c_0 then { z0 + 31 } else { (if c_1 then { z0 + 31 } else { (if c_2 then { z0 + 15 } else { (if c_3 then { z0 + 15 } else { (if c_4 then { z0 + 7 } else { (if c_5 then { z0 + 7 } else { (if c_6 then { z0 + 7 } else { (if c_7 then { z0 + 3 } else { (if c_8 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) });
+  let half_v: u16 = (if c_0 then { z0 + 16 } else { (if c_1 then { z0 + 16 } else { (if c_2 then { z0 + 8 } else { (if c_3 then { z0 + 8 } else { (if c_4 then { z0 + 4 } else { (if c_5 then { z0 + 4 } else { (if c_6 then { z0 + 4 } else { (if c_7 then { z0 + 2 } else { (if c_8 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) });
+  let dx: u16 = xm & dx_mask;
+  let p_rnd: u16 = (sl * dx) + half_v;
+  let t_s4: u16 = if ((sh >> 2) & 1) == 1 then { p_rnd >> 4 } else { p_rnd };
+  let t_s2: u16 = if ((sh >> 1) & 1) == 1 then { t_s4 >> 2 } else { t_s4 };
+  let t_s1: u16 = if (sh & 1) == 1 then { t_s2 >> 1 } else { t_s2 };
+  let y_tail: u16 = b0 + t_s1;
+  if xm < 128 then { y_poly } else { y_tail }
+}
+
+fn arcsin_poly_fixed_b8(x: u16) -> u16 with [pure]
+  req x < 256
+  ens (x != 0) || (ret == 0)
+  ens ret >= x
+  ens ret <= 380
+  ens (x == 0) || (ret >= arcsin_core_b8(x - 1))
+  ens sin7_close_b8(ret, x)
+{
+  let xm: u16 = x & 255;
+  let z0: u16 = xm & 0;
+  let xp: u16 = xm & 127;
+  let u_fp: u16 = (xp * xp) >> 8;
+  let term: u16 = ((u_fp * 89) >> 8) + 170;
+  let t1: u16 = (u_fp * term) >> 5;
+  let y_poly: u16 = xp + ((xp * t1 + 4096) >> 13);
+  let c_0: bool = xm < 160;
+  let c_1: bool = xm < 192;
+  let c_2: bool = xm < 208;
+  let c_3: bool = xm < 224;
+  let c_4: bool = xm < 232;
+  let c_5: bool = xm < 240;
+  let c_6: bool = xm < 248;
+  let c_7: bool = xm < 252;
+  let c_8: bool = xm < 254;
+  let b0: u16 = (if c_0 then { z0 + 134 } else { (if c_1 then { z0 + 172 } else { (if c_2 then { z0 + 217 } else { (if c_3 then { z0 + 242 } else { (if c_4 then { z0 + 273 } else { (if c_5 then { z0 + 290 } else { (if c_6 then { z0 + 311 } else { (if c_7 then { z0 + 338 } else { (if c_8 then { z0 + 357 } else { (z0 + 370) }) }) }) }) }) }) }) }) });
+  let sl: u16 = (if c_0 then { z0 + 39 } else { (if c_1 then { z0 + 44 } else { (if c_2 then { z0 + 26 } else { (if c_3 then { z0 + 30 } else { (if c_4 then { z0 + 17 } else { (if c_5 then { z0 + 20 } else { (if c_6 then { z0 + 26 } else { (if c_7 then { z0 + 18 } else { (if c_8 then { z0 + 12 } else { (z0 + 19) }) }) }) }) }) }) }) }) });
+  let sh: u16 = (if c_0 then { z0 + 5 } else { (if c_1 then { z0 + 5 } else { (if c_2 then { z0 + 4 } else { (if c_3 then { z0 + 4 } else { (if c_4 then { z0 + 3 } else { (if c_5 then { z0 + 3 } else { (if c_6 then { z0 + 3 } else { (if c_7 then { z0 + 2 } else { (if c_8 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) });
+  let dx_mask: u16 = (if c_0 then { z0 + 31 } else { (if c_1 then { z0 + 31 } else { (if c_2 then { z0 + 15 } else { (if c_3 then { z0 + 15 } else { (if c_4 then { z0 + 7 } else { (if c_5 then { z0 + 7 } else { (if c_6 then { z0 + 7 } else { (if c_7 then { z0 + 3 } else { (if c_8 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) });
+  let half_v: u16 = (if c_0 then { z0 + 16 } else { (if c_1 then { z0 + 16 } else { (if c_2 then { z0 + 8 } else { (if c_3 then { z0 + 8 } else { (if c_4 then { z0 + 4 } else { (if c_5 then { z0 + 4 } else { (if c_6 then { z0 + 4 } else { (if c_7 then { z0 + 2 } else { (if c_8 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) });
+  let dx: u16 = xm & dx_mask;
+  let p_rnd: u16 = (sl * dx) + half_v;
+  let t_s4: u16 = if ((sh >> 2) & 1) == 1 then { p_rnd >> 4 } else { p_rnd };
+  let t_s2: u16 = if ((sh >> 1) & 1) == 1 then { t_s4 >> 2 } else { t_s4 };
+  let t_s1: u16 = if (sh & 1) == 1 then { t_s2 >> 1 } else { t_s2 };
+  let y_tail: u16 = b0 + t_s1;
+  if xm < 128 then { y_poly } else { y_tail }
+}

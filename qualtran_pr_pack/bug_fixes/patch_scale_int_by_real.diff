@@ -1,0 +1,48 @@
+diff --git a/qualtran/bloqs/arithmetic/multiplication.py b/qualtran/bloqs/arithmetic/multiplication.py
+index 0700001..0700002 100644
+--- a/qualtran/bloqs/arithmetic/multiplication.py
++++ b/qualtran/bloqs/arithmetic/multiplication.py
+@@ -383,6 +383,18 @@ class ScaleIntByReal(Bloq):
+     r_bitsize: SymbolicInt
+     i_bitsize: SymbolicInt
+ 
++    def __attrs_post_init__(self) -> None:
++        if not is_symbolic(self.r_bitsize) and self.r_bitsize <= 0:
++            raise ValueError(f"r_bitsize must be positive, got {self.r_bitsize}")
++        if not is_symbolic(self.i_bitsize) and self.i_bitsize <= 0:
++            raise ValueError(f"i_bitsize must be positive, got {self.i_bitsize}")
++        if not is_symbolic(self.r_bitsize, self.i_bitsize) and self.r_bitsize < self.i_bitsize:
++            raise ValueError(
++                f"ScaleIntByReal requires r_bitsize >= i_bitsize (Eq. D8 of arXiv:2007.07391 "
++                f"and non-negative QFxp num_frac = r_bitsize - i_bitsize); got "
++                f"r_bitsize={self.r_bitsize} < i_bitsize={self.i_bitsize}."
++            )
++
+     @property
+     def signature(self):
+         return Signature(
+diff --git a/qualtran/bloqs/chemistry/trotter/grid_ham/inverse_sqrt.py b/qualtran/bloqs/chemistry/trotter/grid_ham/inverse_sqrt.py
+index 0700003..0700004 100644
+--- a/qualtran/bloqs/chemistry/trotter/grid_ham/inverse_sqrt.py
++++ b/qualtran/bloqs/chemistry/trotter/grid_ham/inverse_sqrt.py
+@@ -22,6 +22,7 @@ from numpy.typing import NDArray
+ from qualtran import Bloq, bloq_example, BloqDocSpec, QAny, QFxp, QInt, Register, Signature
+ from qualtran.bloqs.arithmetic import Add, MultiplyTwoReals, ScaleIntByReal, SquareRealNumber
+ from qualtran.drawing import Text, WireSymbol
++from qualtran.symbolics import smax
+ 
+ if TYPE_CHECKING:
+     from qualtran.resource_counting import BloqCountDictT, SympySymbolAllocator
+@@ -178,10 +179,11 @@ class NewtonRaphsonApproxInverseSquareRoot(Bloq):
+         # 4. multiply y^2 x by y
+         # 5. add 3. and 4.
++        scale_r_bitsize = smax(self.poly_bitsize, self.x_sq_bitsize)
+         return {
+             SquareRealNumber(self.poly_bitsize): 1,
+             # TODO: When decomposing we will potentially need to cast into a larger register.
+             # See: https://github.com/quantumlib/Qualtran/issues/655
+-            ScaleIntByReal(self.poly_bitsize, self.x_sq_bitsize): 1,
++            ScaleIntByReal(scale_r_bitsize, self.x_sq_bitsize): 1,
+             MultiplyTwoReals(self.target_bitsize): 2,
+             Add(QInt(self.target_bitsize)): 1,
+         }

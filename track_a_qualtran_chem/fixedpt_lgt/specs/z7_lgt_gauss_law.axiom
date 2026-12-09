@@ -1,0 +1,30 @@
+mod z7_lgt_gauss_law
+
+fn raw_plaquette_shifted_z7(links: u16) -> u16 with [pure] {
+  let e1: u16 = links & 7;
+  let e2: u16 = (links >> 3) & 7;
+  let o1: u16 = (links >> 6) & 7;
+  let o2: u16 = (links >> 9) & 7;
+  e1 + e2 + 14 - o1 - o2
+}
+
+fn z7_lgt_gauss_law(links: u16) -> bool with [pure]
+  req (links >> 12) == 0
+  req (links & 7) < 7
+  req ((links >> 3) & 7) < 7
+  req ((links >> 6) & 7) < 7
+  req ((links >> 9) & 7) < 7
+  ens ret == ((raw_plaquette_shifted_z7(links) == 7) || (raw_plaquette_shifted_z7(links) == 14) || (raw_plaquette_shifted_z7(links) == 21))
+{
+  let e1: u16 = links & 7;
+  let e2: u16 = (links >> 3) & 7;
+  let o1n: u16 = ((links >> 6) & 7) ^ 7;
+  let o2n: u16 = ((links >> 9) & 7) ^ 7;
+  let s: u16 = (e1 + e2) + (o1n + o2n);
+  let s1: u16 = (s & 7) + (s >> 3);
+  let s2: u16 = (s1 & 7) + (s1 >> 3);
+  let b0: bool = (s2 & 1) == 1;
+  let b1: bool = ((s2 >> 1) & 1) == 1;
+  let b2: bool = ((s2 >> 2) & 1) == 1;
+  (b0 == b1) && (b1 == b2)
+}

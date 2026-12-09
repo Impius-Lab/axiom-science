@@ -1,0 +1,94 @@
+{
+  "main_pdf_bytes": 186343,
+  "main_pdf_sha256": "b78aada3d8b9177c1f5111e0e2dd97308a56393a9620ed5b46c4ed0003c8f9ee",
+  "tectonic_build": {
+    "returncode": 0,
+    "latex_errors": [],
+    "undefined_refs_or_cites": [],
+    "overfull_hbox": [],
+    "overfull_vbox": [],
+    "latex_warnings": []
+  },
+  "pdf_objstm_audit": {
+    "raw_type_page_hits": 0,
+    "decompressed_objstm_type_page_hits": 13,
+    "streams_decompressed": 56,
+    "total_type_page_count": 13,
+    "pymupdf_page_count": 13
+  },
+  "parity_checks_passed": [
+    "census_modules=82",
+    "census_concrete=125",
+    "census_stubs=56",
+    "census_stubs_pct=44.8\\%",
+    "census_chem_stubs=37/70",
+    "census_chem_pct=52.9\\%",
+    "census_arith_stubs=19/55",
+    "census_arith_pct=34.5\\%",
+    "census_chem_unflat=57/70",
+    "census_chem_unflat_pct=81.4\\%",
+    "pathology_neg_toff=-12",
+    "total_oracles=68",
+    "total_receipts=72",
+    "total_rup=4{,}848{,}893",
+    "chem_rup=2{,}201{,}474",
+    "fpl_rup=2{,}647{,}419",
+    "fuzz_emp_1e4=95.0\\%",
+    "fuzz_emp_1e5=82.0\\%",
+    "fuzz_emp_1e6=61.0\\%",
+    "fuzz_ana_1e6=63.1\\%",
+    "fuzz_min_ms=1.1",
+    "fuzz_max_ms=138.7",
+    "sv_pos_qubits=11",
+    "t5_rup=1{,}776{,}389",
+    "t5_ccx=480",
+    "t5_base_ccx=1{,}805"
+  ],
+  "tarball_audit": {
+    "tarball_path": "paper/arxiv_axiom_qualtran_v1.tar.gz",
+    "tarball_bytes": 23694,
+    "tarball_sha256": "7a6fe288ddf90942417250b73d71c87070252cc16552e8c4a3a98f42602c29d0",
+    "members": {
+      "main.tex": {
+        "bytes": 44547,
+        "sha256": "8b7f508d32d93cdb5568896f4a37a8d8367c3f93ce4cd2930597006ad5ef1006"
+      },
+      "refs.bib": {
+        "bytes": 7821,
+        "sha256": "8201ed095c0618f8490d3700a2081d84da2d667b411b1a7f64062623f7152807"
+      },
+      "main.bbl": {
+        "bytes": 5001,
+        "sha256": "8b3ff1f8d1cfe0d09bea5785498dc71930023060e69e65ecdc63e6fd2461622e"
+      },
+      "tables/tab_census.tex": {
+        "bytes": 1164,
+        "sha256": "e4b29414c617dd73acc018ecf39bd68deb1f9226f16eaf40ee09c808944ba4d3"
+      },
+      "tables/tab_chem_fusion.tex": {
+        "bytes": 2629,
+        "sha256": "b3d1cc834d8d6474c8570738ff3737cac4174f785e28c7ec9ec63f81c2027b87"
+      },
+      "tables/tab_fixedpt_lgt.tex": {
+        "bytes": 2330,
+        "sha256": "b18a70c771d303fdca62b8996bb3c1a3757b85a6e3fbb61b6513d463bbdfef01"
+      },
+      "tables/tab_fuzz_escape.tex": {
+        "bytes": 2262,
+        "sha256": "9e35e930797991e97fb98fe18a721751abcc058f722250de67b06eadad13371c"
+      },
+      "tables/tab_gf2_fanout.tex": {
+        "bytes": 1988,
+        "sha256": "d8a58dd715adc7c0c2e728449a146846471bcc426d88b22865c327dd41af2776"
+      }
+    },
+    "isolated_tarball_build_passed": true,
+    "isolated_tarball_pdf_pages": {
+      "raw_type_page_hits": 0,
+      "decompressed_objstm_type_page_hits": 13,
+      "streams_decompressed": 56,
+      "total_type_page_count": 13,
+      "pymupdf_page_count": 13
+    }
+  }
+}

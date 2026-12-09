@@ -1,0 +1,14 @@
+mod flag_zero_as_failure_fused_np8
+
+fn flag_zero_as_failure_fused_np8(nu_x: u16, nu_y: u16, nu_z: u16) -> bool with [pure]
+  req nu_x < 512 && nu_y < 512 && nu_z < 512
+  ens ret == ((nu_x == 256) || (nu_y == 256) || (nu_z == 256) || (((nu_x & 255) == 0) && ((nu_y & 255) == 0) && ((nu_z & 255) == 0)))
+{
+  let zx: bool = (nu_x & 255) == 0;
+  let zy: bool = (nu_y & 255) == 0;
+  let zz: bool = (nu_z & 255) == 0;
+  let sx: bool = ((nu_x >> 8) & 1) == 1;
+  let sy: bool = ((nu_y >> 8) & 1) == 1;
+  let sz: bool = ((nu_z >> 8) & 1) == 1;
+  (zx && (sx || (zy && zz))) || (zy && sy) || (zz && sz)
+}

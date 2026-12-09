@@ -1,0 +1,108 @@
+mod bug_a_inv_sqrt_singularity
+
+// Fixed-point Q4.12 piecewise-linear reciprocal square root 1/sqrt(x) on 16-bit
+// domain x in [0, 65535] (inspired by real-space Coulomb potential preparation,
+// Google Quantum AI kickmix arXiv:2610.23832 Benchmark I).
+// Positive control: guards x == 0 singularity with sentinel 65535.
+fn fixed_inv_sqrt_coulomb(x: u64) -> u64 with [pure]
+  req x < 65536
+  ens (if x == 0 then { ret == 65535 } else {
+    if x >= 16384 then { ret == 32 }
+    else { if x >= 4096 then { ret == 64 - ((x - 4096) >> 9) }
+    else { if x >= 1024 then { ret == 128 - ((x - 1024) >> 6) }
+    else { if x >= 256 then { ret == 256 - ((x - 256) >> 3) }
+    else { if x >= 64 then { ret == 512 - (x - 64) }
+    else { if x >= 16 then { ret == 1024 - ((x - 16) << 3) }
+    else { if x >= 4 then { ret == 2048 - ((x - 4) << 6) }
+    else { if x >= 2 then { ret == 2896 }
+    else { ret == 4096 } } } } } } } }
+  }) {
+  if x == 0 then {
+    65535
+  } else {
+    if x >= 16384 then {
+      32
+    } else {
+      if x >= 4096 then {
+        64 - ((x - 4096) >> 9)
+      } else {
+        if x >= 1024 then {
+          128 - ((x - 1024) >> 6)
+        } else {
+          if x >= 256 then {
+            256 - ((x - 256) >> 3)
+          } else {
+            if x >= 64 then {
+              512 - (x - 64)
+            } else {
+              if x >= 16 then {
+                1024 - ((x - 16) << 3)
+              } else {
+                if x >= 4 then {
+                  2048 - ((x - 4) << 6)
+                } else {
+                  if x >= 2 then {
+                    2896
+                  } else {
+                    4096
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Realistic priority-encoder fallthrough bug: omits the explicit x == 0
+// singularity guard, so x == 0 falls through to the x == 1 octave (4096)
+// instead of clamping to 65535. Exact trigger probability: 1 / 2^16 = 1.526e-5.
+fn buggy_inv_sqrt_coulomb(x: u64) -> u64 with [pure]
+  req x < 65536
+  ens (if x == 0 then { ret == 65535 } else {
+    if x >= 16384 then { ret == 32 }
+    else { if x >= 4096 then { ret == 64 - ((x - 4096) >> 9) }
+    else { if x >= 1024 then { ret == 128 - ((x - 1024) >> 6) }
+    else { if x >= 256 then { ret == 256 - ((x - 256) >> 3) }
+    else { if x >= 64 then { ret == 512 - (x - 64) }
+    else { if x >= 16 then { ret == 1024 - ((x - 16) << 3) }
+    else { if x >= 4 then { ret == 2048 - ((x - 4) << 6) }
+    else { if x >= 2 then { ret == 2896 }
+    else { ret == 4096 } } } } } } } }
+  }) {
+  if x >= 16384 then {
+    32
+  } else {
+    if x >= 4096 then {
+      64 - ((x - 4096) >> 9)
+    } else {
+      if x >= 1024 then {
+        128 - ((x - 1024) >> 6)
+      } else {
+        if x >= 256 then {
+          256 - ((x - 256) >> 3)
+        } else {
+          if x >= 64 then {
+            512 - (x - 64)
+          } else {
+            if x >= 16 then {
+              1024 - ((x - 16) << 3)
+            } else {
+              if x >= 4 then {
+                2048 - ((x - 4) << 6)
+              } else {
+                if x >= 2 then {
+                  2896
+                } else {
+                  4096
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

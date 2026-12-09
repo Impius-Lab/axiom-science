@@ -1,0 +1,136 @@
+mod arcsin_poly_fixed_b12
+
+fn sin7_close_b12(y: u16, x: u16) -> bool with [pure] {
+  let yh: u16 = y >> 5;
+  let yl: u16 = y & 31;
+  let y2: u16 = ((yh * yh) >> 2) + ((yh * yl) >> 6);
+  let y2h: u16 = y2 >> 6;
+  let y2l: u16 = y2 & 63;
+  let y3: u16 = ((yh * y2h) >> 1) + ((yh * y2l) >> 7) + ((yl * y2h) >> 6);
+  let y5: u16 = ((y3 >> 6) * y2h) + (((y3 >> 6) * y2l) >> 6) + (((y3 & 63) * y2h) >> 6);
+  let y7_div16: u16 = ((y5 >> 8) * y2h) >> 2;
+  let t3: u16 = (y3 + (y3 >> 2) + (y3 >> 4) + (y3 >> 6) + (y3 >> 8) + (y3 >> 10)) >> 3;
+  let t5: u16 = (y5 + (y5 >> 4) + (y5 >> 8)) >> 7;
+  let t7: u16 = ((y7_div16 >> 1) * 13) >> 11;
+  let sy: u16 = y + t5 - t3 - t7;
+  (sy <= x + 3) && (x <= sy + 3)
+}
+
+fn arcsin_core_b12(x: u16) -> u16 with [pure] {
+  let xm: u16 = x & 4095;
+  let z0: u16 = xm & 0;
+  let xp: u16 = xm & 2047;
+  let xh: u16 = xp >> 3;
+  let xl: u16 = xp & 7;
+  let u_fp: u16 = ((xh * xh) >> 6) + ((xh * xl) >> 8);
+  let term: u16 = (((u_fp >> 3) * 358) >> 9) + 680;
+  let t1: u16 = ((u_fp >> 3) * (term >> 1)) >> 8;
+  let y_poly: u16 = xp + ((xh * t1 + 256) >> 9);
+  let c_0: bool = xm < 2176;
+  let c_1: bool = xm < 2304;
+  let c_2: bool = xm < 2432;
+  let c_3: bool = xm < 2560;
+  let c_4: bool = xm < 2688;
+  let c_5: bool = xm < 2816;
+  let c_6: bool = xm < 2944;
+  let c_7: bool = xm < 3072;
+  let c_8: bool = xm < 3200;
+  let c_9: bool = xm < 3328;
+  let c_10: bool = xm < 3456;
+  let c_11: bool = xm < 3520;
+  let c_12: bool = xm < 3584;
+  let c_13: bool = xm < 3648;
+  let c_14: bool = xm < 3712;
+  let c_15: bool = xm < 3776;
+  let c_16: bool = xm < 3840;
+  let c_17: bool = xm < 3872;
+  let c_18: bool = xm < 3904;
+  let c_19: bool = xm < 3936;
+  let c_20: bool = xm < 3968;
+  let c_21: bool = xm < 4000;
+  let c_22: bool = xm < 4016;
+  let c_23: bool = xm < 4032;
+  let c_24: bool = xm < 4048;
+  let c_25: bool = xm < 4064;
+  let c_26: bool = xm < 4072;
+  let c_27: bool = xm < 4080;
+  let c_28: bool = xm < 4084;
+  let c_29: bool = xm < 4088;
+  let c_30: bool = xm < 4092;
+  let c_31: bool = xm < 4094;
+  let b0: u16 = (if c_0 then { z0 + 2144 } else { (if c_1 then { z0 + 2294 } else { (if c_2 then { z0 + 2447 } else { (if c_3 then { z0 + 2603 } else { (if c_4 then { z0 + 2765 } else { (if c_5 then { z0 + 2932 } else { (if c_6 then { z0 + 3104 } else { (if c_7 then { z0 + 3284 } else { (if c_8 then { z0 + 3473 } else { (if c_9 then { z0 + 3672 } else { (if c_10 then { z0 + 3883 } else { (if c_11 then { z0 + 4113 } else { (if c_12 then { z0 + 4235 } else { (if c_13 then { z0 + 4363 } else { (if c_14 then { z0 + 4500 } else { (if c_15 then { z0 + 4645 } else { (if c_16 then { z0 + 4803 } else { (if c_17 then { z0 + 4978 } else { (if c_18 then { z0 + 5073 } else { (if c_19 then { z0 + 5174 } else { (if c_20 then { z0 + 5284 } else { (if c_21 then { z0 + 5406 } else { (if c_22 then { z0 + 5545 } else { (if c_23 then { z0 + 5622 } else { (if c_24 then { z0 + 5708 } else { (if c_25 then { z0 + 5805 } else { (if c_26 then { z0 + 5921 } else { (if c_27 then { z0 + 5990 } else { (if c_28 then { z0 + 6072 } else { (if c_29 then { z0 + 6120 } else { (if c_30 then { z0 + 6177 } else { (if c_31 then { z0 + 6253 } else { (z0 + 6306) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let sl: u16 = (if c_0 then { z0 + 149 } else { (if c_1 then { z0 + 153 } else { (if c_2 then { z0 + 157 } else { (if c_3 then { z0 + 161 } else { (if c_4 then { z0 + 167 } else { (if c_5 then { z0 + 173 } else { (if c_6 then { z0 + 180 } else { (if c_7 then { z0 + 189 } else { (if c_8 then { z0 + 199 } else { (if c_9 then { z0 + 212 } else { (if c_10 then { z0 + 228 } else { (if c_11 then { z0 + 122 } else { (if c_12 then { z0 + 128 } else { (if c_13 then { z0 + 136 } else { (if c_14 then { z0 + 146 } else { (if c_15 then { z0 + 158 } else { (if c_16 then { z0 + 174 } else { (if c_17 then { z0 + 95 } else { (if c_18 then { z0 + 102 } else { (if c_19 then { z0 + 110 } else { (if c_20 then { z0 + 122 } else { (if c_21 then { z0 + 138 } else { (if c_22 then { z0 + 77 } else { (if c_23 then { z0 + 85 } else { (if c_24 then { z0 + 97 } else { (if c_25 then { z0 + 114 } else { (if c_26 then { z0 + 68 } else { (if c_27 then { z0 + 80 } else { (if c_28 then { z0 + 48 } else { (if c_29 then { z0 + 56 } else { (if c_30 then { z0 + 71 } else { (if c_31 then { z0 + 49 } else { (z0 + 75) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let sh: u16 = (if c_0 then { z0 + 7 } else { (if c_1 then { z0 + 7 } else { (if c_2 then { z0 + 7 } else { (if c_3 then { z0 + 7 } else { (if c_4 then { z0 + 7 } else { (if c_5 then { z0 + 7 } else { (if c_6 then { z0 + 7 } else { (if c_7 then { z0 + 7 } else { (if c_8 then { z0 + 7 } else { (if c_9 then { z0 + 7 } else { (if c_10 then { z0 + 7 } else { (if c_11 then { z0 + 6 } else { (if c_12 then { z0 + 6 } else { (if c_13 then { z0 + 6 } else { (if c_14 then { z0 + 6 } else { (if c_15 then { z0 + 6 } else { (if c_16 then { z0 + 6 } else { (if c_17 then { z0 + 5 } else { (if c_18 then { z0 + 5 } else { (if c_19 then { z0 + 5 } else { (if c_20 then { z0 + 5 } else { (if c_21 then { z0 + 5 } else { (if c_22 then { z0 + 4 } else { (if c_23 then { z0 + 4 } else { (if c_24 then { z0 + 4 } else { (if c_25 then { z0 + 4 } else { (if c_26 then { z0 + 3 } else { (if c_27 then { z0 + 3 } else { (if c_28 then { z0 + 2 } else { (if c_29 then { z0 + 2 } else { (if c_30 then { z0 + 2 } else { (if c_31 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let dx_mask: u16 = (if c_0 then { z0 + 127 } else { (if c_1 then { z0 + 127 } else { (if c_2 then { z0 + 127 } else { (if c_3 then { z0 + 127 } else { (if c_4 then { z0 + 127 } else { (if c_5 then { z0 + 127 } else { (if c_6 then { z0 + 127 } else { (if c_7 then { z0 + 127 } else { (if c_8 then { z0 + 127 } else { (if c_9 then { z0 + 127 } else { (if c_10 then { z0 + 127 } else { (if c_11 then { z0 + 63 } else { (if c_12 then { z0 + 63 } else { (if c_13 then { z0 + 63 } else { (if c_14 then { z0 + 63 } else { (if c_15 then { z0 + 63 } else { (if c_16 then { z0 + 63 } else { (if c_17 then { z0 + 31 } else { (if c_18 then { z0 + 31 } else { (if c_19 then { z0 + 31 } else { (if c_20 then { z0 + 31 } else { (if c_21 then { z0 + 31 } else { (if c_22 then { z0 + 15 } else { (if c_23 then { z0 + 15 } else { (if c_24 then { z0 + 15 } else { (if c_25 then { z0 + 15 } else { (if c_26 then { z0 + 7 } else { (if c_27 then { z0 + 7 } else { (if c_28 then { z0 + 3 } else { (if c_29 then { z0 + 3 } else { (if c_30 then { z0 + 3 } else { (if c_31 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let half_v: u16 = (if c_0 then { z0 + 64 } else { (if c_1 then { z0 + 64 } else { (if c_2 then { z0 + 64 } else { (if c_3 then { z0 + 64 } else { (if c_4 then { z0 + 64 } else { (if c_5 then { z0 + 64 } else { (if c_6 then { z0 + 64 } else { (if c_7 then { z0 + 64 } else { (if c_8 then { z0 + 64 } else { (if c_9 then { z0 + 64 } else { (if c_10 then { z0 + 64 } else { (if c_11 then { z0 + 32 } else { (if c_12 then { z0 + 32 } else { (if c_13 then { z0 + 32 } else { (if c_14 then { z0 + 32 } else { (if c_15 then { z0 + 32 } else { (if c_16 then { z0 + 32 } else { (if c_17 then { z0 + 16 } else { (if c_18 then { z0 + 16 } else { (if c_19 then { z0 + 16 } else { (if c_20 then { z0 + 16 } else { (if c_21 then { z0 + 16 } else { (if c_22 then { z0 + 8 } else { (if c_23 then { z0 + 8 } else { (if c_24 then { z0 + 8 } else { (if c_25 then { z0 + 8 } else { (if c_26 then { z0 + 4 } else { (if c_27 then { z0 + 4 } else { (if c_28 then { z0 + 2 } else { (if c_29 then { z0 + 2 } else { (if c_30 then { z0 + 2 } else { (if c_31 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let dx: u16 = xm & dx_mask;
+  let p_rnd: u16 = (sl * dx) + half_v;
+  let t_s4: u16 = if ((sh >> 2) & 1) == 1 then { p_rnd >> 4 } else { p_rnd };
+  let t_s2: u16 = if ((sh >> 1) & 1) == 1 then { t_s4 >> 2 } else { t_s4 };
+  let t_s1: u16 = if (sh & 1) == 1 then { t_s2 >> 1 } else { t_s2 };
+  let y_tail: u16 = b0 + t_s1;
+  if xm < 2048 then { y_poly } else { y_tail }
+}
+
+fn arcsin_poly_fixed_b12(x: u16) -> u16 with [pure]
+  req x < 4096
+  ens (x != 0) || (ret == 0)
+  ens ret >= x
+  ens ret <= 6344
+  ens (x == 0) || (ret >= arcsin_core_b12(x - 1))
+  ens sin7_close_b12(ret, x)
+{
+  let xm: u16 = x & 4095;
+  let z0: u16 = xm & 0;
+  let xp: u16 = xm & 2047;
+  let xh: u16 = xp >> 3;
+  let xl: u16 = xp & 7;
+  let u_fp: u16 = ((xh * xh) >> 6) + ((xh * xl) >> 8);
+  let term: u16 = (((u_fp >> 3) * 358) >> 9) + 680;
+  let t1: u16 = ((u_fp >> 3) * (term >> 1)) >> 8;
+  let y_poly: u16 = xp + ((xh * t1 + 256) >> 9);
+  let c_0: bool = xm < 2176;
+  let c_1: bool = xm < 2304;
+  let c_2: bool = xm < 2432;
+  let c_3: bool = xm < 2560;
+  let c_4: bool = xm < 2688;
+  let c_5: bool = xm < 2816;
+  let c_6: bool = xm < 2944;
+  let c_7: bool = xm < 3072;
+  let c_8: bool = xm < 3200;
+  let c_9: bool = xm < 3328;
+  let c_10: bool = xm < 3456;
+  let c_11: bool = xm < 3520;
+  let c_12: bool = xm < 3584;
+  let c_13: bool = xm < 3648;
+  let c_14: bool = xm < 3712;
+  let c_15: bool = xm < 3776;
+  let c_16: bool = xm < 3840;
+  let c_17: bool = xm < 3872;
+  let c_18: bool = xm < 3904;
+  let c_19: bool = xm < 3936;
+  let c_20: bool = xm < 3968;
+  let c_21: bool = xm < 4000;
+  let c_22: bool = xm < 4016;
+  let c_23: bool = xm < 4032;
+  let c_24: bool = xm < 4048;
+  let c_25: bool = xm < 4064;
+  let c_26: bool = xm < 4072;
+  let c_27: bool = xm < 4080;
+  let c_28: bool = xm < 4084;
+  let c_29: bool = xm < 4088;
+  let c_30: bool = xm < 4092;
+  let c_31: bool = xm < 4094;
+  let b0: u16 = (if c_0 then { z0 + 2144 } else { (if c_1 then { z0 + 2294 } else { (if c_2 then { z0 + 2447 } else { (if c_3 then { z0 + 2603 } else { (if c_4 then { z0 + 2765 } else { (if c_5 then { z0 + 2932 } else { (if c_6 then { z0 + 3104 } else { (if c_7 then { z0 + 3284 } else { (if c_8 then { z0 + 3473 } else { (if c_9 then { z0 + 3672 } else { (if c_10 then { z0 + 3883 } else { (if c_11 then { z0 + 4113 } else { (if c_12 then { z0 + 4235 } else { (if c_13 then { z0 + 4363 } else { (if c_14 then { z0 + 4500 } else { (if c_15 then { z0 + 4645 } else { (if c_16 then { z0 + 4803 } else { (if c_17 then { z0 + 4978 } else { (if c_18 then { z0 + 5073 } else { (if c_19 then { z0 + 5174 } else { (if c_20 then { z0 + 5284 } else { (if c_21 then { z0 + 5406 } else { (if c_22 then { z0 + 5545 } else { (if c_23 then { z0 + 5622 } else { (if c_24 then { z0 + 5708 } else { (if c_25 then { z0 + 5805 } else { (if c_26 then { z0 + 5921 } else { (if c_27 then { z0 + 5990 } else { (if c_28 then { z0 + 6072 } else { (if c_29 then { z0 + 6120 } else { (if c_30 then { z0 + 6177 } else { (if c_31 then { z0 + 6253 } else { (z0 + 6306) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let sl: u16 = (if c_0 then { z0 + 149 } else { (if c_1 then { z0 + 153 } else { (if c_2 then { z0 + 157 } else { (if c_3 then { z0 + 161 } else { (if c_4 then { z0 + 167 } else { (if c_5 then { z0 + 173 } else { (if c_6 then { z0 + 180 } else { (if c_7 then { z0 + 189 } else { (if c_8 then { z0 + 199 } else { (if c_9 then { z0 + 212 } else { (if c_10 then { z0 + 228 } else { (if c_11 then { z0 + 122 } else { (if c_12 then { z0 + 128 } else { (if c_13 then { z0 + 136 } else { (if c_14 then { z0 + 146 } else { (if c_15 then { z0 + 158 } else { (if c_16 then { z0 + 174 } else { (if c_17 then { z0 + 95 } else { (if c_18 then { z0 + 102 } else { (if c_19 then { z0 + 110 } else { (if c_20 then { z0 + 122 } else { (if c_21 then { z0 + 138 } else { (if c_22 then { z0 + 77 } else { (if c_23 then { z0 + 85 } else { (if c_24 then { z0 + 97 } else { (if c_25 then { z0 + 114 } else { (if c_26 then { z0 + 68 } else { (if c_27 then { z0 + 80 } else { (if c_28 then { z0 + 48 } else { (if c_29 then { z0 + 56 } else { (if c_30 then { z0 + 71 } else { (if c_31 then { z0 + 49 } else { (z0 + 75) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let sh: u16 = (if c_0 then { z0 + 7 } else { (if c_1 then { z0 + 7 } else { (if c_2 then { z0 + 7 } else { (if c_3 then { z0 + 7 } else { (if c_4 then { z0 + 7 } else { (if c_5 then { z0 + 7 } else { (if c_6 then { z0 + 7 } else { (if c_7 then { z0 + 7 } else { (if c_8 then { z0 + 7 } else { (if c_9 then { z0 + 7 } else { (if c_10 then { z0 + 7 } else { (if c_11 then { z0 + 6 } else { (if c_12 then { z0 + 6 } else { (if c_13 then { z0 + 6 } else { (if c_14 then { z0 + 6 } else { (if c_15 then { z0 + 6 } else { (if c_16 then { z0 + 6 } else { (if c_17 then { z0 + 5 } else { (if c_18 then { z0 + 5 } else { (if c_19 then { z0 + 5 } else { (if c_20 then { z0 + 5 } else { (if c_21 then { z0 + 5 } else { (if c_22 then { z0 + 4 } else { (if c_23 then { z0 + 4 } else { (if c_24 then { z0 + 4 } else { (if c_25 then { z0 + 4 } else { (if c_26 then { z0 + 3 } else { (if c_27 then { z0 + 3 } else { (if c_28 then { z0 + 2 } else { (if c_29 then { z0 + 2 } else { (if c_30 then { z0 + 2 } else { (if c_31 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let dx_mask: u16 = (if c_0 then { z0 + 127 } else { (if c_1 then { z0 + 127 } else { (if c_2 then { z0 + 127 } else { (if c_3 then { z0 + 127 } else { (if c_4 then { z0 + 127 } else { (if c_5 then { z0 + 127 } else { (if c_6 then { z0 + 127 } else { (if c_7 then { z0 + 127 } else { (if c_8 then { z0 + 127 } else { (if c_9 then { z0 + 127 } else { (if c_10 then { z0 + 127 } else { (if c_11 then { z0 + 63 } else { (if c_12 then { z0 + 63 } else { (if c_13 then { z0 + 63 } else { (if c_14 then { z0 + 63 } else { (if c_15 then { z0 + 63 } else { (if c_16 then { z0 + 63 } else { (if c_17 then { z0 + 31 } else { (if c_18 then { z0 + 31 } else { (if c_19 then { z0 + 31 } else { (if c_20 then { z0 + 31 } else { (if c_21 then { z0 + 31 } else { (if c_22 then { z0 + 15 } else { (if c_23 then { z0 + 15 } else { (if c_24 then { z0 + 15 } else { (if c_25 then { z0 + 15 } else { (if c_26 then { z0 + 7 } else { (if c_27 then { z0 + 7 } else { (if c_28 then { z0 + 3 } else { (if c_29 then { z0 + 3 } else { (if c_30 then { z0 + 3 } else { (if c_31 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let half_v: u16 = (if c_0 then { z0 + 64 } else { (if c_1 then { z0 + 64 } else { (if c_2 then { z0 + 64 } else { (if c_3 then { z0 + 64 } else { (if c_4 then { z0 + 64 } else { (if c_5 then { z0 + 64 } else { (if c_6 then { z0 + 64 } else { (if c_7 then { z0 + 64 } else { (if c_8 then { z0 + 64 } else { (if c_9 then { z0 + 64 } else { (if c_10 then { z0 + 64 } else { (if c_11 then { z0 + 32 } else { (if c_12 then { z0 + 32 } else { (if c_13 then { z0 + 32 } else { (if c_14 then { z0 + 32 } else { (if c_15 then { z0 + 32 } else { (if c_16 then { z0 + 32 } else { (if c_17 then { z0 + 16 } else { (if c_18 then { z0 + 16 } else { (if c_19 then { z0 + 16 } else { (if c_20 then { z0 + 16 } else { (if c_21 then { z0 + 16 } else { (if c_22 then { z0 + 8 } else { (if c_23 then { z0 + 8 } else { (if c_24 then { z0 + 8 } else { (if c_25 then { z0 + 8 } else { (if c_26 then { z0 + 4 } else { (if c_27 then { z0 + 4 } else { (if c_28 then { z0 + 2 } else { (if c_29 then { z0 + 2 } else { (if c_30 then { z0 + 2 } else { (if c_31 then { z0 + 1 } else { (z0 + 1) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) }) });
+  let dx: u16 = xm & dx_mask;
+  let p_rnd: u16 = (sl * dx) + half_v;
+  let t_s4: u16 = if ((sh >> 2) & 1) == 1 then { p_rnd >> 4 } else { p_rnd };
+  let t_s2: u16 = if ((sh >> 1) & 1) == 1 then { t_s4 >> 2 } else { t_s4 };
+  let t_s1: u16 = if (sh & 1) == 1 then { t_s2 >> 1 } else { t_s2 };
+  let y_tail: u16 = b0 + t_s1;
+  if xm < 2048 then { y_poly } else { y_tail }
+}

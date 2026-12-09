@@ -1,0 +1,11 @@
+mod bug_i_base_flag_zero_4bit
+
+// 4-bit FlagZeroAsFailure oracle over boolean wires (4 input qubits, 1 output
+// qubit, <= 3 ancilla qubits -> total <= 8 qubits for exact 2^n statevector
+// involution & zero-ancilla-garbage verification in Cirq/Qualtran).
+fn flag_zero_4bit(b0: bool, b1: bool, b2: bool, b3: bool) -> bool with [pure]
+  ens ret == ((!b0) && (!b1) && (!b2) && (!b3)) {
+  let z01 = (!b0) && (!b1);
+  let z23 = (!b2) && (!b3);
+  z01 && z23
+}

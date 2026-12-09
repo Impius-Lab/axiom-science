@@ -1,0 +1,117 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+
+// AXIOM v10.0 Bennett-Uncomputed Reversible Oracle: flag_zero_as_failure_fused_np4
+// Register layout (LSB-first): inputs=q[0..24] (widths [8, 8, 8]), outputs=q[24..25], ancillas=q[25..58]
+// Metrics: toffoli=31 (depth=13), cnot=36 (depth=8), x=37, total_t_count=124, ancilla_garbage_zero=true
+qubit[58] q;
+
+// Phase 1: Forward Bennett compute (inputs -> clean ancillas)
+cx q[0], q[25];
+x q[25];
+cx q[1], q[26];
+x q[26];
+ccx q[25], q[26], q[27];
+cx q[2], q[28];
+x q[28];
+cx q[3], q[29];
+x q[29];
+ccx q[28], q[29], q[30];
+ccx q[27], q[30], q[31];
+cx q[8], q[32];
+x q[32];
+cx q[9], q[33];
+x q[33];
+ccx q[32], q[33], q[34];
+cx q[10], q[35];
+x q[35];
+cx q[11], q[36];
+x q[36];
+ccx q[35], q[36], q[37];
+ccx q[34], q[37], q[38];
+cx q[16], q[39];
+x q[39];
+cx q[17], q[40];
+x q[40];
+ccx q[39], q[40], q[41];
+cx q[18], q[42];
+x q[42];
+cx q[19], q[43];
+x q[43];
+ccx q[42], q[43], q[44];
+ccx q[41], q[44], q[45];
+cx q[4], q[46];
+x q[46];
+ccx q[38], q[45], q[47];
+cx q[47], q[48];
+x q[48];
+ccx q[46], q[48], q[49];
+cx q[49], q[50];
+x q[50];
+ccx q[31], q[50], q[51];
+ccx q[12], q[38], q[52];
+cx q[51], q[53];
+x q[53];
+cx q[52], q[54];
+x q[54];
+ccx q[53], q[54], q[55];
+ccx q[20], q[45], q[56];
+cx q[56], q[57];
+x q[57];
+
+// Phase 2: Reversible XOR-accumulate into output register
+ccx q[55], q[57], q[24];
+x q[24];
+
+// Phase 3: Reverse Bennett uncompute (ancillas -> |0>, U^2 = I)
+x q[57];
+cx q[56], q[57];
+ccx q[20], q[45], q[56];
+ccx q[53], q[54], q[55];
+x q[54];
+cx q[52], q[54];
+x q[53];
+cx q[51], q[53];
+ccx q[12], q[38], q[52];
+ccx q[31], q[50], q[51];
+x q[50];
+cx q[49], q[50];
+ccx q[46], q[48], q[49];
+x q[48];
+cx q[47], q[48];
+ccx q[38], q[45], q[47];
+x q[46];
+cx q[4], q[46];
+ccx q[41], q[44], q[45];
+ccx q[42], q[43], q[44];
+x q[43];
+cx q[19], q[43];
+x q[42];
+cx q[18], q[42];
+ccx q[39], q[40], q[41];
+x q[40];
+cx q[17], q[40];
+x q[39];
+cx q[16], q[39];
+ccx q[34], q[37], q[38];
+ccx q[35], q[36], q[37];
+x q[36];
+cx q[11], q[36];
+x q[35];
+cx q[10], q[35];
+ccx q[32], q[33], q[34];
+x q[33];
+cx q[9], q[33];
+x q[32];
+cx q[8], q[32];
+ccx q[27], q[30], q[31];
+ccx q[28], q[29], q[30];
+x q[29];
+cx q[3], q[29];
+x q[28];
+cx q[2], q[28];
+ccx q[25], q[26], q[27];
+x q[26];
+cx q[1], q[26];
+x q[25];
+cx q[0], q[25];

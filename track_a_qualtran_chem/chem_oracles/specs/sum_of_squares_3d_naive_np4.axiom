@@ -1,0 +1,11 @@
+mod sum_of_squares_3d_naive_np4
+
+fn sum_of_squares_3d_naive_np4(nu_x: u16, nu_y: u16, nu_z: u16) -> u16 with [pure]
+  req nu_x < 16 && nu_y < 16 && nu_z < 16
+  ens ret == nu_x * nu_x + nu_y * nu_y + nu_z * nu_z
+{
+  let x: u16 = nu_x & 15;
+  let y: u16 = nu_y & 15;
+  let z: u16 = nu_z & 15;
+  x * x + y * y + z * z
+}

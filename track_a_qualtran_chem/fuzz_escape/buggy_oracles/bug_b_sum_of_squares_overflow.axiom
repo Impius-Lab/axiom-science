@@ -1,0 +1,27 @@
+mod bug_b_sum_of_squares_overflow
+
+// 3D first-quantized momentum norm-squared comparator bias:
+// S = nu_x^2 + nu_y^2 + nu_z^2 for nu_x, nu_y, nu_z in [0, 255].
+// Maximum S_max = 3 * 255^2 = 195075. Two's-complement 18-bit threshold bias
+// is (2^18 - S_max) = 262144 - 195075 = 67069.
+fn fixed_sum_of_squares_biased(nu_x: u32, nu_y: u32, nu_z: u32) -> u32 with [pure]
+  req nu_x < 256
+  req nu_y < 256
+  req nu_z < 256
+  ens ret == nu_x * nu_x + nu_y * nu_y + nu_z * nu_z + 67069 {
+  let s = nu_x * nu_x + nu_y * nu_y + nu_z * nu_z;
+  s + 67069
+}
+
+// Realistic 18-bit carry-wrap overflow bug: truncating the biased sum-of-squares
+// register to 18 bits (& 262143) drops bit 18 ONLY at the unique maximum
+// momentum corner (nu_x, nu_y, nu_z) = (255, 255, 255), where 195075 + 67069
+// = 262144 wraps to 0. Exact trigger probability: 1 / 2^24 = 5.960e-8.
+fn buggy_sum_of_squares_biased(nu_x: u32, nu_y: u32, nu_z: u32) -> u32 with [pure]
+  req nu_x < 256
+  req nu_y < 256
+  req nu_z < 256
+  ens ret == nu_x * nu_x + nu_y * nu_y + nu_z * nu_z + 67069 {
+  let s = nu_x * nu_x + nu_y * nu_y + nu_z * nu_z;
+  (s + 67069) & 262143
+}

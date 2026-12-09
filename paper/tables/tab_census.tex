@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Programmatic census of concrete \texttt{Bloq} subclasses across all $82$ non-test modules of \texttt{qualtran==0.7.0}, excluding one effectively abstract base class (\code{_HalfComparisonBase}) whose stacked \code{@cached_property}/\code{@abstractmethod} evades \code{inspect.isabstract}. ``Trans.\ Blocked'' counts top-level decomposable Bloqs whose recursive flattening hits a non-atomic \texttt{DecomposeNotImplementedError} across all \code{qualtran.bloqs.*} (all-Qualtran / same-scope).}
+\label{tab:census}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Package Root & Mods & Concrete & No \texttt{bcb} & Cirq/DB & \textbf{Stubs} & Stub \% & Class.\ OK & Trans.\ Blocked & Flattenable \\
+\midrule
+\texttt{bloqs.chemistry} & 59 & 70 & 39 & 2 & \textbf{37} & 52.9\% & 0 & 20 / 19 & 13 \\
+\texttt{bloqs.arithmetic} & 23 & 55 & 26 & 7 & \textbf{19} & 34.5\% & 3 & 0 / 0 & 36 \\
+\midrule
+\textbf{Combined Total} & \textbf{82} & \textbf{125} & \textbf{65} & \textbf{9} & \textbf{56} & \textbf{44.8\%} & \textbf{3} & \textbf{20 / 19} & \textbf{49} \\
+\bottomrule
+\end{tabular}
+\end{table}

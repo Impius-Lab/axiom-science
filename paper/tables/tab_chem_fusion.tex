@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Representative circuits from our $44$-Bloq first-quantized chemistry suite (\texttt{chem\_oracles}). All AXIOM circuits use strict unitary Bennett $\{\mathrm{X},\mathrm{CX},\mathrm{CCX}\}$ ($U_f^2=I$, $T=4\cdot\mathrm{CCX}$, zero measurements) and pass zero-trust \texttt{BV-LRAT} certification ($0$ RAT steps). ``Qualtran'' reports live \texttt{qualtran==0.7.0} Toffoli-equivalent cost (assuming MBU \texttt{And} where applicable); \textsc{stub} denotes uncompiled \texttt{DecomposeNotImplementedError}, while \textsc{impl} denotes Qualtran's implemented \texttt{LessThanEqual+CSwap}. \texttt{FlagZeroAsFailure} rows show the combined $-0\lor(0,0,0)$ predicate (our exact Eq.~(80) $-0$-only variant matching Qualtran's stub uses $39$ CCX at $n_p=6$ and $63$ CCX at $n_p=10$). Fused \texttt{TestNuInequality} RUP counts sum the entry and compositional \texttt{sos\_dadda} helper receipts.}
+\label{tab:chem_fusion}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Oracle Family & Base & Fused & $\Delta$CCX & $d_{\mathrm{CCX}}$ & Anc. & Qualtran (MBU) & RUP \\
+\midrule
+FlagZeroAsFailure ($n_p=6$, comb.) & 51 & \textbf{43} & $-15.7\%$ & 15 & 45 & 20 (\textsc{stub}) & 25 \\
+FlagZeroAsFailure ($n_p=10$, comb.) & 75 & \textbf{67} & $-10.7\%$ & 17 & 69 & 32 (\textsc{stub}) & 53 \\
+TestNuLessThanMu ($n_p=6$, box) & 39 & \textbf{30} & $-23.1\%$ & 10 & 36 & 18 (\textsc{stub}) & 283 \\
+TestNuLessThanMu ($n_p=10$, box) & 63 & \textbf{50} & $-20.6\%$ & 14 & 60 & 30 (\textsc{stub}) & 645 \\
+SumOfSquares3D ($n_p=4$) & 133 & \textbf{96} & $-27.8\%$ & 21 & 128 & 43 (\textsc{stub}) & 15{,}419 \\
+SumOfSquares3D ($n_p=5$) & 213 & \textbf{146} & $-31.5\%$ & 27 & 203 & 69 (\textsc{stub}) & 79{,}920 \\
+SumOfSquares3D ($n_p=6$) & 311 & \textbf{226} & $-27.3\%$ & 33 & 312 & 101 (\textsc{stub}) & 550{,}556 \\
+TestNuInequality ($3,6$) & 283 & \textbf{241} & $-14.8\%$ & 35 & 329 & 127 (\textsc{stub}) & 34{,}815 \\
+TestNuInequality ($4,8$) & 491 & \textbf{453} & $-7.7\%$ & 47 & 629 & 213 (\textsc{stub}) & 93{,}350 \\
+TestNuInequality ($5,10$) & 755 & \textbf{671} & $-11.1\%$ & 57 & 949 & 321 (\textsc{stub}) & 199{,}706 \\
+TestNuInequality ($6,12$) & 1{,}075 & \textbf{951} & $-11.5\%$ & 65 & 1{,}352 & 451 (\textsc{stub}) & 772{,}855 \\
+AliasCompareSwap ($b=8$) & 56 & \textbf{24} & $-57.1\%$ & 24 & 47 & 23 (\textsc{impl}) & 45 \\
+AliasCompareSwap ($b=12$) & 84 & \textbf{36} & $-57.1\%$ & 36 & 71 & 35 (\textsc{impl}) & 127 \\
+AliasCompareSwap ($b=16$) & 112 & \textbf{48} & $-57.1\%$ & 48 & 95 & 47 (\textsc{impl}) & 85 \\
+\bottomrule
+\end{tabular}
+\end{table}

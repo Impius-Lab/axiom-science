@@ -1,0 +1,437 @@
+{
+  "suite": "track_a_qualtran_chem/fixedpt_lgt",
+  "axiom_version": "10.0.0",
+  "qualtran_version": "0.7.0",
+  "oracles": {
+    "inv_sqrt_coulomb_fixed_b8": {
+      "family": "inv_sqrt_coulomb_fixed",
+      "params": {
+        "b": 8,
+        "p": 10,
+        "format_in": "u16 (req x < 256)",
+        "format_out": "Q1.10 + zero_flag@bit11",
+        "segments": 16,
+        "sentinel_x0": 4095,
+        "provable_ulp_bound": 1
+      },
+      "domain_evaluated": "EXHAUSTIVE all 256 inputs [0, 255] via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "x0_singularity_sentinel": 4095,
+      "x0_verified_exact": true,
+      "provable_int_ulp_bound": 1,
+      "max_ulp_error": 0.793324,
+      "argmax_ulp_x": 3,
+      "max_abs_error": 0.0007747308,
+      "argmax_abs_x": 3,
+      "max_rel_error": 0.009852306,
+      "argmax_rel_x": 236,
+      "mean_ulp_error": 0.259539,
+      "rmse_ulp_error": 0.320425
+    },
+    "inv_sqrt_coulomb_fixed_b12": {
+      "family": "inv_sqrt_coulomb_fixed",
+      "params": {
+        "b": 12,
+        "p": 12,
+        "format_in": "u16 (req x < 4096)",
+        "format_out": "Q1.12 + zero_flag@bit13",
+        "segments": 32,
+        "sentinel_x0": 16383,
+        "provable_ulp_bound": 1
+      },
+      "domain_evaluated": "EXHAUSTIVE all 4096 inputs [0, 4095] via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "x0_singularity_sentinel": 16383,
+      "x0_verified_exact": true,
+      "provable_int_ulp_bound": 1,
+      "max_ulp_error": 0.937546,
+      "argmax_ulp_x": 1025,
+      "max_abs_error": 0.000228893,
+      "argmax_abs_x": 1025,
+      "max_rel_error": 0.01330181,
+      "argmax_rel_x": 3866,
+      "mean_ulp_error": 0.343473,
+      "rmse_ulp_error": 0.420858
+    },
+    "inv_sqrt_coulomb_fixed_b16": {
+      "family": "inv_sqrt_coulomb_fixed",
+      "params": {
+        "b": 16,
+        "p": 12,
+        "format_in": "u16 (full 2^16)",
+        "format_out": "Q1.12 + zero_flag@bit13",
+        "segments": 32,
+        "sentinel_x0": 16383,
+        "provable_ulp_bound": 1
+      },
+      "domain_evaluated": "EXHAUSTIVE all 65536 inputs [0, 65535] via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "x0_singularity_sentinel": 16383,
+      "x0_verified_exact": true,
+      "provable_int_ulp_bound": 1,
+      "max_ulp_error": 0.984386,
+      "argmax_ulp_x": 16400,
+      "max_abs_error": 0.0002403287,
+      "argmax_abs_x": 16400,
+      "max_rel_error": 0.05665882,
+      "argmax_rel_x": 58320,
+      "mean_ulp_error": 0.435631,
+      "rmse_ulp_error": 0.518699
+    },
+    "invert_real_fixed_b8": {
+      "family": "invert_real_fixed",
+      "params": {
+        "b": 8,
+        "p": 8,
+        "format_in": "u16 (req x < 256)",
+        "format_out": "Q1.8 + zero_flag@bit9",
+        "segments": 8,
+        "sentinel_x0": 1023,
+        "provable_ulp_bound": 1,
+        "replaces_qualtran_stub": "InvertRealNumber(8, 4)"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 256 inputs [0, 255] via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "x0_singularity_sentinel": 1023,
+      "x0_verified_exact": true,
+      "provable_int_ulp_bound": 1,
+      "max_ulp_error": 0.984496,
+      "argmax_ulp_x": 129,
+      "max_abs_error": 0.003845688,
+      "argmax_abs_x": 129,
+      "max_rel_error": 0.4960938,
+      "argmax_rel_x": 129,
+      "mean_ulp_error": 0.371805,
+      "rmse_ulp_error": 0.459261
+    },
+    "invert_real_fixed_b12": {
+      "family": "invert_real_fixed",
+      "params": {
+        "b": 12,
+        "p": 12,
+        "format_in": "u16 (req x < 4096)",
+        "format_out": "Q1.12 + zero_flag@bit13",
+        "segments": 16,
+        "sentinel_x0": 16383,
+        "provable_ulp_bound": 1,
+        "replaces_qualtran_stub": "InvertRealNumber(12, 8)"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 4096 inputs [0, 4095] via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "x0_singularity_sentinel": 16383,
+      "x0_verified_exact": true,
+      "provable_int_ulp_bound": 1,
+      "max_ulp_error": 0.999024,
+      "argmax_ulp_x": 2049,
+      "max_abs_error": 0.0002439023,
+      "argmax_abs_x": 2049,
+      "max_rel_error": 0.4997559,
+      "argmax_rel_x": 2049,
+      "mean_ulp_error": 0.413578,
+      "rmse_ulp_error": 0.501911
+    },
+    "arcsin_poly_fixed_b8": {
+      "family": "arcsin_poly_fixed",
+      "params": {
+        "b": 8,
+        "format_in": "Q0.8 in u16 (req x < 256)",
+        "format_out": "Q1.8 radians",
+        "poly_degree": 5,
+        "dyadic_tail_segments": 10,
+        "max_y": 380,
+        "replaces_qualtran_stub": "ArcSin(8, 7)"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 256 inputs [0, 255] via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "zero_fixed_point_exact": true,
+      "monotone_nondecreasing_verified": true,
+      "range_min": 0,
+      "range_max": 380,
+      "max_ulp_error": 1.11728,
+      "argmax_ulp_x": 161,
+      "max_abs_error_rad": 0.004364373,
+      "max_rel_error_nonzero": 0.00868291,
+      "argmax_rel_x": 58,
+      "mean_ulp_error": 0.293198,
+      "rmse_ulp_error": 0.384089
+    },
+    "arcsin_poly_fixed_b12": {
+      "family": "arcsin_poly_fixed",
+      "params": {
+        "b": 12,
+        "format_in": "Q0.12 in u16 (req x < 4096)",
+        "format_out": "Q1.12 radians",
+        "poly_degree": 5,
+        "dyadic_tail_segments": 33,
+        "max_y": 6344,
+        "replaces_qualtran_stub": "ArcSin(12, 11)"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 4096 inputs [0, 4095] via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "zero_fixed_point_exact": true,
+      "monotone_nondecreasing_verified": true,
+      "range_min": 0,
+      "range_max": 6344,
+      "max_ulp_error": 2.610692,
+      "argmax_ulp_x": 3454,
+      "max_abs_error_rad": 0.0006373761,
+      "max_rel_error_nonzero": 0.001633978,
+      "argmax_rel_x": 405,
+      "mean_ulp_error": 0.494971,
+      "rmse_ulp_error": 0.632737
+    },
+    "z3_lgt_plaquette_mod": {
+      "family": "z_d_lgt_plaquette_mod",
+      "params": {
+        "d": 3,
+        "link_bits": 2,
+        "op": "plaquette_mod",
+        "method": "Karatsuba-trit mod-3 (3-AND adder, 0-AND negation)",
+        "basis_states": 81
+      },
+      "domain_evaluated": "EXHAUSTIVE all 81 Z_3^4 physical basis states via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_modular_invariance": true
+    },
+    "z3_lgt_gauss_law": {
+      "family": "z_d_lgt_plaquette_mod",
+      "params": {
+        "d": 3,
+        "link_bits": 2,
+        "op": "gauss_law",
+        "method": "Karatsuba-trit fused equality",
+        "basis_states": 81
+      },
+      "domain_evaluated": "EXHAUSTIVE all 81 Z_3^4 physical basis states via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_modular_invariance": true
+    },
+    "z5_lgt_plaquette_mod": {
+      "family": "z_d_lgt_plaquette_mod",
+      "params": {
+        "d": 5,
+        "link_bits": 3,
+        "op": "plaquette_mod",
+        "method": "1-AND mod-5 negation + borrow-free (s+3)&7 reduce",
+        "basis_states": 625
+      },
+      "domain_evaluated": "EXHAUSTIVE all 625 Z_5^4 physical basis states via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_modular_invariance": true
+    },
+    "z5_lgt_gauss_law": {
+      "family": "z_d_lgt_plaquette_mod",
+      "params": {
+        "d": 5,
+        "link_bits": 3,
+        "op": "gauss_law",
+        "method": "fused mod5_add equality",
+        "basis_states": 625
+      },
+      "domain_evaluated": "EXHAUSTIVE all 625 Z_5^4 physical basis states via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_modular_invariance": true
+    },
+    "z7_lgt_plaquette_mod": {
+      "family": "z_d_lgt_plaquette_mod",
+      "params": {
+        "d": 7,
+        "link_bits": 3,
+        "op": "plaquette_mod",
+        "method": "one's-complement u^7 negation + radix-8 end-around fold",
+        "basis_states": 2401
+      },
+      "domain_evaluated": "EXHAUSTIVE all 2401 Z_7^4 physical basis states via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_modular_invariance": true
+    },
+    "z7_lgt_gauss_law": {
+      "family": "z_d_lgt_plaquette_mod",
+      "params": {
+        "d": 7,
+        "link_bits": 3,
+        "op": "gauss_law",
+        "method": "one's-complement radix-8 fold + 1-AND all-bits-equal",
+        "basis_states": 2401
+      },
+      "domain_evaluated": "EXHAUSTIVE all 2401 Z_7^4 physical basis states via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_modular_invariance": true
+    },
+    "z16_lgt_plaquette_mod": {
+      "family": "z_d_lgt_plaquette_mod",
+      "params": {
+        "d": 16,
+        "link_bits": 4,
+        "op": "plaquette_mod",
+        "method": "exact 4-bit power-of-2 mask",
+        "basis_states": 65536
+      },
+      "domain_evaluated": "EXHAUSTIVE all 65536 Z_16^4 physical basis states via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_modular_invariance": true
+    },
+    "z16_lgt_gauss_law": {
+      "family": "z_d_lgt_plaquette_mod",
+      "params": {
+        "d": 16,
+        "link_bits": 4,
+        "op": "gauss_law",
+        "method": "4-bit masked pair-sum equality",
+        "basis_states": 65536
+      },
+      "domain_evaluated": "EXHAUSTIVE all 65536 Z_16^4 physical basis states via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_modular_invariance": true
+    },
+    "gf2_wiedemann_t2_mul": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "field": "GF(2^4) = T_2",
+        "domain_bits": 8,
+        "domain_size": "2^8",
+        "method": "Wiedemann tower Karatsuba (9 vs 16 ANDs)"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 256 (2^8) inputs via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    },
+    "gf2_wiedemann_t3_mul": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "field": "GF(2^8) = T_3",
+        "domain_bits": 16,
+        "domain_size": "2^16",
+        "method": "Wiedemann tower Karatsuba (27 vs 64 ANDs) + Compositional Bilinear-Lift"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 65,536 (2^16) inputs via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    },
+    "gf2_wiedemann_t4_mul": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "field": "GF(2^16) = T_4",
+        "domain_bits": 32,
+        "domain_size": "2^32",
+        "method": "Wiedemann tower Karatsuba (81 vs 256 ANDs) + Compositional Bilinear-Lift"
+      },
+      "domain_evaluated": "All 256 basis pairs + 2,051 corner/random vectors (full 2^32 proved via Compositional Bilinear-Lift BV-LRAT)",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    },
+    "gf2_wiedemann_t5_mul": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "field": "GF(2^32) = T_5",
+        "domain_bits": 64,
+        "domain_size": "2^64",
+        "method": "Wiedemann tower Karatsuba (243 vs 1024 ANDs) + Compositional Bilinear-Lift"
+      },
+      "domain_evaluated": "All 1,024 basis pairs + 515 corner/random vectors (full 2^64 proved via Compositional Bilinear-Lift BV-LRAT)",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    },
+    "gf2_bmm2x2_flipgraph": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "dims": "<2,2,2>",
+        "domain_bits": 8,
+        "domain_size": "2^8",
+        "method": "AXIOM v10 Stage-1 Flip-Graph autonomous discovery (7 vs 8 ANDs)"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 256 (2^8) inputs via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    },
+    "gf2_bmm2x2x3_flipgraph": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "dims": "<2,2,3>",
+        "domain_bits": 10,
+        "domain_size": "2^10",
+        "method": "AXIOM v10 Stage-1 Flip-Graph autonomous discovery (11 vs 12 ANDs)"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 1,024 (2^10) inputs via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    },
+    "gf2_bmm3x3_laderman": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "dims": "<3,3,3>",
+        "domain_bits": 18,
+        "domain_size": "2^18",
+        "method": "Laderman F_2 bilinear scheme (23 vs 27 ANDs)"
+      },
+      "domain_evaluated": "All 81 basis pairs + 4,099 corner/random vectors (full 2^18 proved via BV-LRAT)",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    },
+    "gf2_bmm4x4_strassen": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "dims": "<4,4,4>",
+        "domain_bits": 32,
+        "domain_size": "2^32",
+        "method": "Recursive Strassen over Stage-1 7-AND 2x2 (49 vs 64 ANDs)"
+      },
+      "domain_evaluated": "All 256 basis pairs + 2,051 corner/random vectors (full 2^32 proved via BV-LRAT)",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    },
+    "gf2_sq4_char2_oracle": {
+      "family": "gf2_bilinear_physics_oracle",
+      "params": {
+        "dims": "4x4 squaring",
+        "domain_bits": 16,
+        "domain_size": "2^16",
+        "method": "AXIOM v10 Stage-1 Char-2 Block Squaring autonomous discovery (30 vs 60 ANDs)"
+      },
+      "domain_evaluated": "EXHAUSTIVE all 65,536 (2^16) inputs via live QASM3 simulation",
+      "all_inputs_preserved": true,
+      "all_ancillas_zero": true,
+      "exact_mismatches": 0,
+      "exact_algebraic_equivalence": true
+    }
+  }
+}

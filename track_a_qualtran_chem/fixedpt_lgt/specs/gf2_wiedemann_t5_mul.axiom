@@ -1,0 +1,157 @@
+mod gf2_wiedemann_t5_mul
+
+fn mul_t1_x0(z: u32) -> u32 with [pure] {
+  let z0: u32 = z & 1;
+  let z1: u32 = (z >> 1) & 1;
+  z1 + ((z0 ^ z1) << 1)
+}
+
+fn mul_t1_sb(a: u32, b: u32) -> u32 with [pure] {
+  let a0: u32 = a & 1;
+  let a1: u32 = (a >> 1) & 1;
+  let b0: u32 = b & 1;
+  let b1: u32 = (b >> 1) & 1;
+  let lo: u32 = (a0 & b0) ^ (a1 & b1);
+  let hi: u32 = (a0 & b1) ^ (a1 & b0) ^ (a1 & b1);
+  lo + (hi << 1)
+}
+
+fn mul_t1_kara(a: u32, b: u32) -> u32 with [pure] {
+  let a0: u32 = a & 1;
+  let a1: u32 = (a >> 1) & 1;
+  let b0: u32 = b & 1;
+  let b1: u32 = (b >> 1) & 1;
+  let p0: u32 = a0 & b0;
+  let p1: u32 = a1 & b1;
+  let p2: u32 = (a0 ^ a1) & (b0 ^ b1);
+  (p0 ^ p1) + ((p2 ^ p0) << 1)
+}
+
+fn mul_t2_x1(z: u32) -> u32 with [pure] {
+  let z0: u32 = z & 3;
+  let z1: u32 = (z >> 2) & 3;
+  mul_t1_x0(z1) + ((z0 ^ z1) << 2)
+}
+
+fn mul_t2_sb(a: u32, b: u32) -> u32 with [pure] {
+  let a0: u32 = a & 3;
+  let a1: u32 = (a >> 2) & 3;
+  let b0: u32 = b & 3;
+  let b1: u32 = (b >> 2) & 3;
+  let p00: u32 = mul_t1_sb(a0, b0);
+  let p01: u32 = mul_t1_sb(a0, b1);
+  let p10: u32 = mul_t1_sb(a1, b0);
+  let p11: u32 = mul_t1_sb(a1, b1);
+  let lo: u32 = p00 ^ mul_t1_x0(p11);
+  let hi: u32 = p01 ^ p10 ^ p11;
+  lo + (hi << 2)
+}
+
+fn mul_t2_kara(a: u32, b: u32) -> u32 with [pure] {
+  let a0: u32 = a & 3;
+  let a1: u32 = (a >> 2) & 3;
+  let b0: u32 = b & 3;
+  let b1: u32 = (b >> 2) & 3;
+  let p0: u32 = mul_t1_kara(a0, b0);
+  let p1: u32 = mul_t1_kara(a1, b1);
+  let p2: u32 = mul_t1_kara(a0 ^ a1, b0 ^ b1);
+  let lo: u32 = p0 ^ mul_t1_x0(p1);
+  let hi: u32 = p2 ^ p0;
+  lo + (hi << 2)
+}
+
+fn mul_t3_x2(z: u32) -> u32 with [pure] {
+  let z0: u32 = z & 15;
+  let z1: u32 = (z >> 4) & 15;
+  mul_t2_x1(z1) + ((z0 ^ z1) << 4)
+}
+
+fn mul_t3_sb(a: u32, b: u32) -> u32 with [pure] {
+  let a0: u32 = a & 15;
+  let a1: u32 = (a >> 4) & 15;
+  let b0: u32 = b & 15;
+  let b1: u32 = (b >> 4) & 15;
+  let p00: u32 = mul_t2_sb(a0, b0);
+  let p01: u32 = mul_t2_sb(a0, b1);
+  let p10: u32 = mul_t2_sb(a1, b0);
+  let p11: u32 = mul_t2_sb(a1, b1);
+  let lo: u32 = p00 ^ mul_t2_x1(p11);
+  let hi: u32 = p01 ^ p10 ^ p11;
+  lo + (hi << 4)
+}
+
+fn mul_t3_kara(a: u32, b: u32) -> u32 with [pure] {
+  let a0: u32 = a & 15;
+  let a1: u32 = (a >> 4) & 15;
+  let b0: u32 = b & 15;
+  let b1: u32 = (b >> 4) & 15;
+  let p0: u32 = mul_t2_kara(a0, b0);
+  let p1: u32 = mul_t2_kara(a1, b1);
+  let p2: u32 = mul_t2_kara(a0 ^ a1, b0 ^ b1);
+  let lo: u32 = p0 ^ mul_t2_x1(p1);
+  let hi: u32 = p2 ^ p0;
+  lo + (hi << 4)
+}
+
+fn mul_t4_x3(z: u32) -> u32 with [pure] {
+  let z0: u32 = z & 255;
+  let z1: u32 = (z >> 8) & 255;
+  mul_t3_x2(z1) + ((z0 ^ z1) << 8)
+}
+
+fn mul_t4_sb(a: u32, b: u32) -> u32 with [pure] {
+  let a0: u32 = a & 255;
+  let a1: u32 = (a >> 8) & 255;
+  let b0: u32 = b & 255;
+  let b1: u32 = (b >> 8) & 255;
+  let p00: u32 = mul_t3_sb(a0, b0);
+  let p01: u32 = mul_t3_sb(a0, b1);
+  let p10: u32 = mul_t3_sb(a1, b0);
+  let p11: u32 = mul_t3_sb(a1, b1);
+  let lo: u32 = p00 ^ mul_t3_x2(p11);
+  let hi: u32 = p01 ^ p10 ^ p11;
+  lo + (hi << 8)
+}
+
+fn mul_t4_kara(a: u32, b: u32) -> u32 with [pure] {
+  let a0: u32 = a & 255;
+  let a1: u32 = (a >> 8) & 255;
+  let b0: u32 = b & 255;
+  let b1: u32 = (b >> 8) & 255;
+  let p0: u32 = mul_t3_kara(a0, b0);
+  let p1: u32 = mul_t3_kara(a1, b1);
+  let p2: u32 = mul_t3_kara(a0 ^ a1, b0 ^ b1);
+  let lo: u32 = p0 ^ mul_t3_x2(p1);
+  let hi: u32 = p2 ^ p0;
+  lo + (hi << 8)
+}
+
+fn spec_t5_mul(a: u32, b: u32) -> u32 with [pure]
+{
+  let a0: u32 = a & 65535;
+  let a1: u32 = (a >> 16) & 65535;
+  let b0: u32 = b & 65535;
+  let b1: u32 = (b >> 16) & 65535;
+  let p00: u32 = mul_t4_sb(a0, b0);
+  let p01: u32 = mul_t4_sb(a0, b1);
+  let p10: u32 = mul_t4_sb(a1, b0);
+  let p11: u32 = mul_t4_sb(a1, b1);
+  let lo: u32 = p00 ^ mul_t4_x3(p11);
+  let hi: u32 = p01 ^ p10 ^ p11;
+  lo + (hi << 16)
+}
+
+fn gf2_wiedemann_t5_mul(a: u32, b: u32) -> u32 with [pure]
+  ens ret == spec_t5_mul(a, b)
+{
+  let a0: u32 = a & 65535;
+  let a1: u32 = (a >> 16) & 65535;
+  let b0: u32 = b & 65535;
+  let b1: u32 = (b >> 16) & 65535;
+  let p0: u32 = mul_t4_kara(a0, b0);
+  let p1: u32 = mul_t4_kara(a1, b1);
+  let p2: u32 = mul_t4_kara(a0 ^ a1, b0 ^ b1);
+  let lo: u32 = p0 ^ mul_t4_x3(p1);
+  let hi: u32 = p2 ^ p0;
+  lo + (hi << 16)
+}

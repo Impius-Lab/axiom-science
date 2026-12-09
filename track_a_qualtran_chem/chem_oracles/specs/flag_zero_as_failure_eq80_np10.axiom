@@ -1,0 +1,11 @@
+mod flag_zero_as_failure_eq80_np10
+
+fn flag_zero_as_failure_eq80_np10(nu_x: u16, nu_y: u16, nu_z: u16) -> bool with [pure]
+  req nu_x < 2048 && nu_y < 2048 && nu_z < 2048
+  ens ret == ((nu_x == 1024) || (nu_y == 1024) || (nu_z == 1024))
+{
+  let x: u16 = nu_x & 2047;
+  let y: u16 = nu_y & 2047;
+  let z: u16 = nu_z & 2047;
+  (x == 1024) || (y == 1024) || (z == 1024)
+}

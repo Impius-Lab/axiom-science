@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Multiplicative AND rank vs.\ strict-unitary Bennett CCX across $\mathbb{F}_2$-bilinear physics/cryptographic oracles (all \texttt{VERIFIED\_LRAT}, $0$ RAT steps). Top: deep algebraic tower reductions and shared-fanout baselines win strictly on \emph{both} AND count (MPC/MBU regime) and strict-unitary Bennett CCX (up to $3.76\times$ on $2^{64}$-input $T_5$). Bottom: small-ratio BMM rank reductions cut ANDs by $8.3\%$--$23.4\%$ yet increase strict-unitary Bennett CCX by $37.0\%$--$50.0\%$ because fanout-$\ge 2$ shared products cost $2$\,CCX in Bennett vs.\ $1$\,CCX for fanout-$1$ inlined schoolbook products (Proposition~\ref{prop:fanout}).}
+\label{tab:gf2_fanout}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+Oracle (Domain) & Base AND & Opt AND & $\Delta$AND & Base CCX & Opt CCX & Ratio & RUP & Cert. \\
+\midrule
+Wiedemann $T_2$ ($\mathbb{F}_{2^4}$, $2^8$) & 16 & 9 & $-43.8\%$ & 23 & 15 & $1.53\times$ & 2{,}390 & Direct \\
+Wiedemann $T_3$ ($\mathbb{F}_{2^8}$, $2^{16}$) & 64 & 27 & $-57.8\%$ & 101 & 50 & $2.02\times$ & 89{,}683 & Comp.\ Lift \\
+Wiedemann $T_4$ ($\mathbb{F}_{2^{16}}$, $2^{32}$) & 256 & 81 & $-68.4\%$ & 431 & 157 & $2.75\times$ & 142{,}530 & Comp.\ Lift \\
+Wiedemann $T_5$ ($\mathbb{F}_{2^{32}}$, $2^{64}$) & 1{,}024 & 243 & $-76.3\%$ & 1{,}805 & 480 & $3.76\times$ & 1{,}776{,}389 & Comp.\ Lift \\
+Char-2 Matrix Sq.\ $4\times 4$ ($2^{16}$) & 60 & 30 & $-50.0\%$ & 60 & 54 & $1.11\times$ & 115{,}661 & Direct \\
+\midrule
+BMM $2\times 2$ Strassen ($2^8$) & 8 & 7 & $-12.5\%$ & 8 & 11 & $0.73\times$ & 1{,}047 & Direct \\
+BMM $2\times 2\times 3$ Flip-Graph ($2^{10}$) & 12 & 11 & $-8.3\%$ & 12 & 18 & $0.67\times$ & 2{,}170 & Direct \\
+BMM $3\times 3$ Laderman ($2^{18}$) & 27 & 23 & $-14.8\%$ & 27 & 37 & $0.73\times$ & 11{,}381 & Direct \\
+BMM $4\times 4$ Strassen ($2^{32}$) & 64 & 49 & $-23.4\%$ & 64 & 94 & $0.68\times$ & 59{,}634 & Direct \\
+\bottomrule
+\end{tabular}
+\end{table}

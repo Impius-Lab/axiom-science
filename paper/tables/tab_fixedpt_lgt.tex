@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{Fixed-point chemistry ($1/\sqrt{x}$, $1/x$, $\arcsin x$) and $(2+1)$D $\mathbb{Z}_d$ lattice gauge theory oracles compiled to strict unitary Bennett $\{\mathrm{X},\mathrm{CX},\mathrm{CCX}\}$ and certified by \texttt{BV-LRAT} ($0$ RAT steps). Fixed-point \texttt{inv\_sqrt} and \texttt{invert\_real} formally guard $x=0$ across all $2^b$ inputs and certify $<1$\,ULP error against IEEE-754 \texttt{f64}.}
+\label{tab:fixedpt_lgt}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Oracle & CCX & $d_{\mathrm{CCX}}$ & Qubits & Max ULP & RUP Steps & Baseline / Gain \\
+\midrule
+\texttt{inv\_sqrt} ($b=8$, Q1.10+flag) & \textbf{386} & 189 & 553 & 0.7933 & 51{,}157 & kickmix ref. (22b) \\
+\texttt{inv\_sqrt} ($b=12$, Q1.12+flag) & \textbf{700} & 300 & 984 & 0.9375 & 66{,}526 & kickmix ref. (22b) \\
+\texttt{inv\_sqrt} ($b=16$, Q1.12+flag) & \textbf{698} & 293 & 978 & 0.9844 & 113{,}472 & kickmix ref. (22b) \\
+\texttt{invert\_real} ($b=8$, Q1.8+flag) & \textbf{326} & 163 & 461 & 0.9845 & 15{,}203 & stub: 336 ($1.03\times$) \\
+\texttt{invert\_real} ($b=12$, Q1.12+flag) & \textbf{670} & 289 & 952 & 0.9990 & 29{,}052 & stub: 974 ($1.45\times$) \\
+\texttt{arcsin\_poly} ($b=8$, Q1.8) & \textbf{1{,}091} & 222 & 1{,}450 & 1.1173 & 27{,}121 & stub: 7{,}702 ($7.06\times$) \\
+\texttt{arcsin\_poly} ($b=12$, Q1.12) & \textbf{3{,}182} & 316 & 3{,}356 & 2.6107 & 130{,}101 & stub: 15{,}524 ($4.88\times$) \\
+\midrule
+$\mathbb{Z}_3$ LGT Plaquette (Karatsuba) & \textbf{16} & 6 & 41 & exact & 1{,}899 & naive: 73 ($4.56\times$) \\
+$\mathbb{Z}_3$ LGT Gauss Law & \textbf{13} & 5 & 35 & exact & 826 & naive: 93 ($7.15\times$) \\
+$\mathbb{Z}_5$ LGT Plaquette & \textbf{66} & 34 & 140 & exact & 3{,}693 & naive: 151 ($2.29\times$) \\
+$\mathbb{Z}_5$ LGT Gauss Law & \textbf{41} & 15 & 93 & exact & 1{,}419 & naive: 195 ($4.76\times$) \\
+$\mathbb{Z}_7$ LGT Plaquette (1's comp.) & \textbf{42} & 26 & 102 & exact & 2{,}653 & naive: 151 ($3.60\times$) \\
+$\mathbb{Z}_7$ LGT Gauss Law & \textbf{31} & 17 & 84 & exact & 1{,}508 & naive: 195 ($6.29\times$) \\
+$\mathbb{Z}_{16}$ LGT Plaquette & \textbf{15} & 7 & 68 & exact & 981 & mod-$2^4$ bitmask \\
+$\mathbb{Z}_{16}$ LGT Gauss Law & \textbf{17} & 9 & 55 & exact & 923 & mod-$2^4$ bitmask \\
+\bottomrule
+\end{tabular}
+\end{table}

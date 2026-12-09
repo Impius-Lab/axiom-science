@@ -1,0 +1,11 @@
+mod flag_zero_as_failure_eq80_np8
+
+fn flag_zero_as_failure_eq80_np8(nu_x: u16, nu_y: u16, nu_z: u16) -> bool with [pure]
+  req nu_x < 512 && nu_y < 512 && nu_z < 512
+  ens ret == ((nu_x == 256) || (nu_y == 256) || (nu_z == 256))
+{
+  let x: u16 = nu_x & 511;
+  let y: u16 = nu_y & 511;
+  let z: u16 = nu_z & 511;
+  (x == 256) || (y == 256) || (z == 256)
+}

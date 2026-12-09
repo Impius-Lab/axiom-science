@@ -1,0 +1,13 @@
+mod test_nu_less_than_mu_box_np8
+
+fn test_nu_less_than_mu_box_np8(mu_oh: u16, nu_x: u16, nu_y: u16, nu_z: u16) -> bool with [pure]
+  req mu_oh > 0 && mu_oh < 256 && (mu_oh & (mu_oh - 1)) == 0
+  req nu_x < 512 && nu_y < 512 && nu_z < 512
+  req (nu_x & 255) < 2 * mu_oh && (nu_y & 255) < 2 * mu_oh && (nu_z & 255) < 2 * mu_oh
+  ens ret == (((nu_x & 255) < mu_oh) && ((nu_y & 255) < mu_oh) && ((nu_z & 255) < mu_oh))
+{
+  let o: u16 = (nu_x | nu_y | nu_z) & 255;
+  let m: u16 = mu_oh & 255;
+  let v: u16 = o & m;
+  (((v >> 0) ^ (v >> 1) ^ (v >> 2) ^ (v >> 3) ^ (v >> 4) ^ (v >> 5) ^ (v >> 6) ^ (v >> 7)) & 1) == 0
+}

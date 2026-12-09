@@ -1,0 +1,28 @@
+mod z7_lgt_plaquette_mod
+
+fn raw_plaquette_shifted_z7(links: u16) -> u16 with [pure] {
+  let u1: u16 = links & 7;
+  let u2: u16 = (links >> 3) & 7;
+  let u3: u16 = (links >> 6) & 7;
+  let u4: u16 = (links >> 9) & 7;
+  u1 + u2 + 14 - u3 - u4
+}
+
+fn z7_lgt_plaquette_mod(links: u16) -> u16 with [pure]
+  req (links >> 12) == 0
+  req (links & 7) < 7
+  req ((links >> 3) & 7) < 7
+  req ((links >> 6) & 7) < 7
+  req ((links >> 9) & 7) < 7
+  ens ret < 7
+  ens (raw_plaquette_shifted_z7(links) == ret) || (raw_plaquette_shifted_z7(links) == ret + 7) || (raw_plaquette_shifted_z7(links) == ret + 14) || (raw_plaquette_shifted_z7(links) == ret + 21)
+{
+  let u1: u16 = links & 7;
+  let u2: u16 = (links >> 3) & 7;
+  let u3n: u16 = ((links >> 6) & 7) ^ 7;
+  let u4n: u16 = ((links >> 9) & 7) ^ 7;
+  let s: u16 = (u1 + u2) + (u3n + u4n);
+  let s1: u16 = (s & 7) + (s >> 3);
+  let s2: u16 = (s1 & 7) + (s1 >> 3);
+  if s2 == 7 then { s2 & 0 } else { s2 }
+}

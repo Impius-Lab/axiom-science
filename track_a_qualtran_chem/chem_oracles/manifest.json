@@ -1,0 +1,5182 @@
+{
+  "schema_version": "1.0",
+  "suite": "first_quantized_quantum_chemistry_reversible_oracles",
+  "axiom_version": "axiom 10.0.0",
+  "qualtran_version": "0.7.0",
+  "circuit_semantics": {
+    "gate_basis": [
+      "X",
+      "CX",
+      "CCX"
+    ],
+    "uncomputation_model": "strict_unitary_bennett_zero_ancilla_garbage",
+    "involution_guarantee": "U_f^2 = I",
+    "t_per_toffoli": 4,
+    "mbu_claimed": false,
+    "note": "All AXIOM v10.0.0 compiled circuits are strict unitary Bennett-uncomputed reversible circuits with zero ancilla garbage and zero measurement-based uncomputation (MBU). Qualtran stub baselines are quoted live from qualtran==0.7.0 QECGatesCost() (which assumes MBU And(uncompute=True) on comparators/multipliers and uncompiled cost formulas on chemistry stubs)."
+  },
+  "qualtran_070_interop_notes": {
+    "raw_artifacts_unmodified": true,
+    "findings": [
+      "Unmodified AXIOM v10.0.0 emits `Register(\"inp\", N)` with bare `int`, while `qualtran==0.7.0` requires `QCDType` (`QBit()` / `QAny(N)`).",
+      "`qualtran==0.7.0` `bb.split`/`bb.join` uses big-endian bit order (`split[0]`=MSB), while AXIOM's Boolean DAG & OpenQASM 3.0 wire layout is LSB-first (`q[0]`=param0 bit 0).",
+      "Zero quantum gates (`XGate`, `CNOT`, `Toffoli`, `Allocate`, `Free`) are modified: a 4-line loader shim adapting `Register` dtypes and reversing `split`/`join` executes every verbatim AXIOM `.py` Bloq cleanly in live `qualtran==0.7.0`."
+    ]
+  },
+  "summary": {
+    "total_circuits": 44,
+    "total_lrat_receipts": 48,
+    "all_verified_lrat": true,
+    "total_rup_steps": 2201474,
+    "total_rat_steps": 0,
+    "families": [
+      "alias_compare_swap",
+      "flag_zero_as_failure",
+      "sum_of_squares_3d",
+      "test_nu_inequality",
+      "test_nu_less_than_mu"
+    ],
+    "specmut_verified_count": 37,
+    "specmut_perfect_kill_count": 37,
+    "specmut_z3_timeout_count": 7,
+    "specmut_total_killed": 765,
+    "specmut_total_tested": 799,
+    "specmut_total_equivalent_pruned": 34
+  },
+  "superopt_evolve_runs": [
+    {
+      "family": "flag_zero_as_failure",
+      "baseline_id": "flag_zero_as_failure_modular_np4",
+      "candidate_id": "flag_zero_as_failure_fused_np4",
+      "candidate_name": "fused_factored",
+      "baseline_quantum_reversible_cost": 1.35,
+      "candidate_quantum_reversible_cost": 1.35,
+      "candidate_equivalent": true,
+      "candidate_lrat_certified": true,
+      "candidate_pareto_optimal": false,
+      "pareto_frontier_names": [
+        "baseline"
+      ],
+      "frontier_digest_blake3": "blake3:97e46d6b9ffe76499bc19fc60d7549ab826bc5b4e2cfc7bad994f78fdbf69d67"
+    },
+    {
+      "family": "test_nu_less_than_mu",
+      "baseline_id": "test_nu_less_than_mu_modular_np4",
+      "candidate_id": "test_nu_less_than_mu_fused_np4",
+      "candidate_name": "fused_bitwise_or",
+      "baseline_quantum_reversible_cost": 1.35,
+      "candidate_quantum_reversible_cost": 36.75,
+      "candidate_equivalent": true,
+      "candidate_lrat_certified": true,
+      "candidate_pareto_optimal": true,
+      "pareto_frontier_names": [
+        "baseline",
+        "fused_bitwise_or"
+      ],
+      "frontier_digest_blake3": "blake3:3eda2bf49772a332c76a4e3633f363bb3a62bad8fe8e46c535e64c79529cac68"
+    },
+    {
+      "family": "sum_of_squares_3d",
+      "baseline_id": "sum_of_squares_3d_naive_np4",
+      "candidate_id": "sum_of_squares_3d_fused_np4",
+      "candidate_name": "fused_dadda_csa",
+      "baseline_quantum_reversible_cost": 30.9,
+      "candidate_quantum_reversible_cost": 340.675,
+      "candidate_equivalent": true,
+      "candidate_lrat_certified": true,
+      "candidate_pareto_optimal": false,
+      "pareto_frontier_names": [
+        "baseline"
+      ],
+      "frontier_digest_blake3": "blake3:0748b6397bebd9fab6af9bd9c4b0ce10d89fd1bdd316ff379fac114681c271c0"
+    },
+    {
+      "family": "alias_compare_swap",
+      "baseline_id": "alias_compare_swap_naive_b8",
+      "candidate_id": "alias_compare_swap_fused_b8",
+      "candidate_name": "fused_xor_mux",
+      "baseline_quantum_reversible_cost": 36.25,
+      "candidate_quantum_reversible_cost": 14.05,
+      "candidate_equivalent": true,
+      "candidate_lrat_certified": true,
+      "candidate_pareto_optimal": true,
+      "pareto_frontier_names": [
+        "fused_xor_mux"
+      ],
+      "frontier_digest_blake3": "blake3:11acb2bac5e90876397418f5a88cd5d645232875744cc76b762e1d8940a52a47"
+    }
+  ],
+  "fusion_comparisons": [
+    {
+      "comparison": "flag_zero_as_failure",
+      "params": {
+        "n_p": 4
+      },
+      "baseline_id": "flag_zero_as_failure_modular_np4",
+      "fused_id": "flag_zero_as_failure_fused_np4",
+      "baseline_toffoli": 33,
+      "fused_toffoli": 31,
+      "toffoli_saved": 2,
+      "toffoli_reduction_pct": 6.06,
+      "baseline_toffoli_depth": 11,
+      "fused_toffoli_depth": 13,
+      "baseline_ancilla": 32,
+      "fused_ancilla": 33,
+      "ancilla_reduction_pct": -3.12,
+      "baseline_cnot": 32,
+      "fused_cnot": 36,
+      "cnot_reduction_pct": -12.5
+    },
+    {
+      "comparison": "flag_zero_as_failure",
+      "params": {
+        "n_p": 6
+      },
+      "baseline_id": "flag_zero_as_failure_modular_np6",
+      "fused_id": "flag_zero_as_failure_fused_np6",
+      "baseline_toffoli": 51,
+      "fused_toffoli": 43,
+      "toffoli_saved": 8,
+      "toffoli_reduction_pct": 15.69,
+      "baseline_toffoli_depth": 13,
+      "fused_toffoli_depth": 15,
+      "baseline_ancilla": 47,
+      "fused_ancilla": 45,
+      "ancilla_reduction_pct": 4.26,
+      "baseline_cnot": 44,
+      "fused_cnot": 48,
+      "cnot_reduction_pct": -9.09
+    },
+    {
+      "comparison": "flag_zero_as_failure",
+      "params": {
+        "n_p": 8
+      },
+      "baseline_id": "flag_zero_as_failure_modular_np8",
+      "fused_id": "flag_zero_as_failure_fused_np8",
+      "baseline_toffoli": 57,
+      "fused_toffoli": 55,
+      "toffoli_saved": 2,
+      "toffoli_reduction_pct": 3.51,
+      "baseline_toffoli_depth": 13,
+      "fused_toffoli_depth": 15,
+      "baseline_ancilla": 56,
+      "fused_ancilla": 57,
+      "ancilla_reduction_pct": -1.79,
+      "baseline_cnot": 56,
+      "fused_cnot": 60,
+      "cnot_reduction_pct": -7.14
+    },
+    {
+      "comparison": "flag_zero_as_failure",
+      "params": {
+        "n_p": 10
+      },
+      "baseline_id": "flag_zero_as_failure_modular_np10",
+      "fused_id": "flag_zero_as_failure_fused_np10",
+      "baseline_toffoli": 75,
+      "fused_toffoli": 67,
+      "toffoli_saved": 8,
+      "toffoli_reduction_pct": 10.67,
+      "baseline_toffoli_depth": 15,
+      "fused_toffoli_depth": 17,
+      "baseline_ancilla": 71,
+      "fused_ancilla": 69,
+      "ancilla_reduction_pct": 2.82,
+      "baseline_cnot": 68,
+      "fused_cnot": 72,
+      "cnot_reduction_pct": -5.88
+    },
+    {
+      "comparison": "test_nu_less_than_mu_unrestricted",
+      "params": {
+        "n_p": 4
+      },
+      "baseline_id": "test_nu_less_than_mu_modular_np4",
+      "fused_id": "test_nu_less_than_mu_fused_np4",
+      "baseline_toffoli": 27,
+      "fused_toffoli": 23,
+      "toffoli_saved": 4,
+      "toffoli_reduction_pct": 14.81,
+      "baseline_toffoli_depth": 13,
+      "fused_toffoli_depth": 11,
+      "baseline_ancilla": 52,
+      "fused_ancilla": 38,
+      "ancilla_reduction_pct": 26.92,
+      "baseline_cnot": 132,
+      "fused_cnot": 71,
+      "cnot_reduction_pct": 46.21
+    },
+    {
+      "comparison": "test_nu_less_than_mu_unrestricted",
+      "params": {
+        "n_p": 6
+      },
+      "baseline_id": "test_nu_less_than_mu_modular_np6",
+      "fused_id": "test_nu_less_than_mu_fused_np6",
+      "baseline_toffoli": 39,
+      "fused_toffoli": 35,
+      "toffoli_saved": 4,
+      "toffoli_reduction_pct": 10.26,
+      "baseline_toffoli_depth": 17,
+      "fused_toffoli_depth": 15,
+      "baseline_ancilla": 78,
+      "fused_ancilla": 60,
+      "ancilla_reduction_pct": 23.08,
+      "baseline_cnot": 208,
+      "fused_cnot": 115,
+      "cnot_reduction_pct": 44.71
+    },
+    {
+      "comparison": "test_nu_less_than_mu_unrestricted",
+      "params": {
+        "n_p": 8
+      },
+      "baseline_id": "test_nu_less_than_mu_modular_np8",
+      "fused_id": "test_nu_less_than_mu_fused_np8",
+      "baseline_toffoli": 51,
+      "fused_toffoli": 47,
+      "toffoli_saved": 4,
+      "toffoli_reduction_pct": 7.84,
+      "baseline_toffoli_depth": 21,
+      "fused_toffoli_depth": 19,
+      "baseline_ancilla": 104,
+      "fused_ancilla": 82,
+      "ancilla_reduction_pct": 21.15,
+      "baseline_cnot": 284,
+      "fused_cnot": 159,
+      "cnot_reduction_pct": 44.01
+    },
+    {
+      "comparison": "test_nu_less_than_mu_unrestricted",
+      "params": {
+        "n_p": 10
+      },
+      "baseline_id": "test_nu_less_than_mu_modular_np10",
+      "fused_id": "test_nu_less_than_mu_fused_np10",
+      "baseline_toffoli": 63,
+      "fused_toffoli": 59,
+      "toffoli_saved": 4,
+      "toffoli_reduction_pct": 6.35,
+      "baseline_toffoli_depth": 25,
+      "fused_toffoli_depth": 23,
+      "baseline_ancilla": 130,
+      "fused_ancilla": 104,
+      "ancilla_reduction_pct": 20.0,
+      "baseline_cnot": 360,
+      "fused_cnot": 203,
+      "cnot_reduction_pct": 43.61
+    },
+    {
+      "comparison": "test_nu_less_than_mu_eq78_box",
+      "params": {
+        "n_p": 4
+      },
+      "baseline_id": "test_nu_less_than_mu_modular_np4",
+      "fused_id": "test_nu_less_than_mu_box_np4",
+      "baseline_toffoli": 27,
+      "fused_toffoli": 20,
+      "toffoli_saved": 7,
+      "toffoli_reduction_pct": 25.93,
+      "baseline_toffoli_depth": 13,
+      "fused_toffoli_depth": 8,
+      "baseline_ancilla": 52,
+      "fused_ancilla": 24,
+      "ancilla_reduction_pct": 53.85,
+      "baseline_cnot": 132,
+      "fused_cnot": 32,
+      "cnot_reduction_pct": 75.76
+    },
+    {
+      "comparison": "test_nu_less_than_mu_eq78_box",
+      "params": {
+        "n_p": 6
+      },
+      "baseline_id": "test_nu_less_than_mu_modular_np6",
+      "fused_id": "test_nu_less_than_mu_box_np6",
+      "baseline_toffoli": 39,
+      "fused_toffoli": 30,
+      "toffoli_saved": 9,
+      "toffoli_reduction_pct": 23.08,
+      "baseline_toffoli_depth": 17,
+      "fused_toffoli_depth": 10,
+      "baseline_ancilla": 78,
+      "fused_ancilla": 36,
+      "ancilla_reduction_pct": 53.85,
+      "baseline_cnot": 208,
+      "fused_cnot": 48,
+      "cnot_reduction_pct": 76.92
+    },
+    {
+      "comparison": "test_nu_less_than_mu_eq78_box",
+      "params": {
+        "n_p": 8
+      },
+      "baseline_id": "test_nu_less_than_mu_modular_np8",
+      "fused_id": "test_nu_less_than_mu_box_np8",
+      "baseline_toffoli": 51,
+      "fused_toffoli": 40,
+      "toffoli_saved": 11,
+      "toffoli_reduction_pct": 21.57,
+      "baseline_toffoli_depth": 21,
+      "fused_toffoli_depth": 12,
+      "baseline_ancilla": 104,
+      "fused_ancilla": 48,
+      "ancilla_reduction_pct": 53.85,
+      "baseline_cnot": 284,
+      "fused_cnot": 64,
+      "cnot_reduction_pct": 77.46
+    },
+    {
+      "comparison": "test_nu_less_than_mu_eq78_box",
+      "params": {
+        "n_p": 10
+      },
+      "baseline_id": "test_nu_less_than_mu_modular_np10",
+      "fused_id": "test_nu_less_than_mu_box_np10",
+      "baseline_toffoli": 63,
+      "fused_toffoli": 50,
+      "toffoli_saved": 13,
+      "toffoli_reduction_pct": 20.63,
+      "baseline_toffoli_depth": 25,
+      "fused_toffoli_depth": 14,
+      "baseline_ancilla": 130,
+      "fused_ancilla": 60,
+      "ancilla_reduction_pct": 53.85,
+      "baseline_cnot": 360,
+      "fused_cnot": 80,
+      "cnot_reduction_pct": 77.78
+    },
+    {
+      "comparison": "sum_of_squares_3d",
+      "params": {
+        "n_p": 4
+      },
+      "baseline_id": "sum_of_squares_3d_naive_np4",
+      "fused_id": "sum_of_squares_3d_fused_np4",
+      "baseline_toffoli": 133,
+      "fused_toffoli": 96,
+      "toffoli_saved": 37,
+      "toffoli_reduction_pct": 27.82,
+      "baseline_toffoli_depth": 23,
+      "fused_toffoli_depth": 21,
+      "baseline_ancilla": 217,
+      "fused_ancilla": 128,
+      "ancilla_reduction_pct": 41.01,
+      "baseline_cnot": 621,
+      "fused_cnot": 342,
+      "cnot_reduction_pct": 44.93
+    },
+    {
+      "comparison": "sum_of_squares_3d",
+      "params": {
+        "n_p": 5
+      },
+      "baseline_id": "sum_of_squares_3d_naive_np5",
+      "fused_id": "sum_of_squares_3d_fused_np5",
+      "baseline_toffoli": 213,
+      "fused_toffoli": 146,
+      "toffoli_saved": 67,
+      "toffoli_reduction_pct": 31.46,
+      "baseline_toffoli_depth": 29,
+      "fused_toffoli_depth": 27,
+      "baseline_ancilla": 358,
+      "fused_ancilla": 203,
+      "ancilla_reduction_pct": 43.3,
+      "baseline_cnot": 1029,
+      "fused_cnot": 546,
+      "cnot_reduction_pct": 46.94
+    },
+    {
+      "comparison": "sum_of_squares_3d",
+      "params": {
+        "n_p": 6
+      },
+      "baseline_id": "sum_of_squares_3d_naive_np6",
+      "fused_id": "sum_of_squares_3d_fused_np6",
+      "baseline_toffoli": 311,
+      "fused_toffoli": 226,
+      "toffoli_saved": 85,
+      "toffoli_reduction_pct": 27.33,
+      "baseline_toffoli_depth": 35,
+      "fused_toffoli_depth": 33,
+      "baseline_ancilla": 532,
+      "fused_ancilla": 312,
+      "ancilla_reduction_pct": 41.35,
+      "baseline_cnot": 1533,
+      "fused_cnot": 827,
+      "cnot_reduction_pct": 46.05
+    },
+    {
+      "comparison": "test_nu_inequality",
+      "params": {
+        "n_p": 3,
+        "n_m": 6
+      },
+      "baseline_id": "test_nu_inequality_modular_p3_m6",
+      "fused_id": "test_nu_inequality_fused_p3_m6",
+      "baseline_toffoli": 283,
+      "fused_toffoli": 241,
+      "toffoli_saved": 42,
+      "toffoli_reduction_pct": 14.84,
+      "baseline_toffoli_depth": 39,
+      "fused_toffoli_depth": 35,
+      "baseline_ancilla": 401,
+      "fused_ancilla": 329,
+      "ancilla_reduction_pct": 17.96,
+      "baseline_cnot": 1022,
+      "fused_cnot": 818,
+      "cnot_reduction_pct": 19.96
+    },
+    {
+      "comparison": "test_nu_inequality",
+      "params": {
+        "n_p": 4,
+        "n_m": 8
+      },
+      "baseline_id": "test_nu_inequality_modular_p4_m8",
+      "fused_id": "test_nu_inequality_fused_p4_m8",
+      "baseline_toffoli": 491,
+      "fused_toffoli": 453,
+      "toffoli_saved": 38,
+      "toffoli_reduction_pct": 7.74,
+      "baseline_toffoli_depth": 49,
+      "fused_toffoli_depth": 47,
+      "baseline_ancilla": 725,
+      "fused_ancilla": 629,
+      "ancilla_reduction_pct": 13.24,
+      "baseline_cnot": 1898,
+      "fused_cnot": 1588,
+      "cnot_reduction_pct": 16.33
+    },
+    {
+      "comparison": "test_nu_inequality",
+      "params": {
+        "n_p": 5,
+        "n_m": 10
+      },
+      "baseline_id": "test_nu_inequality_modular_p5_m10",
+      "fused_id": "test_nu_inequality_fused_p5_m10",
+      "baseline_toffoli": 755,
+      "fused_toffoli": 671,
+      "toffoli_saved": 84,
+      "toffoli_reduction_pct": 11.13,
+      "baseline_toffoli_depth": 59,
+      "fused_toffoli_depth": 57,
+      "baseline_ancilla": 1141,
+      "fused_ancilla": 949,
+      "ancilla_reduction_pct": 16.83,
+      "baseline_cnot": 3030,
+      "fused_cnot": 2428,
+      "cnot_reduction_pct": 19.87
+    },
+    {
+      "comparison": "test_nu_inequality",
+      "params": {
+        "n_p": 6,
+        "n_m": 12
+      },
+      "baseline_id": "test_nu_inequality_modular_p6_m12",
+      "fused_id": "test_nu_inequality_fused_p6_m12",
+      "baseline_toffoli": 1075,
+      "fused_toffoli": 951,
+      "toffoli_saved": 124,
+      "toffoli_reduction_pct": 11.53,
+      "baseline_toffoli_depth": 69,
+      "fused_toffoli_depth": 65,
+      "baseline_ancilla": 1649,
+      "fused_ancilla": 1352,
+      "ancilla_reduction_pct": 18.01,
+      "baseline_cnot": 4418,
+      "fused_cnot": 3476,
+      "cnot_reduction_pct": 21.32
+    },
+    {
+      "comparison": "alias_compare_swap",
+      "params": {
+        "b": 8
+      },
+      "baseline_id": "alias_compare_swap_naive_b8",
+      "fused_id": "alias_compare_swap_fused_b8",
+      "baseline_toffoli": 56,
+      "fused_toffoli": 24,
+      "toffoli_saved": 32,
+      "toffoli_reduction_pct": 57.14,
+      "baseline_toffoli_depth": 33,
+      "fused_toffoli_depth": 24,
+      "baseline_ancilla": 71,
+      "fused_ancilla": 47,
+      "ancilla_reduction_pct": 33.8,
+      "baseline_cnot": 136,
+      "fused_cnot": 144,
+      "cnot_reduction_pct": -5.88
+    },
+    {
+      "comparison": "alias_compare_swap",
+      "params": {
+        "b": 12
+      },
+      "baseline_id": "alias_compare_swap_naive_b12",
+      "fused_id": "alias_compare_swap_fused_b12",
+      "baseline_toffoli": 84,
+      "fused_toffoli": 36,
+      "toffoli_saved": 48,
+      "toffoli_reduction_pct": 57.14,
+      "baseline_toffoli_depth": 49,
+      "fused_toffoli_depth": 36,
+      "baseline_ancilla": 107,
+      "fused_ancilla": 71,
+      "ancilla_reduction_pct": 33.64,
+      "baseline_cnot": 208,
+      "fused_cnot": 220,
+      "cnot_reduction_pct": -5.77
+    },
+    {
+      "comparison": "alias_compare_swap",
+      "params": {
+        "b": 16
+      },
+      "baseline_id": "alias_compare_swap_naive_b16",
+      "fused_id": "alias_compare_swap_fused_b16",
+      "baseline_toffoli": 112,
+      "fused_toffoli": 48,
+      "toffoli_saved": 64,
+      "toffoli_reduction_pct": 57.14,
+      "baseline_toffoli_depth": 65,
+      "fused_toffoli_depth": 48,
+      "baseline_ancilla": 143,
+      "fused_ancilla": 95,
+      "ancilla_reduction_pct": 33.57,
+      "baseline_cnot": 280,
+      "fused_cnot": 296,
+      "cnot_reduction_pct": -5.71
+    }
+  ],
+  "circuits": [
+    {
+      "id": "flag_zero_as_failure_eq80_np4",
+      "family": "flag_zero_as_failure",
+      "variant": "eq80",
+      "params": {
+        "n_p": 4
+      },
+      "function_name": "flag_zero_as_failure_eq80_np4",
+      "bloq_class_name": "FlagZeroAsFailureEq80Np4Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 15,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=4)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 14,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 56,
+        "toffoli_equiv": 14
+      },
+      "classical_spec_description": "Exact Su et al. Eq. (80) sign-magnitude minus-zero flag: (nu_x == 16) || (nu_y == 16) || (nu_z == 16) for (n_p+1)=5-bit sign-magnitude inputs.",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_eq80_np4.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_eq80_np4.py",
+        "qasm3": "qasm3/flag_zero_as_failure_eq80_np4.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_eq80_np4.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 24,
+        "output_qubits": 1,
+        "ancilla_qubits": 28,
+        "total_qubits": 53,
+        "toffoli_count": 27,
+        "toffoli_depth": 9,
+        "cnot_count": 30,
+        "cnot_depth": 4,
+        "x_count": 31,
+        "total_t_count": 108,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 27,
+        "clifford": 61,
+        "total_t_count": 108,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 31,
+        "rat_steps": 0,
+        "orig_clauses": 79,
+        "num_vars": 39,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 93,
+        "compile_wall_ms": 29.12,
+        "verify_wall_ms": 27.64,
+        "binwire_fn_hash_hex": "ca20e1fd3a17e5dc70056f8b808c635765eec8798dc19457218eec0276267f77",
+        "receipt_blake3_hex": "18859e52187719afbbf52d6ec1b2c0f194ef68c1819446b2acabb99e1a1a8aff",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:578643575dad708b421aee05ae4cb806e580f2f915311f39f8c3967414e02a50",
+        "qualtran_py_blake3": "blake3:a8dcb2b43cd9f936d0dad6534508ad3fc62efcd5db641ff9d14f8868ef6dc159",
+        "qasm3_blake3": "blake3:0dc4f9d37278a9b8977c8db438089474f07de381a9754a85a0b3556d8d45ed2f",
+        "receipt_blake3_hex": "18859e52187719afbbf52d6ec1b2c0f194ef68c1819446b2acabb99e1a1a8aff"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 22,
+        "mutants_tested": 22,
+        "total_mutants": 22,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 23,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_modular_np4",
+      "family": "flag_zero_as_failure",
+      "variant": "modular",
+      "params": {
+        "n_p": 4
+      },
+      "function_name": "flag_zero_as_failure_modular_np4",
+      "bloq_class_name": "FlagZeroAsFailureModularNp4Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 15,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=4)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 14,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 56,
+        "toffoli_equiv": 14
+      },
+      "classical_spec_description": "Modular sign-magnitude zero-failure flag: any component is -0 OR |nu_x|==|nu_y|==|nu_z|==0 (n_p=4).",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_modular_np4.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_modular_np4.py",
+        "qasm3": "qasm3/flag_zero_as_failure_modular_np4.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_modular_np4.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 24,
+        "output_qubits": 1,
+        "ancilla_qubits": 32,
+        "total_qubits": 57,
+        "toffoli_count": 33,
+        "toffoli_depth": 11,
+        "cnot_count": 32,
+        "cnot_depth": 4,
+        "x_count": 33,
+        "total_t_count": 132,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 33,
+        "clifford": 65,
+        "total_t_count": 132,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 55,
+        "rat_steps": 0,
+        "orig_clauses": 131,
+        "num_vars": 52,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 130,
+        "compile_wall_ms": 22.93,
+        "verify_wall_ms": 27.34,
+        "binwire_fn_hash_hex": "880566fefb378144a67c1d5743d211189175cb125f99a2a5661b7dde6c070611",
+        "receipt_blake3_hex": "61f5e4f8e74849b5795fff2e847884d93de777ad17fafaaf2dc1c71bb70a3658",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:6f30aba635f34d8e9a0a20cf9d61aa2d3deb33d47622cab9612ab51df963511b",
+        "qualtran_py_blake3": "blake3:b8a462e2497ec562cc9b7f70ec2753caed6972962bd92cc3b13b2df3614ff6e3",
+        "qasm3_blake3": "blake3:8472632f262020865b1358395fb5e1986eebcb4204319074a1d3200d94b5ecdb",
+        "receipt_blake3_hex": "dc89f96e5ed1fe05ca93e02ebf8285ac4cc6600ad1b65792b4ef0aa255c2c588",
+        "binwire_fn_hash_hex": "880566fefb378144a67c1d5743d211189175cb125f99a2a5661b7dde6c070611"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 26,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 38,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_fused_np4",
+      "family": "flag_zero_as_failure",
+      "variant": "fused",
+      "params": {
+        "n_p": 4
+      },
+      "function_name": "flag_zero_as_failure_fused_np4",
+      "bloq_class_name": "FlagZeroAsFailureFusedNp4Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 15,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=4)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 14,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 56,
+        "toffoli_equiv": 14
+      },
+      "classical_spec_description": "Fused factored sign-magnitude zero-failure flag: shares |nu_c|==0 across -0 and (0,0,0) via (zx && (sx || (zy && zz))) || (zy && sy) || (zz && sz) (n_p=4).",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_fused_np4.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_fused_np4.py",
+        "qasm3": "qasm3/flag_zero_as_failure_fused_np4.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_fused_np4.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 24,
+        "output_qubits": 1,
+        "ancilla_qubits": 33,
+        "total_qubits": 58,
+        "toffoli_count": 31,
+        "toffoli_depth": 13,
+        "cnot_count": 36,
+        "cnot_depth": 8,
+        "x_count": 37,
+        "total_t_count": 124,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 31,
+        "clifford": 73,
+        "total_t_count": 124,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 35,
+        "rat_steps": 0,
+        "orig_clauses": 126,
+        "num_vars": 57,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 123,
+        "compile_wall_ms": 22.99,
+        "verify_wall_ms": 27.63,
+        "binwire_fn_hash_hex": "0b4a425493b479cdf96fed8d8855abb9225e399f6b4e5229bcd857ac32f60066",
+        "receipt_blake3_hex": "ca642ba2aaa59695c0be23df5be009ad0933d600839914caadf6d1874b85c6a1",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:9d37406462aa8fbdf5cbcbd11c9bacef03964976d27dcfac889884ed9f2fefc9",
+        "qualtran_py_blake3": "blake3:24ee90eb5480bb620afcd0ab28b81a62de30fc363ce2af0074a20a987ddee653",
+        "qasm3_blake3": "blake3:0b36eeefa58bad5183aab4ccd8b4777888076b7f466b8775a427e2fc3d8c7d52",
+        "receipt_blake3_hex": "70dbda9da73827104c43336b77816eeab9a285743df14a178e14c8e59fd46d04",
+        "binwire_fn_hash_hex": "0b4a425493b479cdf96fed8d8855abb9225e399f6b4e5229bcd857ac32f60066"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 26,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 50,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_eq80_np6",
+      "family": "flag_zero_as_failure",
+      "variant": "eq80",
+      "params": {
+        "n_p": 6
+      },
+      "function_name": "flag_zero_as_failure_eq80_np6",
+      "bloq_class_name": "FlagZeroAsFailureEq80Np6Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 21,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=6)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 20,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 80,
+        "toffoli_equiv": 20
+      },
+      "classical_spec_description": "Exact Su et al. Eq. (80) sign-magnitude minus-zero flag: (nu_x == 64) || (nu_y == 64) || (nu_z == 64) for (n_p+1)=7-bit sign-magnitude inputs.",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_eq80_np6.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_eq80_np6.py",
+        "qasm3": "qasm3/flag_zero_as_failure_eq80_np6.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_eq80_np6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 24,
+        "output_qubits": 1,
+        "ancilla_qubits": 40,
+        "total_qubits": 65,
+        "toffoli_count": 39,
+        "toffoli_depth": 9,
+        "cnot_count": 42,
+        "cnot_depth": 4,
+        "x_count": 43,
+        "total_t_count": 156,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 39,
+        "clifford": 85,
+        "total_t_count": 156,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 21,
+        "rat_steps": 0,
+        "orig_clauses": 67,
+        "num_vars": 33,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 82,
+        "compile_wall_ms": 23.16,
+        "verify_wall_ms": 26.35,
+        "binwire_fn_hash_hex": "544d4958d28bbd63ee88a341d6934dad63d4da87665666cfa886e47c0caa5ffc",
+        "receipt_blake3_hex": "3bcf775eec9c16729edfb64bb8405b8b3dee98bf973937ac106d80e1e4324498",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:7a6ee31724eaeadc5105ce02dfea2103c2f1d2d1c5c8be84ed33ec7e3c96d6b4",
+        "qualtran_py_blake3": "blake3:037b8d9a84a4a46320c6e088c69bfbaa6d5b186522b7ae5abb11025b183d6ad0",
+        "qasm3_blake3": "blake3:bb556ae5b1edf074223dbe11311ae8080e92441ed5ea9b1da35d8501e1288ec9",
+        "receipt_blake3_hex": "3bcf775eec9c16729edfb64bb8405b8b3dee98bf973937ac106d80e1e4324498"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 22,
+        "mutants_tested": 22,
+        "total_mutants": 22,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 21,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_modular_np6",
+      "family": "flag_zero_as_failure",
+      "variant": "modular",
+      "params": {
+        "n_p": 6
+      },
+      "function_name": "flag_zero_as_failure_modular_np6",
+      "bloq_class_name": "FlagZeroAsFailureModularNp6Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 21,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=6)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 20,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 80,
+        "toffoli_equiv": 20
+      },
+      "classical_spec_description": "Modular sign-magnitude zero-failure flag: any component is -0 OR |nu_x|==|nu_y|==|nu_z|==0 (n_p=6).",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_modular_np6.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_modular_np6.py",
+        "qasm3": "qasm3/flag_zero_as_failure_modular_np6.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_modular_np6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 24,
+        "output_qubits": 1,
+        "ancilla_qubits": 47,
+        "total_qubits": 72,
+        "toffoli_count": 51,
+        "toffoli_depth": 13,
+        "cnot_count": 44,
+        "cnot_depth": 4,
+        "x_count": 45,
+        "total_t_count": 204,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 51,
+        "clifford": 89,
+        "total_t_count": 204,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 49,
+        "rat_steps": 0,
+        "orig_clauses": 131,
+        "num_vars": 46,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 135,
+        "compile_wall_ms": 25.56,
+        "verify_wall_ms": 28.43,
+        "binwire_fn_hash_hex": "0bb40524a344c56cc4d16553d94ebde36e3ff0707448b78403ad5fdba0f94d04",
+        "receipt_blake3_hex": "a66e7e8c5f0604e8ddceea1c6da751eb7c24d2783dc9e628d2f6ae08c1a96ecb",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:bddb890fdc92d38054fdb8fade0dae6614e02ea2ceccf919a59c58aa4d3113bc",
+        "qualtran_py_blake3": "blake3:275c3a3caa97a30974e8a265cfcaefa1d0cbbac55185e9d3c607152291c0ccad",
+        "qasm3_blake3": "blake3:4e4138cd9d0c6a9e851142e68335b65feb3387727ffeb8e8f2b298bc579eff26",
+        "receipt_blake3_hex": "c8b859e8bc5c6328648e7a8be523b873f1c69b73ab49401bd1274486dd68fce7",
+        "binwire_fn_hash_hex": "0bb40524a344c56cc4d16553d94ebde36e3ff0707448b78403ad5fdba0f94d04"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 26,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 37,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_fused_np6",
+      "family": "flag_zero_as_failure",
+      "variant": "fused",
+      "params": {
+        "n_p": 6
+      },
+      "function_name": "flag_zero_as_failure_fused_np6",
+      "bloq_class_name": "FlagZeroAsFailureFusedNp6Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 21,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=6)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 20,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 80,
+        "toffoli_equiv": 20
+      },
+      "classical_spec_description": "Fused factored sign-magnitude zero-failure flag: shares |nu_c|==0 across -0 and (0,0,0) via (zx && (sx || (zy && zz))) || (zy && sy) || (zz && sz) (n_p=6).",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_fused_np6.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_fused_np6.py",
+        "qasm3": "qasm3/flag_zero_as_failure_fused_np6.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_fused_np6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 24,
+        "output_qubits": 1,
+        "ancilla_qubits": 45,
+        "total_qubits": 70,
+        "toffoli_count": 43,
+        "toffoli_depth": 15,
+        "cnot_count": 48,
+        "cnot_depth": 8,
+        "x_count": 49,
+        "total_t_count": 172,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 43,
+        "clifford": 97,
+        "total_t_count": 172,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 25,
+        "rat_steps": 0,
+        "orig_clauses": 114,
+        "num_vars": 51,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 119,
+        "compile_wall_ms": 29.79,
+        "verify_wall_ms": 26.85,
+        "binwire_fn_hash_hex": "1e13cc7dc599ab624602b2ee364ba5d725f1430859145ed23862aaf5f89e82c4",
+        "receipt_blake3_hex": "1b43ce7196e047e8a2e96d324c9ee021aabf2dbfd7cb98b50c3d773b349ab029",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:99a3c06794ef99d3ce99d88400dcc2a51238c7fe1f8f046a4969bbb1d699b7ef",
+        "qualtran_py_blake3": "blake3:383517add5d6bd6af356a525ff327cc0c1708e46befc5ecd098df3e9bc4034c6",
+        "qasm3_blake3": "blake3:b89ac8429ba80aef4790c17cf689799ca87060250e189a9e0b06a6325964b252",
+        "receipt_blake3_hex": "def61871def5adf16636d6289ab9f1699c2ce7a79fabd7da1ad024b4ccafb58a",
+        "binwire_fn_hash_hex": "1e13cc7dc599ab624602b2ee364ba5d725f1430859145ed23862aaf5f89e82c4"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 26,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 47,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_eq80_np8",
+      "family": "flag_zero_as_failure",
+      "variant": "eq80",
+      "params": {
+        "n_p": 8
+      },
+      "function_name": "flag_zero_as_failure_eq80_np8",
+      "bloq_class_name": "FlagZeroAsFailureEq80Np8Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 27,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=8)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 26,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 104,
+        "toffoli_equiv": 26
+      },
+      "classical_spec_description": "Exact Su et al. Eq. (80) sign-magnitude minus-zero flag: (nu_x == 256) || (nu_y == 256) || (nu_z == 256) for (n_p+1)=9-bit sign-magnitude inputs.",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_eq80_np8.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_eq80_np8.py",
+        "qasm3": "qasm3/flag_zero_as_failure_eq80_np8.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_eq80_np8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 1,
+        "ancilla_qubits": 52,
+        "total_qubits": 101,
+        "toffoli_count": 51,
+        "toffoli_depth": 11,
+        "cnot_count": 54,
+        "cnot_depth": 4,
+        "x_count": 55,
+        "total_t_count": 204,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 51,
+        "clifford": 109,
+        "total_t_count": 204,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 59,
+        "rat_steps": 0,
+        "orig_clauses": 151,
+        "num_vars": 75,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 135,
+        "compile_wall_ms": 22.86,
+        "verify_wall_ms": 24.77,
+        "binwire_fn_hash_hex": "c196f330b117d1c53488b8c2da9614babc88410630f3d339218da9cebe2798e4",
+        "receipt_blake3_hex": "237649eec2457aa64eff1e47eab44a48510dadaca407022a7b16737bad320bb4",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:f633b665815fa978b2c285faf679adfaa8c920aa1069ca6b5fdea1e7fe3a0f3b",
+        "qualtran_py_blake3": "blake3:948c11ab534a759eebdb8131c92e570af031c0a07fc5ec49bdd09e8971442a7c",
+        "qasm3_blake3": "blake3:9133fc6a8bc28470d74e7545c6865a56235ad6f9686c58cafdcd273e5b64ee50",
+        "receipt_blake3_hex": "237649eec2457aa64eff1e47eab44a48510dadaca407022a7b16737bad320bb4"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 22,
+        "mutants_tested": 22,
+        "total_mutants": 22,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 23,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_modular_np8",
+      "family": "flag_zero_as_failure",
+      "variant": "modular",
+      "params": {
+        "n_p": 8
+      },
+      "function_name": "flag_zero_as_failure_modular_np8",
+      "bloq_class_name": "FlagZeroAsFailureModularNp8Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 27,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=8)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 26,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 104,
+        "toffoli_equiv": 26
+      },
+      "classical_spec_description": "Modular sign-magnitude zero-failure flag: any component is -0 OR |nu_x|==|nu_y|==|nu_z|==0 (n_p=8).",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_modular_np8.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_modular_np8.py",
+        "qasm3": "qasm3/flag_zero_as_failure_modular_np8.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_modular_np8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 1,
+        "ancilla_qubits": 56,
+        "total_qubits": 105,
+        "toffoli_count": 57,
+        "toffoli_depth": 13,
+        "cnot_count": 56,
+        "cnot_depth": 4,
+        "x_count": 57,
+        "total_t_count": 228,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 57,
+        "clifford": 113,
+        "total_t_count": 228,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 91,
+        "rat_steps": 0,
+        "orig_clauses": 227,
+        "num_vars": 88,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 184,
+        "compile_wall_ms": 26.22,
+        "verify_wall_ms": 27.36,
+        "binwire_fn_hash_hex": "47e4d2646624dea5ce1f88501799945ae6be7dd4ed8664c6c2a509073d9029fc",
+        "receipt_blake3_hex": "72e985e399aff121aff2bc0e8459d23db405e3c8310ac8306c81d3af401593d2",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:3c4bbc041fc1cf16f5675b9582d59ef36cc6d3e9110c51939b856998be538597",
+        "qualtran_py_blake3": "blake3:129345ce2cbeeb6d9015fe908d2164d56d0970d6f2256e6517f8b154c6c3a3c2",
+        "qasm3_blake3": "blake3:571737f8fa72a18a8e91a671d0186cf58000c66a6a1e67c59d9c11a0ac09f613",
+        "receipt_blake3_hex": "4e94a30849cbf0bc3c5d843fd7a8e09fba609f0866ce67668f500cbd57f253b4",
+        "binwire_fn_hash_hex": "47e4d2646624dea5ce1f88501799945ae6be7dd4ed8664c6c2a509073d9029fc"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 26,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 40,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_fused_np8",
+      "family": "flag_zero_as_failure",
+      "variant": "fused",
+      "params": {
+        "n_p": 8
+      },
+      "function_name": "flag_zero_as_failure_fused_np8",
+      "bloq_class_name": "FlagZeroAsFailureFusedNp8Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 27,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=8)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 26,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 104,
+        "toffoli_equiv": 26
+      },
+      "classical_spec_description": "Fused factored sign-magnitude zero-failure flag: shares |nu_c|==0 across -0 and (0,0,0) via (zx && (sx || (zy && zz))) || (zy && sy) || (zz && sz) (n_p=8).",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_fused_np8.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_fused_np8.py",
+        "qasm3": "qasm3/flag_zero_as_failure_fused_np8.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_fused_np8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 1,
+        "ancilla_qubits": 57,
+        "total_qubits": 106,
+        "toffoli_count": 55,
+        "toffoli_depth": 15,
+        "cnot_count": 60,
+        "cnot_depth": 8,
+        "x_count": 61,
+        "total_t_count": 220,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 55,
+        "clifford": 121,
+        "total_t_count": 220,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 63,
+        "rat_steps": 0,
+        "orig_clauses": 198,
+        "num_vars": 93,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 176,
+        "compile_wall_ms": 22.59,
+        "verify_wall_ms": 24.33,
+        "binwire_fn_hash_hex": "7c72670ee7c9e3b4de13952559b1702ff45579239bd081ce3d50e12878ae0d69",
+        "receipt_blake3_hex": "e3008acf1f8a81704e656e4648efc5a43a0f3add7ad38624dd1e8f905e6833d1",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:1e9937695046a20eea702ce558b7344aabbad781a76a1781a51acf23e09dae8e",
+        "qualtran_py_blake3": "blake3:f0a7ebed5a1e43d7c4b0b5ef68802a843bc4c283440e758f958591ed6764ac6f",
+        "qasm3_blake3": "blake3:51d0a6def72e2b9aeb986cecdd1e1e6d798d52e737e561f4e996fdfcdbddadbf",
+        "receipt_blake3_hex": "367a44fb566c534c65ba36d7aa7d84c0143b333175fd82c9cfa2ad2c3d5a8953",
+        "binwire_fn_hash_hex": "7c72670ee7c9e3b4de13952559b1702ff45579239bd081ce3d50e12878ae0d69"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 26,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 50,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_eq80_np10",
+      "family": "flag_zero_as_failure",
+      "variant": "eq80",
+      "params": {
+        "n_p": 10
+      },
+      "function_name": "flag_zero_as_failure_eq80_np10",
+      "bloq_class_name": "FlagZeroAsFailureEq80Np10Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 33,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=10)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 32,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 128,
+        "toffoli_equiv": 32
+      },
+      "classical_spec_description": "Exact Su et al. Eq. (80) sign-magnitude minus-zero flag: (nu_x == 1024) || (nu_y == 1024) || (nu_z == 1024) for (n_p+1)=11-bit sign-magnitude inputs.",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_eq80_np10.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_eq80_np10.py",
+        "qasm3": "qasm3/flag_zero_as_failure_eq80_np10.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_eq80_np10.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 1,
+        "ancilla_qubits": 64,
+        "total_qubits": 113,
+        "toffoli_count": 63,
+        "toffoli_depth": 11,
+        "cnot_count": 66,
+        "cnot_depth": 4,
+        "x_count": 67,
+        "total_t_count": 252,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 63,
+        "clifford": 133,
+        "total_t_count": 252,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 49,
+        "rat_steps": 0,
+        "orig_clauses": 139,
+        "num_vars": 69,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 149,
+        "compile_wall_ms": 22.72,
+        "verify_wall_ms": 27.84,
+        "binwire_fn_hash_hex": "5ceaa07e1b7554a8bdd78ccc7ef899535fa05c9ae56705c04e1b56945ce17cff",
+        "receipt_blake3_hex": "dbf7cf2adad49c348031913b9a5dd8c8c43d2a55365335e7c69bc8dc0aacf7bc",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:052d0fee478134a62325b2531064d820417e28f178c9ab70ab3deefc2eefc87e",
+        "qualtran_py_blake3": "blake3:2a2ae8056fcd99c76c99efc91ebac2a1efa7d17bb1e27ded9ddd57d05bccef7c",
+        "qasm3_blake3": "blake3:738a59489fe5416e8e0e755339c1f560d7d52bf0c2ac5c80b8db3f6ceb6728d2",
+        "receipt_blake3_hex": "dbf7cf2adad49c348031913b9a5dd8c8c43d2a55365335e7c69bc8dc0aacf7bc"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 22,
+        "mutants_tested": 22,
+        "total_mutants": 22,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 23,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_modular_np10",
+      "family": "flag_zero_as_failure",
+      "variant": "modular",
+      "params": {
+        "n_p": 10
+      },
+      "function_name": "flag_zero_as_failure_modular_np10",
+      "bloq_class_name": "FlagZeroAsFailureModularNp10Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 33,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=10)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 32,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 128,
+        "toffoli_equiv": 32
+      },
+      "classical_spec_description": "Modular sign-magnitude zero-failure flag: any component is -0 OR |nu_x|==|nu_y|==|nu_z|==0 (n_p=10).",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_modular_np10.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_modular_np10.py",
+        "qasm3": "qasm3/flag_zero_as_failure_modular_np10.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_modular_np10.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 1,
+        "ancilla_qubits": 71,
+        "total_qubits": 120,
+        "toffoli_count": 75,
+        "toffoli_depth": 15,
+        "cnot_count": 68,
+        "cnot_depth": 4,
+        "x_count": 69,
+        "total_t_count": 300,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 75,
+        "clifford": 137,
+        "total_t_count": 300,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 85,
+        "rat_steps": 0,
+        "orig_clauses": 227,
+        "num_vars": 82,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 179,
+        "compile_wall_ms": 23.84,
+        "verify_wall_ms": 28.34,
+        "binwire_fn_hash_hex": "c47f9ad955109460862dca07f7e28a47cfdea8f282364e46a2affdd86b5e291d",
+        "receipt_blake3_hex": "2669277c21b7e35dac393fa31eebfb0972b398b427f7d4147781e45edfaaaf05",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:7e961eff2e00ba4b3c6a32e48dd8d862cf994bce93eb756370169aa7f0e5f8eb",
+        "qualtran_py_blake3": "blake3:9bc37d8e25e4a517c4a6000b23ff723c065814916492633246336f8e144eddf3",
+        "qasm3_blake3": "blake3:7ef36b0c8f46be3d6a3275dd8e2bda4daad9555c4e34dca591da3403fa03f9a0",
+        "receipt_blake3_hex": "3601a0431984252ff66101a95a26e9c1f579a49e775b5b5503b2837f867d1c5a",
+        "binwire_fn_hash_hex": "c47f9ad955109460862dca07f7e28a47cfdea8f282364e46a2affdd86b5e291d"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 26,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 38,
+        "note": null
+      }
+    },
+    {
+      "id": "flag_zero_as_failure_fused_np10",
+      "family": "flag_zero_as_failure",
+      "variant": "fused",
+      "params": {
+        "n_p": 10
+      },
+      "function_name": "flag_zero_as_failure_fused_np10",
+      "bloq_class_name": "FlagZeroAsFailureFusedNp10Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 33,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "FlagZeroAsFailure(num_bits_p=10)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 32,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 128,
+        "toffoli_equiv": 32
+      },
+      "classical_spec_description": "Fused factored sign-magnitude zero-failure flag: shares |nu_c|==0 across -0 and (0,0,0) via (zx && (sx || (zy && zz))) || (zy && sy) || (zz && sz) (n_p=10).",
+      "paths": {
+        "spec": "specs/flag_zero_as_failure_fused_np10.axiom",
+        "qualtran_py": "qualtran/flag_zero_as_failure_fused_np10.py",
+        "qasm3": "qasm3/flag_zero_as_failure_fused_np10.qasm",
+        "lrat_receipt": "receipts/flag_zero_as_failure_fused_np10.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 1,
+        "ancilla_qubits": 69,
+        "total_qubits": 118,
+        "toffoli_count": 67,
+        "toffoli_depth": 17,
+        "cnot_count": 72,
+        "cnot_depth": 8,
+        "x_count": 73,
+        "total_t_count": 268,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 67,
+        "clifford": 145,
+        "total_t_count": 268,
+        "classical_vectors_verified": 132,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 53,
+        "rat_steps": 0,
+        "orig_clauses": 186,
+        "num_vars": 87,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 174,
+        "compile_wall_ms": 23.78,
+        "verify_wall_ms": 28.54,
+        "binwire_fn_hash_hex": "8c93ebd8d41561809e3f7ef428f95ee622825a1a3a800a9c856ed5e48986bfee",
+        "receipt_blake3_hex": "2dd5eda65b6d64c91123434914a4c0f476959543ef5f65f501eb98dee5c37305",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:6a5c70d57aa378436855f43d1e17c13773c930457274c22cb0c97c2af52aeaa0",
+        "qualtran_py_blake3": "blake3:5b31b916a070df5e01a1b81127b2d0b55aa9e360516290dea487d6ce88abae37",
+        "qasm3_blake3": "blake3:257c9a6e91e1619d5c0c74aa8f99abca03b6859d3d0ab853b181fe4133448b7a",
+        "receipt_blake3_hex": "1c7df0a25d875cc397d41f19faecd0bedcecc9bf4ef977bb6175313f8f10343a",
+        "binwire_fn_hash_hex": "8c93ebd8d41561809e3f7ef428f95ee622825a1a3a800a9c856ed5e48986bfee"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 26,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 50,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_modular_np4",
+      "family": "test_nu_less_than_mu",
+      "variant": "modular",
+      "params": {
+        "n_p": 4
+      },
+      "function_name": "test_nu_less_than_mu_modular_np4",
+      "bloq_class_name": "TestNuLessThanMuModularNp4Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 19,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=4)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 12,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 48,
+        "toffoli_equiv": 12
+      },
+      "classical_spec_description": "Modular 3-comparator bounding-box test: (|nu_x|<mu_oh) && (|nu_y|<mu_oh) && (|nu_z|<mu_oh) for one-hot mu_oh=2^(mu-2) (n_p=4).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_modular_np4.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_modular_np4.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_modular_np4.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_modular_np4.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 32,
+        "output_qubits": 1,
+        "ancilla_qubits": 52,
+        "total_qubits": 85,
+        "toffoli_count": 27,
+        "toffoli_depth": 13,
+        "cnot_count": 132,
+        "cnot_depth": 38,
+        "x_count": 24,
+        "total_t_count": 108,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 27,
+        "clifford": 156,
+        "total_t_count": 108,
+        "classical_vectors_verified": 160,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 92,
+        "rat_steps": 0,
+        "orig_clauses": 355,
+        "num_vars": 139,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 311,
+        "compile_wall_ms": 22.43,
+        "verify_wall_ms": 29.05,
+        "binwire_fn_hash_hex": "cfaf101ce9b27487de32726cf2cb9c2becae46dc0460f76638eb547f0766b21e",
+        "receipt_blake3_hex": "3f12cac3eb7dbc0ac2c700d2e6a074241dac88fefbd03d21ad6aa0c67ada5df8",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:8fe18628c20ad9dd40f13c7ef696dad64e74f554548876c866e1df7ae077ac62",
+        "qualtran_py_blake3": "blake3:a7d502e3aa28be245865f50add01106bad263c62f69f051ecc18f246794c9bc5",
+        "qasm3_blake3": "blake3:6e141d94811a128319d85b32cd082eaa026668c4a002348b6c780920a87b8eec",
+        "receipt_blake3_hex": "a68467bcec815dd96128a5e9e5d39c0ca23fd2544d8ed0f7ee2b34e12e4ce072",
+        "binwire_fn_hash_hex": "cfaf101ce9b27487de32726cf2cb9c2becae46dc0460f76638eb547f0766b21e"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 28,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_fused_np4",
+      "family": "test_nu_less_than_mu",
+      "variant": "fused",
+      "params": {
+        "n_p": 4
+      },
+      "function_name": "test_nu_less_than_mu_fused_np4",
+      "bloq_class_name": "TestNuLessThanMuFusedNp4Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 19,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=4)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 12,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 48,
+        "toffoli_equiv": 12
+      },
+      "classical_spec_description": "Unrestricted power-of-2 bitwise-OR fusion: ((|nu_x| | |nu_y| | |nu_z|) < mu_oh) proved equivalent to 3-axis comparator for all one-hot mu_oh=2^(mu-2) (n_p=4).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_fused_np4.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_fused_np4.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_fused_np4.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_fused_np4.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 32,
+        "output_qubits": 1,
+        "ancilla_qubits": 38,
+        "total_qubits": 71,
+        "toffoli_count": 23,
+        "toffoli_depth": 11,
+        "cnot_count": 71,
+        "cnot_depth": 28,
+        "x_count": 39,
+        "total_t_count": 92,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 23,
+        "clifford": 110,
+        "total_t_count": 92,
+        "classical_vectors_verified": 160,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 206,
+        "rat_steps": 0,
+        "orig_clauses": 483,
+        "num_vars": 185,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 326,
+        "compile_wall_ms": 29.17,
+        "verify_wall_ms": 26.45,
+        "binwire_fn_hash_hex": "4b6dfb216338ac973b3c021dee62680d84bdc430afe927216b34bce24ffd95ab",
+        "receipt_blake3_hex": "f80b7ff77beb3febc9737f30f9607f300ccba607d494e431acee56de205ed4a6",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:110ba64c257f3ac9b39b834466a894e36a004b3ceb694d5a5ecea05d5112f8e0",
+        "qualtran_py_blake3": "blake3:3c0d54b689359791fb6a47f2628b7d4d058386c366a9f435af6d58cc43a9f5ff",
+        "qasm3_blake3": "blake3:edfc8e4e732967b3cbf1ee59b91339fcf7aa442bc13c887d4a28d5cd7398c64e",
+        "receipt_blake3_hex": "a3580a5ca2c5e2aae4a5fb686dfea659ffe778ed51aa20b42bb09fccb7e7e688",
+        "binwire_fn_hash_hex": "4b6dfb216338ac973b3c021dee62680d84bdc430afe927216b34bce24ffd95ab"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 11,
+        "mutants_tested": 11,
+        "total_mutants": 11,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 16,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_box_np4",
+      "family": "test_nu_less_than_mu",
+      "variant": "box_xor_spine",
+      "params": {
+        "n_p": 4
+      },
+      "function_name": "test_nu_less_than_mu_box_np4",
+      "bloq_class_name": "TestNuLessThanMuBoxNp4Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 19,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=4)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 12,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 48,
+        "toffoli_equiv": 12
+      },
+      "classical_spec_description": "Su et al. Eq. (78) nested-box XOR-spine fusion under |nu_c| < 2*mu_oh: inlines all n_p=4 one-hot taps directly into the output register (5*n_p=20 Bennett Toffolis).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_box_np4.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_box_np4.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_box_np4.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_box_np4.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 32,
+        "output_qubits": 1,
+        "ancilla_qubits": 24,
+        "total_qubits": 57,
+        "toffoli_count": 20,
+        "toffoli_depth": 8,
+        "cnot_count": 32,
+        "cnot_depth": 4,
+        "x_count": 33,
+        "total_t_count": 80,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 20,
+        "clifford": 65,
+        "total_t_count": 80,
+        "classical_vectors_verified": 156,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 264,
+        "rat_steps": 0,
+        "orig_clauses": 635,
+        "num_vars": 231,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 393,
+        "compile_wall_ms": 29.55,
+        "verify_wall_ms": 30.64,
+        "binwire_fn_hash_hex": "ace1f6b4ded396a6c79f10cb01bc10e330bf0d3b25355fe3642632fe467c072c",
+        "receipt_blake3_hex": "abeb312cb3d2d56073d98f33e7abe7143657c0ebcd739e764acfc6d2a942ca71",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:080554796758a6dc8b87ede1d106f0371fd938148f1966db1eff71131e13e90c",
+        "qualtran_py_blake3": "blake3:f6c39f9ee96db4889896841b5d8b606e8486836d3fb7718946c0241706f1a626",
+        "qasm3_blake3": "blake3:364f9b19e6908865d133716238fa9ef0369a84efc58f01812bf0d3e7c3979eb3",
+        "receipt_blake3_hex": "810e6aa2338f5354ffc4aa302f33c92f526aefae93ee3b26d98c724d55fe3106",
+        "binwire_fn_hash_hex": "ace1f6b4ded396a6c79f10cb01bc10e330bf0d3b25355fe3642632fe467c072c"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 22,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 4,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 53,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_modular_np6",
+      "family": "test_nu_less_than_mu",
+      "variant": "modular",
+      "params": {
+        "n_p": 6
+      },
+      "function_name": "test_nu_less_than_mu_modular_np6",
+      "bloq_class_name": "TestNuLessThanMuModularNp6Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 27,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=6)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 18,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 72,
+        "toffoli_equiv": 18
+      },
+      "classical_spec_description": "Modular 3-comparator bounding-box test: (|nu_x|<mu_oh) && (|nu_y|<mu_oh) && (|nu_z|<mu_oh) for one-hot mu_oh=2^(mu-2) (n_p=6).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_modular_np6.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_modular_np6.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_modular_np6.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_modular_np6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 32,
+        "output_qubits": 1,
+        "ancilla_qubits": 78,
+        "total_qubits": 111,
+        "toffoli_count": 39,
+        "toffoli_depth": 17,
+        "cnot_count": 208,
+        "cnot_depth": 54,
+        "x_count": 28,
+        "total_t_count": 156,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 39,
+        "clifford": 236,
+        "total_t_count": 156,
+        "classical_vectors_verified": 242,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 46,
+        "rat_steps": 0,
+        "orig_clauses": 373,
+        "num_vars": 143,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 201,
+        "compile_wall_ms": 24.73,
+        "verify_wall_ms": 29.12,
+        "binwire_fn_hash_hex": "e05e6f2deb485dfae72c9142b3ec2f354c308dbeb39d98a46848bde1382c8426",
+        "receipt_blake3_hex": "709d172271f4e6632870730dbc98461b2793f1b734141fa4a58993a7003b8bb6",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:382aa959c04b3af384c0b7a9bc65620669e8fe6acde8c3b18471809fd6c3fd48",
+        "qualtran_py_blake3": "blake3:b400e8eadc5b5203f37e838169b64964cb91ac23a527fe758916af91099a8cb2",
+        "qasm3_blake3": "blake3:62ee35792378e1027e4f511a3661fc69f59697062384050e9ab5e2c2340e3d38",
+        "receipt_blake3_hex": "bf95ba33e4a18dea1b60be5d455793d06279b8bb6753fc2b89b4f660335723df",
+        "binwire_fn_hash_hex": "e05e6f2deb485dfae72c9142b3ec2f354c308dbeb39d98a46848bde1382c8426"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 28,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_fused_np6",
+      "family": "test_nu_less_than_mu",
+      "variant": "fused",
+      "params": {
+        "n_p": 6
+      },
+      "function_name": "test_nu_less_than_mu_fused_np6",
+      "bloq_class_name": "TestNuLessThanMuFusedNp6Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 27,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=6)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 18,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 72,
+        "toffoli_equiv": 18
+      },
+      "classical_spec_description": "Unrestricted power-of-2 bitwise-OR fusion: ((|nu_x| | |nu_y| | |nu_z|) < mu_oh) proved equivalent to 3-axis comparator for all one-hot mu_oh=2^(mu-2) (n_p=6).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_fused_np6.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_fused_np6.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_fused_np6.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_fused_np6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 32,
+        "output_qubits": 1,
+        "ancilla_qubits": 60,
+        "total_qubits": 93,
+        "toffoli_count": 35,
+        "toffoli_depth": 15,
+        "cnot_count": 115,
+        "cnot_depth": 44,
+        "x_count": 59,
+        "total_t_count": 140,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 35,
+        "clifford": 174,
+        "total_t_count": 140,
+        "classical_vectors_verified": 242,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 216,
+        "rat_steps": 0,
+        "orig_clauses": 529,
+        "num_vars": 197,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 361,
+        "compile_wall_ms": 29.32,
+        "verify_wall_ms": 45.89,
+        "binwire_fn_hash_hex": "1b592d6e43c378374e7d7e96d4dd2001a3c90a69468272efef91cde566d0ac74",
+        "receipt_blake3_hex": "8413561fbba3223f738f4d1ef9b56357337ede37dbd77fe5846b5605dae294d7",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:f1bac4ca78fe50b5b8cd4fb6a99494888be5708ac45828783322f5cad77b93fb",
+        "qualtran_py_blake3": "blake3:2ec6d7f3b5d6c06c752fbfa0e8ba10133b4e1e6f3b109294f57de40df273686f",
+        "qasm3_blake3": "blake3:6f414655c5edeedc52d7ca14faca16f75c0ae604b4fc7a938798bbcc4222bc5f",
+        "receipt_blake3_hex": "28560f5bfdc7e3d9e2db5b4c5cf4270d568872ab98baa060abc61ebdc4924390",
+        "binwire_fn_hash_hex": "1b592d6e43c378374e7d7e96d4dd2001a3c90a69468272efef91cde566d0ac74"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 11,
+        "mutants_tested": 11,
+        "total_mutants": 11,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 16,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_box_np6",
+      "family": "test_nu_less_than_mu",
+      "variant": "box_xor_spine",
+      "params": {
+        "n_p": 6
+      },
+      "function_name": "test_nu_less_than_mu_box_np6",
+      "bloq_class_name": "TestNuLessThanMuBoxNp6Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 27,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=6)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 18,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 72,
+        "toffoli_equiv": 18
+      },
+      "classical_spec_description": "Su et al. Eq. (78) nested-box XOR-spine fusion under |nu_c| < 2*mu_oh: inlines all n_p=6 one-hot taps directly into the output register (5*n_p=30 Bennett Toffolis).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_box_np6.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_box_np6.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_box_np6.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_box_np6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 32,
+        "output_qubits": 1,
+        "ancilla_qubits": 36,
+        "total_qubits": 69,
+        "toffoli_count": 30,
+        "toffoli_depth": 10,
+        "cnot_count": 48,
+        "cnot_depth": 4,
+        "x_count": 49,
+        "total_t_count": 120,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 30,
+        "clifford": 97,
+        "total_t_count": 120,
+        "classical_vectors_verified": 238,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 283,
+        "rat_steps": 0,
+        "orig_clauses": 745,
+        "num_vars": 260,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 482,
+        "compile_wall_ms": 31.45,
+        "verify_wall_ms": 29.99,
+        "binwire_fn_hash_hex": "e3c400d8eaae9963116d120a5edc49d3275c3975b3f0c5821023fc5cd258dbe9",
+        "receipt_blake3_hex": "fc2c7ce4740457875d35992dd8bdffa1420b2f239e77a4acbb1c6d90a5dc4f05",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:1c72154527601aa497321ca450714b3b8fca1578f277faa1fa483d52047f333d",
+        "qualtran_py_blake3": "blake3:be97092624d4e313c5ab07ffb46cb54c0b61c6455a6a80f1a02eaf658f786b55",
+        "qasm3_blake3": "blake3:5f8cb18acdf14dddffceb4967a572ee4b5973b8048d40fbc53dc7856c2bb1ab2",
+        "receipt_blake3_hex": "cae8c60dc1156a92df025ea28172655b0a58c0ca89136854dfd6ef20f00d1adf",
+        "binwire_fn_hash_hex": "e3c400d8eaae9963116d120a5edc49d3275c3975b3f0c5821023fc5cd258dbe9"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 20,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 6,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 61,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_modular_np8",
+      "family": "test_nu_less_than_mu",
+      "variant": "modular",
+      "params": {
+        "n_p": 8
+      },
+      "function_name": "test_nu_less_than_mu_modular_np8",
+      "bloq_class_name": "TestNuLessThanMuModularNp8Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 35,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=8)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 24,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 96,
+        "toffoli_equiv": 24
+      },
+      "classical_spec_description": "Modular 3-comparator bounding-box test: (|nu_x|<mu_oh) && (|nu_y|<mu_oh) && (|nu_z|<mu_oh) for one-hot mu_oh=2^(mu-2) (n_p=8).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_modular_np8.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_modular_np8.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_modular_np8.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_modular_np8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 1,
+        "ancilla_qubits": 104,
+        "total_qubits": 169,
+        "toffoli_count": 51,
+        "toffoli_depth": 21,
+        "cnot_count": 284,
+        "cnot_depth": 70,
+        "x_count": 32,
+        "total_t_count": 204,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 51,
+        "clifford": 316,
+        "total_t_count": 204,
+        "classical_vectors_verified": 324,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 192,
+        "rat_steps": 0,
+        "orig_clauses": 743,
+        "num_vars": 291,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 401,
+        "compile_wall_ms": 25.43,
+        "verify_wall_ms": 34.31,
+        "binwire_fn_hash_hex": "770c3ebe59a73b4cce8f687e2cae058374acc8504c27badd30b6dc49017a17af",
+        "receipt_blake3_hex": "46a1e94b3f637a872b6ef0067ca1a0b3d09ceb695f34fe14f4fe6fcaff515c1a",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:cb7c9515beb8ddc7fff0088295885566f21296cf3676e93720254a81670a1465",
+        "qualtran_py_blake3": "blake3:16896fe9c0c0a6ce3a78bc2e54478c920e0753d4c2303da85f27c00025789b1c",
+        "qasm3_blake3": "blake3:5b63008c8be12d62f4a91e30003107ab51188430ed4716f123073bf0d7716c2e",
+        "receipt_blake3_hex": "bdc4ac2e59229ea217e05c4d87abbed1dfbf9737ee8912f1412babb362f3492e",
+        "binwire_fn_hash_hex": "770c3ebe59a73b4cce8f687e2cae058374acc8504c27badd30b6dc49017a17af"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 34,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_fused_np8",
+      "family": "test_nu_less_than_mu",
+      "variant": "fused",
+      "params": {
+        "n_p": 8
+      },
+      "function_name": "test_nu_less_than_mu_fused_np8",
+      "bloq_class_name": "TestNuLessThanMuFusedNp8Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 35,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=8)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 24,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 96,
+        "toffoli_equiv": 24
+      },
+      "classical_spec_description": "Unrestricted power-of-2 bitwise-OR fusion: ((|nu_x| | |nu_y| | |nu_z|) < mu_oh) proved equivalent to 3-axis comparator for all one-hot mu_oh=2^(mu-2) (n_p=8).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_fused_np8.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_fused_np8.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_fused_np8.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_fused_np8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 1,
+        "ancilla_qubits": 82,
+        "total_qubits": 147,
+        "toffoli_count": 47,
+        "toffoli_depth": 19,
+        "cnot_count": 159,
+        "cnot_depth": 60,
+        "x_count": 79,
+        "total_t_count": 188,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 47,
+        "clifford": 238,
+        "total_t_count": 188,
+        "classical_vectors_verified": 324,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 458,
+        "rat_steps": 0,
+        "orig_clauses": 1007,
+        "num_vars": 385,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 682,
+        "compile_wall_ms": 29.59,
+        "verify_wall_ms": 31.04,
+        "binwire_fn_hash_hex": "4b8409ab60dd8af37735c2c5e0c3939bdcc1258c846d32534fb12d4b382c9363",
+        "receipt_blake3_hex": "aa24ee7023cf112def73bd064b5a00d56eeff158166c6a1845a19b5c0854fafe",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:4232a6283ba64f3d4557ff0533d4a23929a8735ca2c1752898b2a433ac57dab2",
+        "qualtran_py_blake3": "blake3:1db05ee93136138560225a4b089a4c4dd670bc18388cc49deae36ab86cc5a456",
+        "qasm3_blake3": "blake3:01fe2fc50e060cc3c47255a33ee00646329f30821efc4b9c0a3c05e307630ee9",
+        "receipt_blake3_hex": "4316028418fd4319dd6ef43ccf4462b52b69bfcdfc36877018fcbbb762580cfd",
+        "binwire_fn_hash_hex": "4b8409ab60dd8af37735c2c5e0c3939bdcc1258c846d32534fb12d4b382c9363"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 11,
+        "mutants_tested": 11,
+        "total_mutants": 11,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 20,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_box_np8",
+      "family": "test_nu_less_than_mu",
+      "variant": "box_xor_spine",
+      "params": {
+        "n_p": 8
+      },
+      "function_name": "test_nu_less_than_mu_box_np8",
+      "bloq_class_name": "TestNuLessThanMuBoxNp8Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 35,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=8)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 24,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 96,
+        "toffoli_equiv": 24
+      },
+      "classical_spec_description": "Su et al. Eq. (78) nested-box XOR-spine fusion under |nu_c| < 2*mu_oh: inlines all n_p=8 one-hot taps directly into the output register (5*n_p=40 Bennett Toffolis).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_box_np8.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_box_np8.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_box_np8.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_box_np8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 1,
+        "ancilla_qubits": 48,
+        "total_qubits": 113,
+        "toffoli_count": 40,
+        "toffoli_depth": 12,
+        "cnot_count": 64,
+        "cnot_depth": 4,
+        "x_count": 65,
+        "total_t_count": 160,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 40,
+        "clifford": 129,
+        "total_t_count": 160,
+        "classical_vectors_verified": 320,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 618,
+        "rat_steps": 0,
+        "orig_clauses": 1423,
+        "num_vars": 509,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 830,
+        "compile_wall_ms": 39.02,
+        "verify_wall_ms": 39.53,
+        "binwire_fn_hash_hex": "fdd3f39210ea8dd57ecc81daccec04236438a426e3746bb12df4221574a32cc8",
+        "receipt_blake3_hex": "a9d2a2a35e38c292275c92d9cbcdf149ca50c9174eb566e6299b0e1a356928d7",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:1f9c72d287164a366e59b80fcfe5efffe312472199ca2c8de05edbb0be609113",
+        "qualtran_py_blake3": "blake3:1a7b7a599d6581843a92f1de00cab508e6717eb9d4b030eb9aa94ebdced2928e",
+        "qasm3_blake3": "blake3:d59143e859b99277fdd7278f4389a9a5898c6a996ef00afe5ff14dd6c70efbce",
+        "receipt_blake3_hex": "6b9aebb8e64dc659826936d5d66541d32a426370899c63cafb12300c883a7035",
+        "binwire_fn_hash_hex": "fdd3f39210ea8dd57ecc81daccec04236438a426e3746bb12df4221574a32cc8"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 18,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 8,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 80,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_modular_np10",
+      "family": "test_nu_less_than_mu",
+      "variant": "modular",
+      "params": {
+        "n_p": 10
+      },
+      "function_name": "test_nu_less_than_mu_modular_np10",
+      "bloq_class_name": "TestNuLessThanMuModularNp10Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 43,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=10)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 30,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 120,
+        "toffoli_equiv": 30
+      },
+      "classical_spec_description": "Modular 3-comparator bounding-box test: (|nu_x|<mu_oh) && (|nu_y|<mu_oh) && (|nu_z|<mu_oh) for one-hot mu_oh=2^(mu-2) (n_p=10).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_modular_np10.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_modular_np10.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_modular_np10.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_modular_np10.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 1,
+        "ancilla_qubits": 130,
+        "total_qubits": 195,
+        "toffoli_count": 63,
+        "toffoli_depth": 25,
+        "cnot_count": 360,
+        "cnot_depth": 86,
+        "x_count": 36,
+        "total_t_count": 252,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 63,
+        "clifford": 396,
+        "total_t_count": 252,
+        "classical_vectors_verified": 406,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 146,
+        "rat_steps": 0,
+        "orig_clauses": 761,
+        "num_vars": 295,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 392,
+        "compile_wall_ms": 31.59,
+        "verify_wall_ms": 26.85,
+        "binwire_fn_hash_hex": "5242da74c806921b492ab9987d75145ff8bf00af42a3becd8cd55f8ed6f8585a",
+        "receipt_blake3_hex": "9b8b2f601a0198405e826395bf820077efb516d258c9810953efe51ad496d090",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:4d8ad82259c3a982d1c93ee436a2b8fbc05231de8a2f98fbbcdf417c6294ba6d",
+        "qualtran_py_blake3": "blake3:c9cc720dc934e29c3cc3945212be09ec50f9c2f3f04091126edbd2acbd731e8d",
+        "qasm3_blake3": "blake3:1a2ed0c8101036fd16895c59632a0345ecfc46202916d695aa6425143cb8b221",
+        "receipt_blake3_hex": "44b2f5133f7462cc75b0417a84821278821236d01673ce7b2ed21b7d79c8c6ce",
+        "binwire_fn_hash_hex": "5242da74c806921b492ab9987d75145ff8bf00af42a3becd8cd55f8ed6f8585a"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 36,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_fused_np10",
+      "family": "test_nu_less_than_mu",
+      "variant": "fused",
+      "params": {
+        "n_p": 10
+      },
+      "function_name": "test_nu_less_than_mu_fused_np10",
+      "bloq_class_name": "TestNuLessThanMuFusedNp10Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 43,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=10)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 30,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 120,
+        "toffoli_equiv": 30
+      },
+      "classical_spec_description": "Unrestricted power-of-2 bitwise-OR fusion: ((|nu_x| | |nu_y| | |nu_z|) < mu_oh) proved equivalent to 3-axis comparator for all one-hot mu_oh=2^(mu-2) (n_p=10).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_fused_np10.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_fused_np10.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_fused_np10.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_fused_np10.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 1,
+        "ancilla_qubits": 104,
+        "total_qubits": 169,
+        "toffoli_count": 59,
+        "toffoli_depth": 23,
+        "cnot_count": 203,
+        "cnot_depth": 76,
+        "x_count": 99,
+        "total_t_count": 236,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 59,
+        "clifford": 302,
+        "total_t_count": 236,
+        "classical_vectors_verified": 406,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 468,
+        "rat_steps": 0,
+        "orig_clauses": 1053,
+        "num_vars": 397,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 631,
+        "compile_wall_ms": 28.95,
+        "verify_wall_ms": 32.9,
+        "binwire_fn_hash_hex": "4b7c09cd1c2c4b4f160c3020ea874de8a7328ff48d57f7464e18cd1dbb96a39e",
+        "receipt_blake3_hex": "109bac7ff94c3e040a71822de0d34dbb35463709f4c0c8436f0c91a04d5e8353",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:cc965a51139fc1931183a36234ffa15f9ecf0c5e62acf9514c88c59dbc78aae0",
+        "qualtran_py_blake3": "blake3:10334e27ab952d766364a3cf3ec802bc7fb69d97c927612b91d35e395439c6a7",
+        "qasm3_blake3": "blake3:3b327ff0cadd04fdfb2bde7f230347b254a1081d1990a122af53f133b7f0402e",
+        "receipt_blake3_hex": "1b3519a1ee71b9aeaa1cfc4130c457a69f37078a630a71f627d41074e0dcbf13",
+        "binwire_fn_hash_hex": "4b7c09cd1c2c4b4f160c3020ea874de8a7328ff48d57f7464e18cd1dbb96a39e"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 11,
+        "mutants_tested": 11,
+        "total_mutants": 11,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 22,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_less_than_mu_box_np10",
+      "family": "test_nu_less_than_mu",
+      "variant": "box_xor_spine",
+      "params": {
+        "n_p": 10
+      },
+      "function_name": "test_nu_less_than_mu_box_np10",
+      "bloq_class_name": "TestNuLessThanMuBoxNp10Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 43,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuLessThanMu(num_bits_p=10)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 30,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 120,
+        "toffoli_equiv": 30
+      },
+      "classical_spec_description": "Su et al. Eq. (78) nested-box XOR-spine fusion under |nu_c| < 2*mu_oh: inlines all n_p=10 one-hot taps directly into the output register (5*n_p=50 Bennett Toffolis).",
+      "paths": {
+        "spec": "specs/test_nu_less_than_mu_box_np10.axiom",
+        "qualtran_py": "qualtran/test_nu_less_than_mu_box_np10.py",
+        "qasm3": "qasm3/test_nu_less_than_mu_box_np10.qasm",
+        "lrat_receipt": "receipts/test_nu_less_than_mu_box_np10.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 1,
+        "ancilla_qubits": 60,
+        "total_qubits": 125,
+        "toffoli_count": 50,
+        "toffoli_depth": 14,
+        "cnot_count": 80,
+        "cnot_depth": 4,
+        "x_count": 81,
+        "total_t_count": 200,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 50,
+        "clifford": 161,
+        "total_t_count": 200,
+        "classical_vectors_verified": 402,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 645,
+        "rat_steps": 0,
+        "orig_clauses": 1565,
+        "num_vars": 546,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 971,
+        "compile_wall_ms": 39.87,
+        "verify_wall_ms": 34.24,
+        "binwire_fn_hash_hex": "e92de9d45f6ab39966bd9b60dd6ab160f1e55be1bceaf28614d4edda0052a7dd",
+        "receipt_blake3_hex": "538d43002203dab0b476071b84a4be64b80b168d938cfb017f9d74e62434d914",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:c9a2eed22db19548ba60816bedf3d34d53fbd89c1b98af2d736a6f4ca3355c69",
+        "qualtran_py_blake3": "blake3:2abacaf499c630865d28cd1829231b9ee24d3cc5b1f254110f0c121987374775",
+        "qasm3_blake3": "blake3:bc55e36c6c1b975de00361c181b43185ca78a878eb9012f2fe4074a825496033",
+        "receipt_blake3_hex": "324c45a1c3354cf97534fdbf429c101bc8e70a6039bb558076e9b014fce17241",
+        "binwire_fn_hash_hex": "e92de9d45f6ab39966bd9b60dd6ab160f1e55be1bceaf28614d4edda0052a7dd"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 16,
+        "mutants_tested": 26,
+        "total_mutants": 26,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 10,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 90,
+        "note": null
+      }
+    },
+    {
+      "id": "sum_of_squares_3d_naive_np4",
+      "family": "sum_of_squares_3d",
+      "variant": "naive",
+      "params": {
+        "n_p": 4
+      },
+      "function_name": "sum_of_squares_3d_naive_np4",
+      "bloq_class_name": "SumOfSquares3dNaiveNp4Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 12,
+      "logical_output_qubits": 10,
+      "qualtran_target_bloq": "SumOfSquares(bitsize=4, k=3)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 43,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 172,
+        "toffoli_equiv": 43
+      },
+      "classical_spec_description": "Naive modular nu_x^2 + nu_y^2 + nu_z^2 for 4-bit unsigned components.",
+      "paths": {
+        "spec": "specs/sum_of_squares_3d_naive_np4.axiom",
+        "qualtran_py": "qualtran/sum_of_squares_3d_naive_np4.py",
+        "qasm3": "qasm3/sum_of_squares_3d_naive_np4.qasm",
+        "lrat_receipt": "receipts/sum_of_squares_3d_naive_np4.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 16,
+        "ancilla_qubits": 217,
+        "total_qubits": 281,
+        "toffoli_count": 133,
+        "toffoli_depth": 23,
+        "cnot_count": 621,
+        "cnot_depth": 75,
+        "x_count": 0,
+        "total_t_count": 532,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 133,
+        "clifford": 621,
+        "total_t_count": 532,
+        "classical_vectors_verified": 159,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 3892,
+        "rat_steps": 0,
+        "orig_clauses": 7271,
+        "num_vars": 2205,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 8235,
+        "compile_wall_ms": 82.81,
+        "verify_wall_ms": 84.71,
+        "binwire_fn_hash_hex": "591eca70be174b2c117dddf7d7eedcde1bd5602187ab181df3221f6cc45dd81a",
+        "receipt_blake3_hex": "d75d909f3c898f9e214ceadb03fed24b019188fa3aa73f7f98b693089ea3e404",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:da1dc9fd4075c50809898b2e4479421294ec157e5240b5d9af7f06c0f3b9be98",
+        "qualtran_py_blake3": "blake3:7dec249658051cae38fa597aa39e703cc256d21d2ab5482d35ff0dbfbeb95385",
+        "qasm3_blake3": "blake3:cd46927007373cd575ec4f022c9e8f3e0b7ca4ff3f8fe5d8d02c2025703ca83f",
+        "receipt_blake3_hex": "b365fc8b2316aca924fd0626070197d40293a6cd31d61754b2946708cb9e93ef",
+        "binwire_fn_hash_hex": "591eca70be174b2c117dddf7d7eedcde1bd5602187ab181df3221f6cc45dd81a"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 92,
+        "note": null
+      }
+    },
+    {
+      "id": "sum_of_squares_3d_fused_np4",
+      "family": "sum_of_squares_3d",
+      "variant": "fused",
+      "params": {
+        "n_p": 4
+      },
+      "function_name": "sum_of_squares_3d_fused_np4",
+      "bloq_class_name": "SumOfSquares3dFusedNp4Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 12,
+      "logical_output_qubits": 10,
+      "qualtran_target_bloq": "SumOfSquares(bitsize=4, k=3)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 43,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 172,
+        "toffoli_equiv": 43
+      },
+      "classical_spec_description": "Cross-dimension algebraic squaring + disjoint diagonal compression + 3:2 CSA SumOfSquares: nu_x^2 + nu_y^2 + nu_z^2 for 4-bit unsigned inputs.",
+      "paths": {
+        "spec": "specs/sum_of_squares_3d_fused_np4.axiom",
+        "qualtran_py": "qualtran/sum_of_squares_3d_fused_np4.py",
+        "qasm3": "qasm3/sum_of_squares_3d_fused_np4.qasm",
+        "lrat_receipt": "receipts/sum_of_squares_3d_fused_np4.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 16,
+        "ancilla_qubits": 128,
+        "total_qubits": 192,
+        "toffoli_count": 96,
+        "toffoli_depth": 21,
+        "cnot_count": 342,
+        "cnot_depth": 67,
+        "x_count": 0,
+        "total_t_count": 384,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 96,
+        "clifford": 342,
+        "total_t_count": 384,
+        "classical_vectors_verified": 159,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 15419,
+        "rat_steps": 0,
+        "orig_clauses": 13767,
+        "num_vars": 4384,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 47086,
+        "compile_wall_ms": 401.87,
+        "verify_wall_ms": 409.99,
+        "binwire_fn_hash_hex": "dd0068eaeb85299d91968ccce79f061be525393ce0f98ee9bc0f1dd875baeaa3",
+        "receipt_blake3_hex": "5e81e84ccbe73e26b457c1bbd636796edb82e582625529495d011cb5ee0823cd",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:8ba633538140f542ead0850bd934bb3b770d5b30db57d4e77c77f7e0279d7d0f",
+        "qualtran_py_blake3": "blake3:16557dc553c5d36710ca1f2df78ed2487efcbba0235c67d9c3957021702a746e",
+        "qasm3_blake3": "blake3:750a15b9111516f3b367cabeb6115565c8c9c36e23ca3b3196b5986dc61f1bd7",
+        "receipt_blake3_hex": "a7358bcc90d959522aa33b756cabe3e97e23f9c7a2ffcc28f4acc12a0eaf38ea",
+        "binwire_fn_hash_hex": "dd0068eaeb85299d91968ccce79f061be525393ce0f98ee9bc0f1dd875baeaa3"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 27,
+        "mutants_tested": 29,
+        "total_mutants": 29,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 2,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 1336,
+        "note": null
+      }
+    },
+    {
+      "id": "sum_of_squares_3d_naive_np5",
+      "family": "sum_of_squares_3d",
+      "variant": "naive",
+      "params": {
+        "n_p": 5
+      },
+      "function_name": "sum_of_squares_3d_naive_np5",
+      "bloq_class_name": "SumOfSquares3dNaiveNp5Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 15,
+      "logical_output_qubits": 12,
+      "qualtran_target_bloq": "SumOfSquares(bitsize=5, k=3)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 69,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 276,
+        "toffoli_equiv": 69
+      },
+      "classical_spec_description": "Naive modular nu_x^2 + nu_y^2 + nu_z^2 for 5-bit unsigned components.",
+      "paths": {
+        "spec": "specs/sum_of_squares_3d_naive_np5.axiom",
+        "qualtran_py": "qualtran/sum_of_squares_3d_naive_np5.py",
+        "qasm3": "qasm3/sum_of_squares_3d_naive_np5.qasm",
+        "lrat_receipt": "receipts/sum_of_squares_3d_naive_np5.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 16,
+        "ancilla_qubits": 358,
+        "total_qubits": 422,
+        "toffoli_count": 213,
+        "toffoli_depth": 29,
+        "cnot_count": 1029,
+        "cnot_depth": 97,
+        "x_count": 0,
+        "total_t_count": 852,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 213,
+        "clifford": 1029,
+        "total_t_count": 852,
+        "classical_vectors_verified": 159,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 14924,
+        "rat_steps": 0,
+        "orig_clauses": 7503,
+        "num_vars": 2273,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 34521,
+        "compile_wall_ms": 345.62,
+        "verify_wall_ms": 352.2,
+        "binwire_fn_hash_hex": "faa9905a08c1c37b4d11e089611a723aac8d199c863d36ab600918f6d4c8f1ee",
+        "receipt_blake3_hex": "b138cd7a1922441e38eab13818c9dec43385d8ad85a468ef72bc7340ef409ab0",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:a26a963ef054e2ce989a6bfdff9d34d01ac556cf5bbd5f02cfee2d7fb77890cb",
+        "qualtran_py_blake3": "blake3:193459701ba1606646d2c8edea76494b324fe58e322f010af54e2b2c5a3da507",
+        "qasm3_blake3": "blake3:4ff625c16b44a6f0abee30a72d293403b010f68971d78275277d1575ba3d9697",
+        "receipt_blake3_hex": "3c31a719754d1f44636f4c6d3d9429a80a1492d3f5df763e83d89ca227c67559",
+        "binwire_fn_hash_hex": "faa9905a08c1c37b4d11e089611a723aac8d199c863d36ab600918f6d4c8f1ee"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 190,
+        "note": null
+      }
+    },
+    {
+      "id": "sum_of_squares_3d_fused_np5",
+      "family": "sum_of_squares_3d",
+      "variant": "fused",
+      "params": {
+        "n_p": 5
+      },
+      "function_name": "sum_of_squares_3d_fused_np5",
+      "bloq_class_name": "SumOfSquares3dFusedNp5Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 15,
+      "logical_output_qubits": 12,
+      "qualtran_target_bloq": "SumOfSquares(bitsize=5, k=3)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 69,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 276,
+        "toffoli_equiv": 69
+      },
+      "classical_spec_description": "Cross-dimension algebraic squaring + disjoint diagonal compression + 3:2 CSA SumOfSquares: nu_x^2 + nu_y^2 + nu_z^2 for 5-bit unsigned inputs.",
+      "paths": {
+        "spec": "specs/sum_of_squares_3d_fused_np5.axiom",
+        "qualtran_py": "qualtran/sum_of_squares_3d_fused_np5.py",
+        "qasm3": "qasm3/sum_of_squares_3d_fused_np5.qasm",
+        "lrat_receipt": "receipts/sum_of_squares_3d_fused_np5.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 16,
+        "ancilla_qubits": 203,
+        "total_qubits": 267,
+        "toffoli_count": 146,
+        "toffoli_depth": 27,
+        "cnot_count": 546,
+        "cnot_depth": 87,
+        "x_count": 0,
+        "total_t_count": 584,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 146,
+        "clifford": 546,
+        "total_t_count": 584,
+        "classical_vectors_verified": 159,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 79920,
+        "rat_steps": 0,
+        "orig_clauses": 17478,
+        "num_vars": 5641,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 253994,
+        "compile_wall_ms": 2432.39,
+        "verify_wall_ms": 2488.05,
+        "binwire_fn_hash_hex": "b36bac36594d60a0549b082e901a9c03b81eb374f9660380fc8bbb11e5c9bbcc",
+        "receipt_blake3_hex": "d3d1e7f88bdef39a00bdef953757ff51deacf31b2b1ed63d6bff3eb3fe1379da",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:9de131844ebcc06dbb2c18bcafc65dfce72459a8652fc84db9427184538f1956",
+        "qualtran_py_blake3": "blake3:5ccaf43c6ed0101054cb5e9558795e34d3377bd843d0ad068c421979363cf411",
+        "qasm3_blake3": "blake3:e1c44c785c82d78e95e695e00b731eea94caf92614a2193ecf66d8ecaeffe057",
+        "receipt_blake3_hex": "5fb0b15b1b387be654b67648309e4354a6c1fcca46604274c90a80d7142b74a6",
+        "binwire_fn_hash_hex": "b36bac36594d60a0549b082e901a9c03b81eb374f9660380fc8bbb11e5c9bbcc"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 27,
+        "mutants_tested": 29,
+        "total_mutants": 29,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 2,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 2443,
+        "note": null
+      }
+    },
+    {
+      "id": "sum_of_squares_3d_naive_np6",
+      "family": "sum_of_squares_3d",
+      "variant": "naive",
+      "params": {
+        "n_p": 6
+      },
+      "function_name": "sum_of_squares_3d_naive_np6",
+      "bloq_class_name": "SumOfSquares3dNaiveNp6Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 18,
+      "logical_output_qubits": 14,
+      "qualtran_target_bloq": "SumOfSquares(bitsize=6, k=3)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 101,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 404,
+        "toffoli_equiv": 101
+      },
+      "classical_spec_description": "Naive modular nu_x^2 + nu_y^2 + nu_z^2 for 6-bit unsigned components.",
+      "paths": {
+        "spec": "specs/sum_of_squares_3d_naive_np6.axiom",
+        "qualtran_py": "qualtran/sum_of_squares_3d_naive_np6.py",
+        "qasm3": "qasm3/sum_of_squares_3d_naive_np6.qasm",
+        "lrat_receipt": "receipts/sum_of_squares_3d_naive_np6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 16,
+        "ancilla_qubits": 532,
+        "total_qubits": 596,
+        "toffoli_count": 311,
+        "toffoli_depth": 35,
+        "cnot_count": 1533,
+        "cnot_depth": 119,
+        "x_count": 0,
+        "total_t_count": 1244,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 311,
+        "clifford": 1533,
+        "total_t_count": 1244,
+        "classical_vectors_verified": 159,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 31368,
+        "rat_steps": 0,
+        "orig_clauses": 7786,
+        "num_vars": 2356,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 67318,
+        "compile_wall_ms": 745.58,
+        "verify_wall_ms": 738.27,
+        "binwire_fn_hash_hex": "baf07f6dd9d52c7f93e881e426bed14df122892330b4dcb40fca80392b675a43",
+        "receipt_blake3_hex": "b9c9dcdcb22ac62c9e4774b0c3343cb33958bd5a1d619cbca81afa877ffcd4fd",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:bf32ae06883897deb5f23a1c0c2abc1b0bafcb8af433b956aa4a701a50754a34",
+        "qualtran_py_blake3": "blake3:a93128f0b02c2a1dae458781728e1d357b08a2592157f0d5ce8b03b08f24a5d0",
+        "qasm3_blake3": "blake3:eefb1d8a8960719daa8ab330e5db171d78f2df985d7876aae413a8e9f27958e2",
+        "receipt_blake3_hex": "1a240db6a843a9f15ef60f4635916e9f175edb05231e6fedfc76128e84f9e6ee",
+        "binwire_fn_hash_hex": "baf07f6dd9d52c7f93e881e426bed14df122892330b4dcb40fca80392b675a43"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 107,
+        "note": null
+      }
+    },
+    {
+      "id": "sum_of_squares_3d_fused_np6",
+      "family": "sum_of_squares_3d",
+      "variant": "fused",
+      "params": {
+        "n_p": 6
+      },
+      "function_name": "sum_of_squares_3d_fused_np6",
+      "bloq_class_name": "SumOfSquares3dFusedNp6Bloq",
+      "parameter_names": [
+        "nu_x",
+        "nu_y",
+        "nu_z"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 18,
+      "logical_output_qubits": 14,
+      "qualtran_target_bloq": "SumOfSquares(bitsize=6, k=3)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 101,
+        "and_bloq": 0,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 0,
+        "rotation": 0,
+        "measurement": 0,
+        "total_t_count": 404,
+        "toffoli_equiv": 101
+      },
+      "classical_spec_description": "Cross-dimension algebraic squaring + disjoint diagonal compression + 3:2 CSA SumOfSquares: nu_x^2 + nu_y^2 + nu_z^2 for 6-bit unsigned inputs.",
+      "paths": {
+        "spec": "specs/sum_of_squares_3d_fused_np6.axiom",
+        "qualtran_py": "qualtran/sum_of_squares_3d_fused_np6.py",
+        "qasm3": "qasm3/sum_of_squares_3d_fused_np6.qasm",
+        "lrat_receipt": "receipts/sum_of_squares_3d_fused_np6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 48,
+        "output_qubits": 16,
+        "ancilla_qubits": 312,
+        "total_qubits": 376,
+        "toffoli_count": 226,
+        "toffoli_depth": 33,
+        "cnot_count": 827,
+        "cnot_depth": 105,
+        "x_count": 0,
+        "total_t_count": 904,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 226,
+        "clifford": 827,
+        "total_t_count": 904,
+        "classical_vectors_verified": 159,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 550556,
+        "rat_steps": 0,
+        "orig_clauses": 22146,
+        "num_vars": 7186,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 2525424,
+        "compile_wall_ms": 28898.57,
+        "verify_wall_ms": 28784.61,
+        "binwire_fn_hash_hex": "3e4212be7d70bba263b9dde955e9bc30aeefcf131b5572a433af841c8e1fbaac",
+        "receipt_blake3_hex": "be39241b51127c4cc6ad571f2beb0de3103f752e23e0917e31714a74041b085e",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:20496114186cd868e7c86c1e37d27d5824757ae1c07b3af23e36f03418375fcb",
+        "qualtran_py_blake3": "blake3:43f318dca0c5f87cd371848f314c312ebd9481c061682fc0d4fd4650479f272a",
+        "qasm3_blake3": "blake3:95958823768ca73d94e580bf891ccf3aec83102e9db8b8662b09cf383ae1ba11",
+        "receipt_blake3_hex": "22806bca7dac84cc7e5d09b795032e786e37c1a1b70169f1d66e94dda8c632d1",
+        "binwire_fn_hash_hex": "3e4212be7d70bba263b9dde955e9bc30aeefcf131b5572a433af841c8e1fbaac"
+      },
+      "axiom_spec_mut": {
+        "verdict": "SMT_ERROR",
+        "z3_verified": false,
+        "killed_mutants": 0,
+        "mutants_tested": 0,
+        "total_mutants": 0,
+        "surviving_mutants": null,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": null,
+        "budget_exhausted": false,
+        "elapsed_ms": 0,
+        "note": "Z3 Tier-1 QF_BV nonlinear multiplication exceeded timeout; circuit is certified by zero-trust CaDiCaL BV-LRAT against an exact equality postcondition."
+      }
+    },
+    {
+      "id": "test_nu_inequality_modular_p3_m6",
+      "family": "test_nu_inequality",
+      "variant": "modular",
+      "params": {
+        "n_p": 3,
+        "n_m": 6
+      },
+      "function_name": "test_nu_inequality_modular_p3_m6",
+      "bloq_class_name": "TestNuInequalityModularP3M6Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z",
+        "m",
+        "flag_mu",
+        "flag_zero",
+        "flag_lt"
+      ],
+      "input_widths": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        1,
+        1,
+        1
+      ],
+      "logical_input_qubits": 21,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuInequality(num_bits_p=3, num_bits_m=6)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 114,
+        "and_bloq": 13,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 127,
+        "rotation": 0,
+        "measurement": 13,
+        "total_t_count": 508,
+        "toffoli_equiv": 127
+      },
+      "classical_spec_description": "Modular TestNuInequality: schoolbook SumOfSquares + Product + (mu_oh^2<<6) + full comparator + 3-flag conjunction (n_p=3, n_m=6).",
+      "paths": {
+        "spec": "specs/test_nu_inequality_modular_p3_m6.axiom",
+        "qualtran_py": "qualtran/test_nu_inequality_modular_p3_m6.py",
+        "qasm3": "qasm3/test_nu_inequality_modular_p3_m6.qasm",
+        "lrat_receipt": "receipts/test_nu_inequality_modular_p3_m6.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 163,
+        "output_qubits": 1,
+        "ancilla_qubits": 401,
+        "total_qubits": 565,
+        "toffoli_count": 283,
+        "toffoli_depth": 39,
+        "cnot_count": 1022,
+        "cnot_depth": 150,
+        "x_count": 18,
+        "total_t_count": 1132,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 283,
+        "clifford": 1040,
+        "total_t_count": 1132,
+        "classical_vectors_verified": 198,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 19145,
+        "rat_steps": 0,
+        "orig_clauses": 51208,
+        "num_vars": 15481,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 42139,
+        "compile_wall_ms": 241.43,
+        "verify_wall_ms": 249.3,
+        "binwire_fn_hash_hex": "0c4091fcab29330028e203aae5da04c990cf0ac73d8d1121c701901a303d7b7d",
+        "receipt_blake3_hex": "d33c9d35dd00d1260e5333771cf5e288cfb50fe052bc81778614657d41065868",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:cb08f0eb6fe7d06922e55624742d6fa3ffbae43d9819cd3ae0d9736b48180d1c",
+        "qualtran_py_blake3": "blake3:c9222edda281e2c55893edadf36ef8b540547e7d0e2250075ae9128935dcfdf9",
+        "qasm3_blake3": "blake3:988623ec5b0ab524e5fc324d07c2973cbe303116355faf202bac6e6ac376b3b7",
+        "receipt_blake3_hex": "e625856e24255f57a99efd875d2d9d7ad93d6c9b51603a6cfda70cf4bf2362a6",
+        "binwire_fn_hash_hex": "0c4091fcab29330028e203aae5da04c990cf0ac73d8d1121c701901a303d7b7d"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 29,
+        "mutants_tested": 29,
+        "total_mutants": 29,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 1558,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_inequality_fused_p3_m6",
+      "family": "test_nu_inequality",
+      "variant": "fused",
+      "params": {
+        "n_p": 3,
+        "n_m": 6
+      },
+      "function_name": "test_nu_inequality_fused_p3_m6",
+      "bloq_class_name": "TestNuInequalityFusedP3M6Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z",
+        "m",
+        "flag_mu",
+        "flag_zero",
+        "flag_lt"
+      ],
+      "input_widths": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        1,
+        1,
+        1
+      ],
+      "logical_input_qubits": 21,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuInequality(num_bits_p=3, num_bits_m=6)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 114,
+        "and_bloq": 13,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 127,
+        "rotation": 0,
+        "measurement": 13,
+        "total_t_count": 508,
+        "toffoli_equiv": 127
+      },
+      "classical_spec_description": "Cross-bloq fused TestNuInequality: Dadda 3D SumOfSquares + zero-AND one-hot bit-spread mu_sq + right-shifted comparator ((sos*m)>>6) < mu_sq with dead low-bit sum pruning (n_p=3, n_m=6).",
+      "paths": {
+        "spec": "specs/test_nu_inequality_fused_p3_m6.axiom",
+        "qualtran_py": "qualtran/test_nu_inequality_fused_p3_m6.py",
+        "qasm3": "qasm3/test_nu_inequality_fused_p3_m6.qasm",
+        "lrat_receipt": "receipts/test_nu_inequality_fused_p3_m6.lrat.json",
+        "helper_lrat_receipts": [
+          "receipts/test_nu_inequality_fused_p3_m6__sos_dadda_p3.lrat.json"
+        ]
+      },
+      "metrics": {
+        "input_qubits": 163,
+        "output_qubits": 1,
+        "ancilla_qubits": 329,
+        "total_qubits": 493,
+        "toffoli_count": 241,
+        "toffoli_depth": 35,
+        "cnot_count": 818,
+        "cnot_depth": 148,
+        "x_count": 18,
+        "total_t_count": 964,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 241,
+        "clifford": 836,
+        "total_t_count": 964,
+        "classical_vectors_verified": 198,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 2,
+        "rup_steps": 22201,
+        "rat_steps": 0,
+        "orig_clauses": 59478,
+        "num_vars": 18289,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 45811,
+        "compile_wall_ms": 270.12,
+        "verify_wall_ms": 268.07,
+        "binwire_fn_hash_hex": "351e30f16c5dbfba5d73ed96ebad06c19836cc9bb6c6278175d868dd33bdd3d4",
+        "receipt_blake3_hex": "93e2f92a7fc39465ebca4be4e92f426830f62d35c8d4fa94097513075a860e72",
+        "helper_certifications": [
+          {
+            "function": "sos_dadda_p3",
+            "receipt": "receipts/test_nu_inequality_fused_p3_m6__sos_dadda_p3.lrat.json",
+            "verdict": "VERIFIED_LRAT",
+            "hash_verified": true,
+            "receipt_checked": true,
+            "obligations_certified": 1,
+            "rup_steps": 12614,
+            "rat_steps": 0,
+            "tcb_verify_latency_us": 22438,
+            "verify_wall_ms": 113.49,
+            "receipt_blake3_hex": "d6c938efbc0fc4c2ee203077ec29bea3da9482677a251b6c680fdf2d4b24143f"
+          }
+        ]
+      },
+      "digests": {
+        "source_blake3": "blake3:4682f5261a1f81749e500c29db99d3026269583df6ab31d3b42b6c6f7e07effa",
+        "qualtran_py_blake3": "blake3:ff5b2757223cd7dc55190ce373b66d93873667bc3c543b16963bd2e93bcf01d1",
+        "qasm3_blake3": "blake3:8f24ddcfa42ce5e96b42a29f63b1ef459b369418c99dd6151249ab71c0070e02",
+        "receipt_blake3_hex": "839dcd893546c5478d75e63379f4a75610018b65098bba09af75ebf4a72da916",
+        "binwire_fn_hash_hex": "351e30f16c5dbfba5d73ed96ebad06c19836cc9bb6c6278175d868dd33bdd3d4"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 27,
+        "mutants_tested": 29,
+        "total_mutants": 29,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 2,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 1378,
+        "note": null
+      }
+    },
+    {
+      "id": "test_nu_inequality_modular_p4_m8",
+      "family": "test_nu_inequality",
+      "variant": "modular",
+      "params": {
+        "n_p": 4,
+        "n_m": 8
+      },
+      "function_name": "test_nu_inequality_modular_p4_m8",
+      "bloq_class_name": "TestNuInequalityModularP4M8Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z",
+        "m",
+        "flag_mu",
+        "flag_zero",
+        "flag_lt"
+      ],
+      "input_widths": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        1,
+        1,
+        1
+      ],
+      "logical_input_qubits": 27,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuInequality(num_bits_p=4, num_bits_m=8)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 196,
+        "and_bloq": 17,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 171,
+        "rotation": 0,
+        "measurement": 17,
+        "total_t_count": 852,
+        "toffoli_equiv": 213
+      },
+      "classical_spec_description": "Modular TestNuInequality: schoolbook SumOfSquares + Product + (mu_oh^2<<8) + full comparator + 3-flag conjunction (n_p=4, n_m=8).",
+      "paths": {
+        "spec": "specs/test_nu_inequality_modular_p4_m8.axiom",
+        "qualtran_py": "qualtran/test_nu_inequality_modular_p4_m8.py",
+        "qasm3": "qasm3/test_nu_inequality_modular_p4_m8.qasm",
+        "lrat_receipt": "receipts/test_nu_inequality_modular_p4_m8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 163,
+        "output_qubits": 1,
+        "ancilla_qubits": 725,
+        "total_qubits": 889,
+        "toffoli_count": 491,
+        "toffoli_depth": 49,
+        "cnot_count": 1898,
+        "cnot_depth": 202,
+        "x_count": 22,
+        "total_t_count": 1964,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 491,
+        "clifford": 1920,
+        "total_t_count": 1964,
+        "classical_vectors_verified": 210,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 43836,
+        "rat_steps": 0,
+        "orig_clauses": 52418,
+        "num_vars": 15841,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 105294,
+        "compile_wall_ms": 842.83,
+        "verify_wall_ms": 847.4,
+        "binwire_fn_hash_hex": "deb7f1544d38f163ed9b4f17d081b20d79749c4808c84f937079ab5ef63bb853",
+        "receipt_blake3_hex": "6506a883b212fd19abb021c1352c3a76cea4624138ee62b9d1f5efd6e033db19",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:af0ac64a82e1dfe0aa13a730049f28b88c1a9356c917b3c27678f13594951b88",
+        "qualtran_py_blake3": "blake3:37b35fa0358ddedaff17f17ea65dc1e74f125b7ce4784a9d1499609aa417c670",
+        "qasm3_blake3": "blake3:0b63748e6cdb32d74b4443c76b87521fdcb7a29ac26681fb713f83c0056f770f",
+        "receipt_blake3_hex": "82fb548e9ecbed9286ae02a477f6b6ae8f2ff78031efcc5bd783660649dd3a74",
+        "binwire_fn_hash_hex": "deb7f1544d38f163ed9b4f17d081b20d79749c4808c84f937079ab5ef63bb853"
+      },
+      "axiom_spec_mut": {
+        "verdict": "SMT_ERROR",
+        "z3_verified": false,
+        "killed_mutants": 0,
+        "mutants_tested": 0,
+        "total_mutants": 0,
+        "surviving_mutants": null,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": null,
+        "budget_exhausted": false,
+        "elapsed_ms": 0,
+        "note": "Z3 Tier-1 QF_BV nonlinear multiplication exceeded timeout; circuit is certified by zero-trust CaDiCaL BV-LRAT against an exact equality postcondition."
+      }
+    },
+    {
+      "id": "test_nu_inequality_fused_p4_m8",
+      "family": "test_nu_inequality",
+      "variant": "fused",
+      "params": {
+        "n_p": 4,
+        "n_m": 8
+      },
+      "function_name": "test_nu_inequality_fused_p4_m8",
+      "bloq_class_name": "TestNuInequalityFusedP4M8Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z",
+        "m",
+        "flag_mu",
+        "flag_zero",
+        "flag_lt"
+      ],
+      "input_widths": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        1,
+        1,
+        1
+      ],
+      "logical_input_qubits": 27,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuInequality(num_bits_p=4, num_bits_m=8)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 196,
+        "and_bloq": 17,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 171,
+        "rotation": 0,
+        "measurement": 17,
+        "total_t_count": 852,
+        "toffoli_equiv": 213
+      },
+      "classical_spec_description": "Cross-bloq fused TestNuInequality: Dadda 3D SumOfSquares + zero-AND one-hot bit-spread mu_sq + right-shifted comparator ((sos*m)>>8) < mu_sq with dead low-bit sum pruning (n_p=4, n_m=8).",
+      "paths": {
+        "spec": "specs/test_nu_inequality_fused_p4_m8.axiom",
+        "qualtran_py": "qualtran/test_nu_inequality_fused_p4_m8.py",
+        "qasm3": "qasm3/test_nu_inequality_fused_p4_m8.qasm",
+        "lrat_receipt": "receipts/test_nu_inequality_fused_p4_m8.lrat.json",
+        "helper_lrat_receipts": [
+          "receipts/test_nu_inequality_fused_p4_m8__sos_dadda_p4.lrat.json"
+        ]
+      },
+      "metrics": {
+        "input_qubits": 163,
+        "output_qubits": 1,
+        "ancilla_qubits": 629,
+        "total_qubits": 793,
+        "toffoli_count": 453,
+        "toffoli_depth": 47,
+        "cnot_count": 1588,
+        "cnot_depth": 200,
+        "x_count": 24,
+        "total_t_count": 1812,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 453,
+        "clifford": 1612,
+        "total_t_count": 1812,
+        "classical_vectors_verified": 210,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 2,
+        "rup_steps": 64330,
+        "rat_steps": 0,
+        "orig_clauses": 66967,
+        "num_vars": 20749,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 159592,
+        "compile_wall_ms": 1322.79,
+        "verify_wall_ms": 1324.8,
+        "binwire_fn_hash_hex": "c3f03a81e23e3b2c90cfb4f11f97ec6b0f6ba6e765e68647ed9b569f85e7cbe5",
+        "receipt_blake3_hex": "0905d30b69569044ec66a518fe04547a814d019e7ffb8a2a4c402cb3605aa91c",
+        "helper_certifications": [
+          {
+            "function": "sos_dadda_p4",
+            "receipt": "receipts/test_nu_inequality_fused_p4_m8__sos_dadda_p4.lrat.json",
+            "verdict": "VERIFIED_LRAT",
+            "hash_verified": true,
+            "receipt_checked": true,
+            "obligations_certified": 1,
+            "rup_steps": 29020,
+            "rat_steps": 0,
+            "tcb_verify_latency_us": 67650,
+            "verify_wall_ms": 484.47,
+            "receipt_blake3_hex": "a891468abcf449cbaed5dabbec9c5a1a89807ac02ac675db5000a8a8545bdf18"
+          }
+        ]
+      },
+      "digests": {
+        "source_blake3": "blake3:159b5b399e3201619fcaa8a52b406363561c0cb7c8b90df4592530804b83a1d1",
+        "qualtran_py_blake3": "blake3:453384dfa0c4d44ce80c30c3341e047fea74c4b0168346b084a6ca50a9ae224c",
+        "qasm3_blake3": "blake3:a2d704a7073ad965765fcf9883113cdff926f10987fbf0b53f8bc745fe464a8d",
+        "receipt_blake3_hex": "072e39cd4d9a0feabb7d2cd90570a606de199b9a3f6d257737b345ff8cf1a313",
+        "binwire_fn_hash_hex": "c3f03a81e23e3b2c90cfb4f11f97ec6b0f6ba6e765e68647ed9b569f85e7cbe5"
+      },
+      "axiom_spec_mut": {
+        "verdict": "SMT_ERROR",
+        "z3_verified": false,
+        "killed_mutants": 0,
+        "mutants_tested": 0,
+        "total_mutants": 0,
+        "surviving_mutants": null,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": null,
+        "budget_exhausted": false,
+        "elapsed_ms": 0,
+        "note": "Z3 Tier-1 QF_BV nonlinear multiplication exceeded timeout; circuit is certified by zero-trust CaDiCaL BV-LRAT against an exact equality postcondition."
+      }
+    },
+    {
+      "id": "test_nu_inequality_modular_p5_m10",
+      "family": "test_nu_inequality",
+      "variant": "modular",
+      "params": {
+        "n_p": 5,
+        "n_m": 10
+      },
+      "function_name": "test_nu_inequality_modular_p5_m10",
+      "bloq_class_name": "TestNuInequalityModularP5M10Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z",
+        "m",
+        "flag_mu",
+        "flag_zero",
+        "flag_lt"
+      ],
+      "input_widths": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        1,
+        1,
+        1
+      ],
+      "logical_input_qubits": 33,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuInequality(num_bits_p=5, num_bits_m=10)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 300,
+        "and_bloq": 21,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 215,
+        "rotation": 0,
+        "measurement": 21,
+        "total_t_count": 1284,
+        "toffoli_equiv": 321
+      },
+      "classical_spec_description": "Modular TestNuInequality: schoolbook SumOfSquares + Product + (mu_oh^2<<10) + full comparator + 3-flag conjunction (n_p=5, n_m=10).",
+      "paths": {
+        "spec": "specs/test_nu_inequality_modular_p5_m10.axiom",
+        "qualtran_py": "qualtran/test_nu_inequality_modular_p5_m10.py",
+        "qasm3": "qasm3/test_nu_inequality_modular_p5_m10.qasm",
+        "lrat_receipt": "receipts/test_nu_inequality_modular_p5_m10.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 163,
+        "output_qubits": 1,
+        "ancilla_qubits": 1141,
+        "total_qubits": 1305,
+        "toffoli_count": 755,
+        "toffoli_depth": 59,
+        "cnot_count": 3030,
+        "cnot_depth": 252,
+        "x_count": 26,
+        "total_t_count": 3020,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 755,
+        "clifford": 3056,
+        "total_t_count": 3020,
+        "classical_vectors_verified": 222,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 90530,
+        "rat_steps": 0,
+        "orig_clauses": 53616,
+        "num_vars": 16197,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 272443,
+        "compile_wall_ms": 2481.93,
+        "verify_wall_ms": 2434.52,
+        "binwire_fn_hash_hex": "ada89f48d57d4e9404c570b4dff2c23b8710652e34b5f485ff0dfed9cde630fa",
+        "receipt_blake3_hex": "6f5f80ef05247ceb55f80d413f0bff2d5f05f1abbc295494fcb3fca41f62d560",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:c00f3a12a17643ae011866e6317e167f8e72ce8785577a739bd60c797968bdec",
+        "qualtran_py_blake3": "blake3:cf70ac5117cf56b78df1e95c11c426240f1e1d67604538f1002a697fdee59ca1",
+        "qasm3_blake3": "blake3:13cdf739f134dc2af24052922534e08a5c95e9fdc6cb05000b78d5c02c3723ac",
+        "receipt_blake3_hex": "d98e03ea659aeaa7835273eac9b95c6a8ab1a5b7fcca648010b66ed22c895a9d",
+        "binwire_fn_hash_hex": "ada89f48d57d4e9404c570b4dff2c23b8710652e34b5f485ff0dfed9cde630fa"
+      },
+      "axiom_spec_mut": {
+        "verdict": "SMT_ERROR",
+        "z3_verified": false,
+        "killed_mutants": 0,
+        "mutants_tested": 0,
+        "total_mutants": 0,
+        "surviving_mutants": null,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": null,
+        "budget_exhausted": false,
+        "elapsed_ms": 0,
+        "note": "Z3 Tier-1 QF_BV nonlinear multiplication exceeded timeout; circuit is certified by zero-trust CaDiCaL BV-LRAT against an exact equality postcondition."
+      }
+    },
+    {
+      "id": "test_nu_inequality_fused_p5_m10",
+      "family": "test_nu_inequality",
+      "variant": "fused",
+      "params": {
+        "n_p": 5,
+        "n_m": 10
+      },
+      "function_name": "test_nu_inequality_fused_p5_m10",
+      "bloq_class_name": "TestNuInequalityFusedP5M10Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z",
+        "m",
+        "flag_mu",
+        "flag_zero",
+        "flag_lt"
+      ],
+      "input_widths": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        1,
+        1,
+        1
+      ],
+      "logical_input_qubits": 33,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuInequality(num_bits_p=5, num_bits_m=10)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 300,
+        "and_bloq": 21,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 215,
+        "rotation": 0,
+        "measurement": 21,
+        "total_t_count": 1284,
+        "toffoli_equiv": 321
+      },
+      "classical_spec_description": "Cross-bloq fused TestNuInequality: Dadda 3D SumOfSquares + zero-AND one-hot bit-spread mu_sq + right-shifted comparator ((sos*m)>>10) < mu_sq with dead low-bit sum pruning (n_p=5, n_m=10).",
+      "paths": {
+        "spec": "specs/test_nu_inequality_fused_p5_m10.axiom",
+        "qualtran_py": "qualtran/test_nu_inequality_fused_p5_m10.py",
+        "qasm3": "qasm3/test_nu_inequality_fused_p5_m10.qasm",
+        "lrat_receipt": "receipts/test_nu_inequality_fused_p5_m10.lrat.json",
+        "helper_lrat_receipts": [
+          "receipts/test_nu_inequality_fused_p5_m10__sos_dadda_p5.lrat.json"
+        ]
+      },
+      "metrics": {
+        "input_qubits": 163,
+        "output_qubits": 1,
+        "ancilla_qubits": 949,
+        "total_qubits": 1113,
+        "toffoli_count": 671,
+        "toffoli_depth": 57,
+        "cnot_count": 2428,
+        "cnot_depth": 244,
+        "x_count": 28,
+        "total_t_count": 2684,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 671,
+        "clifford": 2456,
+        "total_t_count": 2684,
+        "classical_vectors_verified": 222,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 2,
+        "rup_steps": 102752,
+        "rat_steps": 0,
+        "orig_clauses": 75447,
+        "num_vars": 23572,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 306049,
+        "compile_wall_ms": 2765.21,
+        "verify_wall_ms": 2763.1,
+        "binwire_fn_hash_hex": "ebaf6bbc593afb76584bfe9b8ad6e84b6668b5cc9bdfc9f3c18f516b1939dbb2",
+        "receipt_blake3_hex": "a7d40cf0a3f7e33d8d3cf11d24f56cdf0fdc25eec00dd2fcee3be89e76f3a734",
+        "helper_certifications": [
+          {
+            "function": "sos_dadda_p5",
+            "receipt": "receipts/test_nu_inequality_fused_p5_m10__sos_dadda_p5.lrat.json",
+            "verdict": "VERIFIED_LRAT",
+            "hash_verified": true,
+            "receipt_checked": true,
+            "obligations_certified": 1,
+            "rup_steps": 96954,
+            "rat_steps": 0,
+            "tcb_verify_latency_us": 323081,
+            "verify_wall_ms": 2963.86,
+            "receipt_blake3_hex": "fdd02c1ccf0359fdcdaad6e60324957c4bf03f7cd932e39471ccf30ad27ccd8b"
+          }
+        ]
+      },
+      "digests": {
+        "source_blake3": "blake3:8268aad60b72f3c35f218959a624b8c5bdddd1fd52eb08f9069f4a50ef61a83b",
+        "qualtran_py_blake3": "blake3:64f2d2b193eec3714c767d1784882140351917e6376845dfcc09a9a03ef91c54",
+        "qasm3_blake3": "blake3:c8594206e911d74d2b595ef207448c024602c422da18fbe96c286afd55223a76",
+        "receipt_blake3_hex": "00bae51b19217fe36a868276462c409b9c623b8ca5717bc718d9c5a70d0ffc47",
+        "binwire_fn_hash_hex": "ebaf6bbc593afb76584bfe9b8ad6e84b6668b5cc9bdfc9f3c18f516b1939dbb2"
+      },
+      "axiom_spec_mut": {
+        "verdict": "SMT_ERROR",
+        "z3_verified": false,
+        "killed_mutants": 0,
+        "mutants_tested": 0,
+        "total_mutants": 0,
+        "surviving_mutants": null,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": null,
+        "budget_exhausted": false,
+        "elapsed_ms": 0,
+        "note": "Z3 Tier-1 QF_BV nonlinear multiplication exceeded timeout; circuit is certified by zero-trust CaDiCaL BV-LRAT against an exact equality postcondition."
+      }
+    },
+    {
+      "id": "test_nu_inequality_modular_p6_m12",
+      "family": "test_nu_inequality",
+      "variant": "modular",
+      "params": {
+        "n_p": 6,
+        "n_m": 12
+      },
+      "function_name": "test_nu_inequality_modular_p6_m12",
+      "bloq_class_name": "TestNuInequalityModularP6M12Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z",
+        "m",
+        "flag_mu",
+        "flag_zero",
+        "flag_lt"
+      ],
+      "input_widths": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        1,
+        1,
+        1
+      ],
+      "logical_input_qubits": 39,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuInequality(num_bits_p=6, num_bits_m=12)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 426,
+        "and_bloq": 25,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 259,
+        "rotation": 0,
+        "measurement": 25,
+        "total_t_count": 1804,
+        "toffoli_equiv": 451
+      },
+      "classical_spec_description": "Modular TestNuInequality: schoolbook SumOfSquares + Product + (mu_oh^2<<12) + full comparator + 3-flag conjunction (n_p=6, n_m=12).",
+      "paths": {
+        "spec": "specs/test_nu_inequality_modular_p6_m12.axiom",
+        "qualtran_py": "qualtran/test_nu_inequality_modular_p6_m12.py",
+        "qasm3": "qasm3/test_nu_inequality_modular_p6_m12.qasm",
+        "lrat_receipt": "receipts/test_nu_inequality_modular_p6_m12.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 163,
+        "output_qubits": 1,
+        "ancilla_qubits": 1649,
+        "total_qubits": 1813,
+        "toffoli_count": 1075,
+        "toffoli_depth": 69,
+        "cnot_count": 4418,
+        "cnot_depth": 302,
+        "x_count": 30,
+        "total_t_count": 4300,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 1075,
+        "clifford": 4448,
+        "total_t_count": 4300,
+        "classical_vectors_verified": 234,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 246268,
+        "rat_steps": 0,
+        "orig_clauses": 54802,
+        "num_vars": 16549,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 1013761,
+        "compile_wall_ms": 9916.14,
+        "verify_wall_ms": 10045.91,
+        "binwire_fn_hash_hex": "d3e569df025030dad7546a86c7848abf560c31b82f8c2d74ba756ad27d36da59",
+        "receipt_blake3_hex": "074ba4f4a6173e4ee4bb7c6de99fdc7072783dc436d3c758270289b7baa59c91",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:71ac889a9e9ffbf3f320ae1bd3a396efae4d275e6702bb7fa297a0ec55cd0dd4",
+        "qualtran_py_blake3": "blake3:5720bd8dfbcbcfbe5a7666f528e0af8a0d732c3a9d36cc563278e911737f4b91",
+        "qasm3_blake3": "blake3:a298f512b79dad100f4f3f10c8d69e79ba33fd9678ab873eef3bdab1799c0248",
+        "receipt_blake3_hex": "048a15719f6f59db846882f1a9a0573fe448cb611d61f18e1ea61136bc15e6f0",
+        "binwire_fn_hash_hex": "d3e569df025030dad7546a86c7848abf560c31b82f8c2d74ba756ad27d36da59"
+      },
+      "axiom_spec_mut": {
+        "verdict": "SMT_ERROR",
+        "z3_verified": false,
+        "killed_mutants": 0,
+        "mutants_tested": 0,
+        "total_mutants": 0,
+        "surviving_mutants": null,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": null,
+        "budget_exhausted": false,
+        "elapsed_ms": 0,
+        "note": "Z3 Tier-1 QF_BV nonlinear multiplication exceeded timeout; circuit is certified by zero-trust CaDiCaL BV-LRAT against an exact equality postcondition."
+      }
+    },
+    {
+      "id": "test_nu_inequality_fused_p6_m12",
+      "family": "test_nu_inequality",
+      "variant": "fused",
+      "params": {
+        "n_p": 6,
+        "n_m": 12
+      },
+      "function_name": "test_nu_inequality_fused_p6_m12",
+      "bloq_class_name": "TestNuInequalityFusedP6M12Bloq",
+      "parameter_names": [
+        "mu_oh",
+        "nu_x",
+        "nu_y",
+        "nu_z",
+        "m",
+        "flag_mu",
+        "flag_zero",
+        "flag_lt"
+      ],
+      "input_widths": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        1,
+        1,
+        1
+      ],
+      "logical_input_qubits": 39,
+      "logical_output_qubits": 1,
+      "qualtran_target_bloq": "TestNuInequality(num_bits_p=6, num_bits_m=12)",
+      "qualtran_stub_status": "uncompiled_stub",
+      "qualtran_baseline_cost": {
+        "toffoli": 426,
+        "and_bloq": 25,
+        "cswap": 0,
+        "t": 0,
+        "clifford": 259,
+        "rotation": 0,
+        "measurement": 25,
+        "total_t_count": 1804,
+        "toffoli_equiv": 451
+      },
+      "classical_spec_description": "Cross-bloq fused TestNuInequality: Dadda 3D SumOfSquares + zero-AND one-hot bit-spread mu_sq + right-shifted comparator ((sos*m)>>12) < mu_sq with dead low-bit sum pruning (n_p=6, n_m=12).",
+      "paths": {
+        "spec": "specs/test_nu_inequality_fused_p6_m12.axiom",
+        "qualtran_py": "qualtran/test_nu_inequality_fused_p6_m12.py",
+        "qasm3": "qasm3/test_nu_inequality_fused_p6_m12.qasm",
+        "lrat_receipt": "receipts/test_nu_inequality_fused_p6_m12.lrat.json",
+        "helper_lrat_receipts": [
+          "receipts/test_nu_inequality_fused_p6_m12__sos_dadda_p6.lrat.json"
+        ]
+      },
+      "metrics": {
+        "input_qubits": 163,
+        "output_qubits": 1,
+        "ancilla_qubits": 1352,
+        "total_qubits": 1516,
+        "toffoli_count": 951,
+        "toffoli_depth": 65,
+        "cnot_count": 3476,
+        "cnot_depth": 290,
+        "x_count": 32,
+        "total_t_count": 3804,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 951,
+        "clifford": 3508,
+        "total_t_count": 3804,
+        "classical_vectors_verified": 234,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 2,
+        "rup_steps": 271288,
+        "rat_steps": 0,
+        "orig_clauses": 86310,
+        "num_vars": 27160,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 1099446,
+        "compile_wall_ms": 11193.74,
+        "verify_wall_ms": 11195.65,
+        "binwire_fn_hash_hex": "a551b61d650f12485017208796a60436b7b442da0e044a9476ff8910bd225467",
+        "receipt_blake3_hex": "8a2524a8532f723219b35b17fa5042f66ad2dbea2d6524a496b56daff1303ff8",
+        "helper_certifications": [
+          {
+            "function": "sos_dadda_p6",
+            "receipt": "receipts/test_nu_inequality_fused_p6_m12__sos_dadda_p6.lrat.json",
+            "verdict": "VERIFIED_LRAT",
+            "hash_verified": true,
+            "receipt_checked": true,
+            "obligations_certified": 1,
+            "rup_steps": 501567,
+            "rat_steps": 0,
+            "tcb_verify_latency_us": 2434711,
+            "verify_wall_ms": 26534.53,
+            "receipt_blake3_hex": "50ef6505a9be34388673a337cd1e6c2f990cf95572bf3675372a374f9340d9b7"
+          }
+        ]
+      },
+      "digests": {
+        "source_blake3": "blake3:4a98238c3eb65bd13f6edd4a25e1bb3ed01a519af48beb09f5dbfca2888644b7",
+        "qualtran_py_blake3": "blake3:860a2ab8fea7067770f9d72372e96e37540ac51af142d74c39353f24c749a384",
+        "qasm3_blake3": "blake3:441e88e6d66d918ac423ebfbc92a1d3e42b1d59fd6ea635aac171ce36b780c4f",
+        "receipt_blake3_hex": "b5c1d05c566cd5230d96aa64db5c8e945f020b7c8a8cbe2152a1f8583b044514",
+        "binwire_fn_hash_hex": "a551b61d650f12485017208796a60436b7b442da0e044a9476ff8910bd225467"
+      },
+      "axiom_spec_mut": {
+        "verdict": "SMT_ERROR",
+        "z3_verified": false,
+        "killed_mutants": 0,
+        "mutants_tested": 0,
+        "total_mutants": 0,
+        "surviving_mutants": null,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": null,
+        "budget_exhausted": false,
+        "elapsed_ms": 0,
+        "note": "Z3 Tier-1 QF_BV nonlinear multiplication exceeded timeout; circuit is certified by zero-trust CaDiCaL BV-LRAT against an exact equality postcondition."
+      }
+    },
+    {
+      "id": "alias_compare_swap_naive_b8",
+      "family": "alias_compare_swap",
+      "variant": "naive",
+      "params": {
+        "b": 8
+      },
+      "function_name": "alias_compare_swap_naive_b8",
+      "bloq_class_name": "AliasCompareSwapNaiveB8Bloq",
+      "parameter_names": [
+        "keep_prob",
+        "coin",
+        "idx",
+        "alt_idx"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 32,
+      "logical_output_qubits": 8,
+      "qualtran_target_bloq": "LessThanEqual(8,8) + CSwap(8) [StatePreparationAliasSampling]",
+      "qualtran_stub_status": "implemented_mbu_composite",
+      "qualtran_baseline_cost": {
+        "toffoli": 0,
+        "and_bloq": 15,
+        "cswap": 8,
+        "t": 0,
+        "clifford": 167,
+        "rotation": 0,
+        "measurement": 15,
+        "total_t_count": 92,
+        "toffoli_equiv": 23
+      },
+      "classical_spec_description": "Naive unfused two-comparator bitwise alias select (b=8).",
+      "paths": {
+        "spec": "specs/alias_compare_swap_naive_b8.axiom",
+        "qualtran_py": "qualtran/alias_compare_swap_naive_b8.py",
+        "qasm3": "qasm3/alias_compare_swap_naive_b8.qasm",
+        "lrat_receipt": "receipts/alias_compare_swap_naive_b8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 32,
+        "output_qubits": 8,
+        "ancilla_qubits": 71,
+        "total_qubits": 111,
+        "toffoli_count": 56,
+        "toffoli_depth": 33,
+        "cnot_count": 136,
+        "cnot_depth": 64,
+        "x_count": 60,
+        "total_t_count": 224,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 56,
+        "clifford": 196,
+        "total_t_count": 224,
+        "classical_vectors_verified": 158,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 70,
+        "rat_steps": 0,
+        "orig_clauses": 344,
+        "num_vars": 137,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 213,
+        "compile_wall_ms": 31.58,
+        "verify_wall_ms": 20.93,
+        "binwire_fn_hash_hex": "701604f3fcba54ea382589b8d57af67c7e4120ad02125efd2e01580ab9fd62b0",
+        "receipt_blake3_hex": "649e58be55d738599846b33d81726603161f47ebd2199ace6386febc242a081a",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:2271c84272dab50f18479b1603576e6754bab9dff36fdc7657853c85db23a380",
+        "qualtran_py_blake3": "blake3:bc99ecb59eae86cd848183a0b5712d9b0e6019466af83e552e278c4e7e840172",
+        "qasm3_blake3": "blake3:5af2f320b90b72a628ec44c3ab189f9fa4fafc737275126991ea7533ba3701e1",
+        "receipt_blake3_hex": "9a5da29a355df3fe0195ccaa04b5c8636b28da3c2d72d536a0d09a1d27e7de12",
+        "binwire_fn_hash_hex": "701604f3fcba54ea382589b8d57af67c7e4120ad02125efd2e01580ab9fd62b0"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 23,
+        "note": null
+      }
+    },
+    {
+      "id": "alias_compare_swap_fused_b8",
+      "family": "alias_compare_swap",
+      "variant": "fused",
+      "params": {
+        "b": 8
+      },
+      "function_name": "alias_compare_swap_fused_b8",
+      "bloq_class_name": "AliasCompareSwapFusedB8Bloq",
+      "parameter_names": [
+        "keep_prob",
+        "coin",
+        "idx",
+        "alt_idx"
+      ],
+      "input_widths": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "logical_input_qubits": 32,
+      "logical_output_qubits": 8,
+      "qualtran_target_bloq": "LessThanEqual(8,8) + CSwap(8) [StatePreparationAliasSampling]",
+      "qualtran_stub_status": "implemented_mbu_composite",
+      "qualtran_baseline_cost": {
+        "toffoli": 0,
+        "and_bloq": 15,
+        "cswap": 8,
+        "t": 0,
+        "clifford": 167,
+        "rotation": 0,
+        "measurement": 15,
+        "total_t_count": 92,
+        "toffoli_equiv": 23
+      },
+      "classical_spec_description": "Fused coherent alias sampling compare-and-select: (keep_prob > coin) ? idx : alt_idx with output-spine CCX inlining (3*b=24 strict Bennett Toffolis, b=8).",
+      "paths": {
+        "spec": "specs/alias_compare_swap_fused_b8.axiom",
+        "qualtran_py": "qualtran/alias_compare_swap_fused_b8.py",
+        "qasm3": "qasm3/alias_compare_swap_fused_b8.qasm",
+        "lrat_receipt": "receipts/alias_compare_swap_fused_b8.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 32,
+        "output_qubits": 8,
+        "ancilla_qubits": 47,
+        "total_qubits": 87,
+        "toffoli_count": 24,
+        "toffoli_depth": 24,
+        "cnot_count": 144,
+        "cnot_depth": 62,
+        "x_count": 20,
+        "total_t_count": 96,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 24,
+        "clifford": 164,
+        "total_t_count": 96,
+        "classical_vectors_verified": 158,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 45,
+        "rat_steps": 0,
+        "orig_clauses": 235,
+        "num_vars": 90,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 157,
+        "compile_wall_ms": 28.31,
+        "verify_wall_ms": 20.58,
+        "binwire_fn_hash_hex": "ac211beed697f56671b92827d483f06458308b7ad6113d8b3f38f61c47a09bfe",
+        "receipt_blake3_hex": "08530dbf89c1b1be9e5c5db6265e862d4362b0cecc4c4ded53efda467a96bc23",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:656ed515478780ebdd28b3ed6706f124d64f3f71c8e2a305210e0a007b57e428",
+        "qualtran_py_blake3": "blake3:50d4a37bbc2c1678e95b51cefaa3a812174436a6a8414b3fb1c0f94c49700f1e",
+        "qasm3_blake3": "blake3:33cbaa1418bd063b773bded7ed6b6209710d141582962e99e844ae28c710da07",
+        "receipt_blake3_hex": "08530dbf89c1b1be9e5c5db6265e862d4362b0cecc4c4ded53efda467a96bc23"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 8,
+        "mutants_tested": 8,
+        "total_mutants": 8,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 6,
+        "note": null
+      }
+    },
+    {
+      "id": "alias_compare_swap_naive_b12",
+      "family": "alias_compare_swap",
+      "variant": "naive",
+      "params": {
+        "b": 12
+      },
+      "function_name": "alias_compare_swap_naive_b12",
+      "bloq_class_name": "AliasCompareSwapNaiveB12Bloq",
+      "parameter_names": [
+        "keep_prob",
+        "coin",
+        "idx",
+        "alt_idx"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 48,
+      "logical_output_qubits": 12,
+      "qualtran_target_bloq": "LessThanEqual(12,12) + CSwap(12) [StatePreparationAliasSampling]",
+      "qualtran_stub_status": "implemented_mbu_composite",
+      "qualtran_baseline_cost": {
+        "toffoli": 0,
+        "and_bloq": 23,
+        "cswap": 12,
+        "t": 0,
+        "clifford": 255,
+        "rotation": 0,
+        "measurement": 23,
+        "total_t_count": 140,
+        "toffoli_equiv": 35
+      },
+      "classical_spec_description": "Naive unfused two-comparator bitwise alias select (b=12).",
+      "paths": {
+        "spec": "specs/alias_compare_swap_naive_b12.axiom",
+        "qualtran_py": "qualtran/alias_compare_swap_naive_b12.py",
+        "qasm3": "qasm3/alias_compare_swap_naive_b12.qasm",
+        "lrat_receipt": "receipts/alias_compare_swap_naive_b12.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 16,
+        "ancilla_qubits": 107,
+        "total_qubits": 187,
+        "toffoli_count": 84,
+        "toffoli_depth": 49,
+        "cnot_count": 208,
+        "cnot_depth": 96,
+        "x_count": 88,
+        "total_t_count": 336,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 84,
+        "clifford": 296,
+        "total_t_count": 336,
+        "classical_vectors_verified": 158,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 179,
+        "rat_steps": 0,
+        "orig_clauses": 672,
+        "num_vars": 269,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 401,
+        "compile_wall_ms": 34.8,
+        "verify_wall_ms": 23.39,
+        "binwire_fn_hash_hex": "7ca8b8195ac3bd5fc0dbcdbe0f4fa531a1d07337cb09524b09a50fad502fa309",
+        "receipt_blake3_hex": "81382d878771cb37b4d9c736a0b2f7a2b4debf815dc1b33d31960ab45c8a2c83",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:80f42c92b9054e281e4daa955c5ea38b96a33637b30d5749200639f24147cf88",
+        "qualtran_py_blake3": "blake3:7ef0f631fe5010df9ebdd8524b83789a8ef2aa2a5120be4303ea094e2d22332c",
+        "qasm3_blake3": "blake3:b97de83cd7cd2438306c448ffda6d54ca11d0e1e020258ad14d84c4dff0003f6",
+        "receipt_blake3_hex": "57ff6b24db89dbab450a49dbe2729424b8065dd46b25a1021d83e1eaedc661cd",
+        "binwire_fn_hash_hex": "7ca8b8195ac3bd5fc0dbcdbe0f4fa531a1d07337cb09524b09a50fad502fa309"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 30,
+        "mutants_tested": 30,
+        "total_mutants": 30,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 73,
+        "note": null
+      }
+    },
+    {
+      "id": "alias_compare_swap_fused_b12",
+      "family": "alias_compare_swap",
+      "variant": "fused",
+      "params": {
+        "b": 12
+      },
+      "function_name": "alias_compare_swap_fused_b12",
+      "bloq_class_name": "AliasCompareSwapFusedB12Bloq",
+      "parameter_names": [
+        "keep_prob",
+        "coin",
+        "idx",
+        "alt_idx"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 48,
+      "logical_output_qubits": 12,
+      "qualtran_target_bloq": "LessThanEqual(12,12) + CSwap(12) [StatePreparationAliasSampling]",
+      "qualtran_stub_status": "implemented_mbu_composite",
+      "qualtran_baseline_cost": {
+        "toffoli": 0,
+        "and_bloq": 23,
+        "cswap": 12,
+        "t": 0,
+        "clifford": 255,
+        "rotation": 0,
+        "measurement": 23,
+        "total_t_count": 140,
+        "toffoli_equiv": 35
+      },
+      "classical_spec_description": "Fused coherent alias sampling compare-and-select: (keep_prob > coin) ? idx : alt_idx with output-spine CCX inlining (3*b=36 strict Bennett Toffolis, b=12).",
+      "paths": {
+        "spec": "specs/alias_compare_swap_fused_b12.axiom",
+        "qualtran_py": "qualtran/alias_compare_swap_fused_b12.py",
+        "qasm3": "qasm3/alias_compare_swap_fused_b12.qasm",
+        "lrat_receipt": "receipts/alias_compare_swap_fused_b12.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 16,
+        "ancilla_qubits": 71,
+        "total_qubits": 151,
+        "toffoli_count": 36,
+        "toffoli_depth": 36,
+        "cnot_count": 220,
+        "cnot_depth": 94,
+        "x_count": 28,
+        "total_t_count": 144,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 36,
+        "clifford": 248,
+        "total_t_count": 144,
+        "classical_vectors_verified": 158,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 127,
+        "rat_steps": 0,
+        "orig_clauses": 475,
+        "num_vars": 182,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 273,
+        "compile_wall_ms": 34.55,
+        "verify_wall_ms": 21.25,
+        "binwire_fn_hash_hex": "bb481c03bfdc98cdca85b2adb2c39475db2b56fd640ebff105a8fd8c368cfa8d",
+        "receipt_blake3_hex": "d70aa377561d882d725c21c42b8e0c4a3ee2bdc9197b0a412f0ac8ffe35a3412",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:35976cb945bd9ba36beb8c73a5aa0bb1a4e2590a84d45d70a6e5b2d01e3fff0b",
+        "qualtran_py_blake3": "blake3:62b037e1bcb47ded22428125b1a418ff63e6c3638c902a2d27a58007da3cdce8",
+        "qasm3_blake3": "blake3:0af7b4dcc26f005df7f7453db6314a82dda59c25d26d9e3dd9a6dca63d049b16",
+        "receipt_blake3_hex": "d70aa377561d882d725c21c42b8e0c4a3ee2bdc9197b0a412f0ac8ffe35a3412"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 22,
+        "mutants_tested": 22,
+        "total_mutants": 22,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 33,
+        "note": null
+      }
+    },
+    {
+      "id": "alias_compare_swap_naive_b16",
+      "family": "alias_compare_swap",
+      "variant": "naive",
+      "params": {
+        "b": 16
+      },
+      "function_name": "alias_compare_swap_naive_b16",
+      "bloq_class_name": "AliasCompareSwapNaiveB16Bloq",
+      "parameter_names": [
+        "keep_prob",
+        "coin",
+        "idx",
+        "alt_idx"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 64,
+      "logical_output_qubits": 16,
+      "qualtran_target_bloq": "LessThanEqual(16,16) + CSwap(16) [StatePreparationAliasSampling]",
+      "qualtran_stub_status": "implemented_mbu_composite",
+      "qualtran_baseline_cost": {
+        "toffoli": 0,
+        "and_bloq": 31,
+        "cswap": 16,
+        "t": 0,
+        "clifford": 343,
+        "rotation": 0,
+        "measurement": 31,
+        "total_t_count": 188,
+        "toffoli_equiv": 47
+      },
+      "classical_spec_description": "Naive unfused two-comparator bitwise alias select (b=16).",
+      "paths": {
+        "spec": "specs/alias_compare_swap_naive_b16.axiom",
+        "qualtran_py": "qualtran/alias_compare_swap_naive_b16.py",
+        "qasm3": "qasm3/alias_compare_swap_naive_b16.qasm",
+        "lrat_receipt": "receipts/alias_compare_swap_naive_b16.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 16,
+        "ancilla_qubits": 143,
+        "total_qubits": 223,
+        "toffoli_count": 112,
+        "toffoli_depth": 65,
+        "cnot_count": 280,
+        "cnot_depth": 128,
+        "x_count": 116,
+        "total_t_count": 448,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 112,
+        "clifford": 396,
+        "total_t_count": 448,
+        "classical_vectors_verified": 158,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 134,
+        "rat_steps": 0,
+        "orig_clauses": 688,
+        "num_vars": 273,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 374,
+        "compile_wall_ms": 39.68,
+        "verify_wall_ms": 25.69,
+        "binwire_fn_hash_hex": "de3620a459558ee3857ca8b4edd9de515d92fd0d82ae51e274af465a13f008b6",
+        "receipt_blake3_hex": "682be50f419e2f0d011a9d08ef0412b425011bb5161f997ae644752a682fb2a5",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:ffd2e078b4b47b7eaebcebb21d6b012b0d1e8e29193ead15ce3ecc8a26ec71b0",
+        "qualtran_py_blake3": "blake3:dadd1c6ccf80f7649e6464cb043f946cd78dcb329d49d68bdedbe32710b2866d",
+        "qasm3_blake3": "blake3:eaa72621a3cc97aad8aa3ea665c76e154e0d1730985f351e304eecb336b5205c",
+        "receipt_blake3_hex": "9445d361ab83fecd7e0b1c917f9d2ccb2bafe078bbae1180d86b2b9f723b9c63",
+        "binwire_fn_hash_hex": "de3620a459558ee3857ca8b4edd9de515d92fd0d82ae51e274af465a13f008b6"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 19,
+        "mutants_tested": 19,
+        "total_mutants": 19,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 28,
+        "note": null
+      }
+    },
+    {
+      "id": "alias_compare_swap_fused_b16",
+      "family": "alias_compare_swap",
+      "variant": "fused",
+      "params": {
+        "b": 16
+      },
+      "function_name": "alias_compare_swap_fused_b16",
+      "bloq_class_name": "AliasCompareSwapFusedB16Bloq",
+      "parameter_names": [
+        "keep_prob",
+        "coin",
+        "idx",
+        "alt_idx"
+      ],
+      "input_widths": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "logical_input_qubits": 64,
+      "logical_output_qubits": 16,
+      "qualtran_target_bloq": "LessThanEqual(16,16) + CSwap(16) [StatePreparationAliasSampling]",
+      "qualtran_stub_status": "implemented_mbu_composite",
+      "qualtran_baseline_cost": {
+        "toffoli": 0,
+        "and_bloq": 31,
+        "cswap": 16,
+        "t": 0,
+        "clifford": 343,
+        "rotation": 0,
+        "measurement": 31,
+        "total_t_count": 188,
+        "toffoli_equiv": 47
+      },
+      "classical_spec_description": "Fused coherent alias sampling compare-and-select: (keep_prob > coin) ? idx : alt_idx with output-spine CCX inlining (3*b=48 strict Bennett Toffolis, b=16).",
+      "paths": {
+        "spec": "specs/alias_compare_swap_fused_b16.axiom",
+        "qualtran_py": "qualtran/alias_compare_swap_fused_b16.py",
+        "qasm3": "qasm3/alias_compare_swap_fused_b16.qasm",
+        "lrat_receipt": "receipts/alias_compare_swap_fused_b16.lrat.json",
+        "helper_lrat_receipts": []
+      },
+      "metrics": {
+        "input_qubits": 64,
+        "output_qubits": 16,
+        "ancilla_qubits": 95,
+        "total_qubits": 175,
+        "toffoli_count": 48,
+        "toffoli_depth": 48,
+        "cnot_count": 296,
+        "cnot_depth": 126,
+        "x_count": 36,
+        "total_t_count": 192,
+        "ancilla_garbage_zero": true
+      },
+      "qualtran_live_cost": {
+        "toffoli": 48,
+        "clifford": 332,
+        "total_t_count": 192,
+        "classical_vectors_verified": 158,
+        "involution_vectors_verified": 16
+      },
+      "bv_lrat": {
+        "verdict": "VERIFIED_LRAT",
+        "hash_verified": true,
+        "receipt_checked": true,
+        "obligations_certified": 1,
+        "rup_steps": 85,
+        "rat_steps": 0,
+        "orig_clauses": 467,
+        "num_vars": 178,
+        "solver_used": "cadical_lrat",
+        "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+        "tcb_verify_latency_us": 253,
+        "compile_wall_ms": 33.47,
+        "verify_wall_ms": 21.18,
+        "binwire_fn_hash_hex": "3f83727d87d492a41544a809b4b4f005b78d4f58f3135f3d903ef6ba9aa5b839",
+        "receipt_blake3_hex": "4fd69d3e5f1ae48da731bdc4b33e95b9dc93ba9955de797e15b8066d73f0ccde",
+        "helper_certifications": []
+      },
+      "digests": {
+        "source_blake3": "blake3:f1214e405a3e2d25e6e92ec2860d8e6d9fdb8964984bda3c97fda4f756bba71d",
+        "qualtran_py_blake3": "blake3:cf6b3b2be7340ef8f3ea929f87d13cb55fc3d29d498d672a4cf29d5fa532e1a2",
+        "qasm3_blake3": "blake3:67b633ac6bb4ffc6904c98a5c660e3626c34b2fad208cb9705f80f7263d34edf",
+        "receipt_blake3_hex": "4fd69d3e5f1ae48da731bdc4b33e95b9dc93ba9955de797e15b8066d73f0ccde"
+      },
+      "axiom_spec_mut": {
+        "verdict": "VERIFIED",
+        "z3_verified": true,
+        "killed_mutants": 8,
+        "mutants_tested": 8,
+        "total_mutants": 8,
+        "surviving_mutants": 0,
+        "equivalent_mutants_pruned": 0,
+        "kill_ratio": 1.0,
+        "budget_exhausted": false,
+        "elapsed_ms": 8,
+        "note": null
+      }
+    }
+  ]
+}

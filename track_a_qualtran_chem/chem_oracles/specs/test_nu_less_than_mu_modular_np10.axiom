@@ -1,0 +1,13 @@
+mod test_nu_less_than_mu_modular_np10
+
+fn test_nu_less_than_mu_modular_np10(mu_oh: u16, nu_x: u16, nu_y: u16, nu_z: u16) -> bool with [pure]
+  req mu_oh > 0 && mu_oh < 1024 && (mu_oh & (mu_oh - 1)) == 0
+  req nu_x < 2048 && nu_y < 2048 && nu_z < 2048
+  ens ret == (((nu_x & 1023) < mu_oh) && ((nu_y & 1023) < mu_oh) && ((nu_z & 1023) < mu_oh))
+{
+  let m: u16 = mu_oh & 1023;
+  let x: u16 = nu_x & 1023;
+  let y: u16 = nu_y & 1023;
+  let z: u16 = nu_z & 1023;
+  (x < m) && (y < m) && (z < m)
+}

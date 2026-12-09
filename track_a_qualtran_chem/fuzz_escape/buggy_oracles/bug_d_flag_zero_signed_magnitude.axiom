@@ -1,0 +1,21 @@
+mod bug_d_flag_zero_signed_magnitude
+
+// Qualtran FlagZeroAsFailure on 3 signed-magnitude 8-bit momentum registers
+// (bit 7 = sign bit, bits 6..0 = unsigned magnitude in [0, 127]).
+// Zero momentum occurs whenever all three magnitudes are 0 (all 8 sign
+// combinations of (+0/-0, +0/-0, +0/-0)).
+fn fixed_flag_zero_as_failure(nu_x: u8, nu_y: u8, nu_z: u8) -> bool with [pure]
+  ens ret == (((nu_x & 127) == 0) && ((nu_y & 127) == 0) && ((nu_z & 127) == 0)) {
+  let mx = nu_x & 127;
+  let my = nu_y & 127;
+  let mz = nu_z & 127;
+  (mx == 0) && (my == 0) && (mz == 0)
+}
+
+// Realistic signed-magnitude compilation bug: checks raw register equality
+// `nu_x == 0 && nu_y == 0 && nu_z == 0`, missing the 7 negative-zero alias
+// triples in {0x00, 0x80}^3 \ {(0, 0, 0)}. Trigger probability: 7 / 2^24 = 4.172e-7.
+fn buggy_flag_zero_as_failure(nu_x: u8, nu_y: u8, nu_z: u8) -> bool with [pure]
+  ens ret == (((nu_x & 127) == 0) && ((nu_y & 127) == 0) && ((nu_z & 127) == 0)) {
+  (nu_x == 0) && (nu_y == 0) && (nu_z == 0)
+}

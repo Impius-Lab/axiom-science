@@ -1,0 +1,57 @@
+mod invert_real_fixed_b8
+
+fn lut_base_inv_b8(idx: u16) -> u16 with [pure] {
+  let z0: u16 = idx & 0;
+  let c_0: u16 = z0 + 256;
+  let c_1: u16 = z0 + 228;
+  let c_2: u16 = z0 + 208;
+  let c_3: u16 = z0 + 184;
+  let c_4: u16 = z0 + 170;
+  let c_5: u16 = z0 + 161;
+  let c_6: u16 = z0 + 147;
+  let c_7: u16 = z0 + 136;
+  (if ((idx >> 2) & 1) == 0 then { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_0 } else { c_1 }) } else { (if ((idx >> 0) & 1) == 0 then { c_2 } else { c_3 }) }) } else { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_4 } else { c_5 }) } else { (if ((idx >> 0) & 1) == 0 then { c_6 } else { c_7 }) }) })
+}
+
+fn lut_slope_inv_b8(idx: u16) -> u16 with [pure] {
+  let z0: u16 = idx & 0;
+  let c_0: u16 = z0 + 24;
+  let c_1: u16 = z0 + 19;
+  let c_2: u16 = z0 + 15;
+  let c_3: u16 = z0 + 12;
+  let c_4: u16 = z0 + 9;
+  let c_5: u16 = z0 + 7;
+  let c_6: u16 = z0 + 6;
+  let c_7: u16 = z0 + 5;
+  (if ((idx >> 2) & 1) == 0 then { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_0 } else { c_1 }) } else { (if ((idx >> 0) & 1) == 0 then { c_2 } else { c_3 }) }) } else { (if ((idx >> 1) & 1) == 0 then { (if ((idx >> 0) & 1) == 0 then { c_4 } else { c_5 }) } else { (if ((idx >> 0) & 1) == 0 then { c_6 } else { c_7 }) }) })
+}
+
+fn invert_real_fixed_b8(x: u16) -> u16 with [pure]
+  req x < 256
+  ens (x != 0) || (ret == 1023)
+  ens (x == 0) || ((ret >> 9) == 0)
+  ens (x == 0) || ((ret & 511) >= 1)
+  ens (x == 0) || ((ret & 511) <= 256)
+  ens (x == 0) || ((x * ((ret & 511) - 1)) <= 256)
+  ens (x == 0) || ((x * ((ret & 511) + 1)) >= 256)
+{
+  let xm: u16 = x & 255;
+  let is_zero: bool = xm == 0;
+  let xs: u16 = if is_zero then { (xm & 0) + 1 } else { xm };
+  let k2: bool = xs >= 16;
+  let x1: u16 = if k2 then { xs } else { xs << 4 };
+  let k1: bool = x1 >= 64;
+  let x2: u16 = if k1 then { x1 } else { x1 << 2 };
+  let k0: bool = x2 >= 128;
+  let norm: u16 = if k0 then { x2 } else { x2 << 1 };
+  let idx: u16 = (norm >> 4) & 7;
+  let rem: u16 = (norm >> 0) & 15;
+  let base_v: u16 = lut_base_inv_b8(idx);
+  let slope_v: u16 = lut_slope_inv_b8(idx);
+  let yn: u16 = base_v - ((slope_v * rem) >> 4);
+  let r4: u16 = if k2 then { yn >> 4 } else { yn };
+  let r2: u16 = if k1 then { r4 >> 2 } else { r4 };
+  let y: u16 = if k0 then { r2 >> 1 } else { r2 };
+  let sent: u16 = (x & 0) + 1023;
+  if is_zero then { sent } else { y }
+}

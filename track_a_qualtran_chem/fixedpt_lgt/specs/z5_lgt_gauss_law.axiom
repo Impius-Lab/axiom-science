@@ -1,0 +1,30 @@
+mod z5_lgt_gauss_law
+
+fn raw_plaquette_shifted_z5(links: u16) -> u16 with [pure] {
+  let e1: u16 = links & 7;
+  let e2: u16 = (links >> 3) & 7;
+  let o1: u16 = (links >> 6) & 7;
+  let o2: u16 = (links >> 9) & 7;
+  e1 + e2 + 10 - o1 - o2
+}
+
+fn mod5_add(a: u16, b: u16) -> u16 with [pure] {
+  let s: u16 = a + b;
+  let red: u16 = (s + 3) & 7;
+  if s >= 5 then { red } else { s }
+}
+
+fn z5_lgt_gauss_law(links: u16) -> bool with [pure]
+  req (links >> 12) == 0
+  req (links & 7) < 5
+  req ((links >> 3) & 7) < 5
+  req ((links >> 6) & 7) < 5
+  req ((links >> 9) & 7) < 5
+  ens ret == ((raw_plaquette_shifted_z5(links) == 5) || (raw_plaquette_shifted_z5(links) == 10) || (raw_plaquette_shifted_z5(links) == 15))
+{
+  let e1: u16 = links & 7;
+  let e2: u16 = (links >> 3) & 7;
+  let o1: u16 = (links >> 6) & 7;
+  let o2: u16 = (links >> 9) & 7;
+  mod5_add(e1, e2) == mod5_add(o1, o2)
+}
