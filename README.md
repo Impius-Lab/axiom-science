@@ -3,6 +3,7 @@
 [![Qualtran: 0.7.0](https://img.shields.io/badge/Qualtran-0.7.0-blue.svg)]()
 [![AXIOM: v12.2.0](https://img.shields.io/badge/AXIOM-v12.2.0-brightgreen.svg)]()
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)]()
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25019824.svg)](https://doi.org/10.5281/zenodo.25019824)
 
 Formally verified reversible quantum chemistry, fixed-point, and `(2+1)D` $\mathbb{Z}_d$ lattice gauge theory (LGT) oracles compiled by **AXIOM** ([`Impius-Lab/axiom`](https://github.com/Impius-Lab/axiom)) to **Google Qualtran `0.7.0`** and **OpenQASM 3.0**, certified with standalone zero-trust **`BV-LRAT`** proof receipts (`0` Z3 / `0` CaDiCaL at verification time), plus a live programmatic stub census and `10`-bug fuzz-escape soundness benchmark.
 
@@ -58,7 +59,7 @@ uv run pytest -v track_a_qualtran_chem/tests qualtran_pr_pack/tests
 | [`docs/baseline_literature_tables.md`](docs/baseline_literature_tables.md) | Primary-source LaTeX-verified baseline tables for recent FTQC/chemistry/LGT/zero-trust literature. |
 | [`track_a_qualtran_chem/`](track_a_qualtran_chem/) | `68` compiled oracles (`chem_oracles/`, `fixedpt_lgt/`), `fuzz_escape/` benchmark, `harness/`, and `tests/`. |
 | [`qualtran_pr_pack/`](qualtran_pr_pack/) | Live `qualtran==0.7.0` bug reproducers, native certified `Bloq` wrappers, and standalone `pytest` suite. |
-| [`paper/`](paper/) | Archival 13-page LaTeX preprint (`main.pdf`, `main.tex`, `refs.bib`, `tables/`, `arxiv_axiom_qualtran_v1.tar.gz`). |
+| [`paper/`](paper/) | Archival 13-page LaTeX preprint (`main.pdf`, `main.tex`, `refs.bib`, `tables/`, `arxiv_axiom_qualtran_v1.tar.gz`), archived at CERN Zenodo ([`10.5281/zenodo.25019824`](https://doi.org/10.5281/zenodo.25019824)). |
 
 ---
 
@@ -67,6 +68,10 @@ uv run pytest -v track_a_qualtran_chem/tests qualtran_pr_pack/tests
 - **[`Impius-Lab/axiom`](https://github.com/Impius-Lab/axiom):** AXIOM `v12.2.0` Safe-Rust compiler, zero-trust `BV-LRAT` TCB crates, and 14-tool MCP compiler server.
 - **[`Impius-Lab/certiqec`](https://github.com/Impius-Lab/certiqec):** Formally verified numerical soundness suite (`CertiTesseract`, `CertiMWPF`, `CertiQEC-FP`) for QEC decoders.
 - **[`Impius-Lab/omega-2-preprints`](https://github.com/Impius-Lab/omega-2-preprints):** Six self-contained mathematical & algorithmic complexity preprints with permanent Zenodo DOIs.
+
+## Preprint & Citation
+
+- **CERN Zenodo Preprint (v1, Open Access CC-BY-4.0):** H. Aguentil, *Closing the Compilation and Verification Gap in Fault-Tolerant Quantum Oracles: Live Qualtran Stub Census, Zero-Trust BV-LRAT Certification, and Fuzz-Escape Analysis* (2026), DOI: [`10.5281/zenodo.25019824`](https://doi.org/10.5281/zenodo.25019824) (concept DOI: `10.5281/zenodo.25019823`).
 
 ## License
 
